@@ -1,5 +1,5 @@
 import { CommandProps, Extension } from "@tiptap/core"
-import { iframeDocument, iframeWindow } from "../globalVariables"
+import { getContext } from "../context"
 
 export interface PopupExtensionOptions {
     overlayClass?: string
@@ -7,9 +7,11 @@ export interface PopupExtensionOptions {
     injectStyles?: boolean
 }
 
+/** Removers of the listeners and the overlay that belong to an open popup (stored on the popup element). */
+type PopupElement = HTMLElement & { removeListeners?: () => void; overlayElement?: HTMLElement }
+
 export const PopupExtension = Extension.create<PopupExtensionOptions>({
     name: 'customPopup',
-
     addOptions() {
         return {
             overlayClass: 'tiptap-popup-overlay',
@@ -30,108 +32,103 @@ export const PopupExtension = Extension.create<PopupExtensionOptions>({
                     closeOnOutsideClick?: boolean;
                 }) =>
                     (_props: CommandProps) => {
-                        const existing = iframeDocument.querySelector('.tiptap-popup');
-                        if (existing) existing.remove();
-
-                        const popup = iframeDocument.createElement('div');
+                        // Popups are per editor: lookups, appends and listeners use this editor's context.
+                        const ctx = getContext(this.editor);
+                        const existing = ctx.root.querySelector('.tiptap-popup') as PopupElement | null;
+                        if (existing) {
+                            existing.removeListeners?.();
+                            existing.overlayElement?.remove();
+                            existing.remove();
+                        }
+                        const popup = ctx.doc.createElement('div') as PopupElement;
                         popup.className = 'tiptap-popup';
                         popup.appendChild(config.html);
-
-                        popup.style.position = 'absolute';
-                        popup.style.width = `${config.width || 'auto'}`;
-                        popup.style.height = `${config.height || 'auto'}`;
+                        // Reset inner wrapper style so modal card owns the elevation
+                        popup.style.background = 'transparent';
+                        popup.style.border = 'none';
+                        popup.style.boxShadow = 'none';
+                        popup.style.padding = '0';
                         popup.style.zIndex = '9999';
-                        popup.style.background = 'white';
-                        popup.style.border = '1px solid #ccc';
-                        popup.style.boxShadow = '0 4px 8px rgba(0,0,0,0.1)';
-                        popup.style.padding = '10px';
-                        popup.style.borderRadius = '8px';
-
-                        // --- 👇 Handle Centering Logic ---
-                        if (config.center) {
-                            const editorContainer = iframeDocument.querySelector('.editor-container') as HTMLElement;
-                            const containerRect = editorContainer?.getBoundingClientRect();
-
-                            const popupWidth = parseInt(config.width || '300');
-                            const popupHeight = parseInt(config.height || '200');
-
-                            const top = containerRect.top + iframeWindow.scrollY + (containerRect.height / 2) - (popupHeight / 2);
-                            const left = containerRect.left + iframeWindow.scrollX + (containerRect.width / 2) - (popupWidth / 2);
-
-                            popup.style.top = `${Math.max(top, 20)}px`;
-                            popup.style.left = `${Math.max(left, 20)}px`;
+                        // Centering
+                        const isCentered = config.center !== undefined ? config.center : !config.position;
+                        if (isCentered) {
+                            popup.classList.add('tiptap-popup-centered');
+                            popup.style.position = 'fixed';
+                            popup.style.top = '50%';
+                            popup.style.left = '50%';
+                            popup.style.transform = 'translate(-50%, -50%)';
+                            // % of the editor viewport (.wolken-root), which is what vw/vh meant inside the frame.
+                            popup.style.maxWidth = '94%';
+                            popup.style.maxHeight = '94%';
+                            popup.style.overflow = 'visible';
                         } else {
+                            popup.style.position = 'absolute';
                             popup.style.top = `${config.position?.top || 0}px`;
                             popup.style.left = `${config.position?.left || 0}px`;
+                            popup.style.width = `${config.width || 'auto'}`;
+                            popup.style.height = `${config.height || 'auto'}`;
                         }
-
-                        const overlay = iframeDocument.createElement('div');
+                        const overlay = ctx.doc.createElement('div');
                         overlay.className = this.options.overlayClass!;
-                        iframeDocument.body.appendChild(overlay);
-                        iframeDocument.body.appendChild(popup);
-
+                        overlay.style.cssText = 'position: fixed; inset: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(1.5px); z-index: 9998; transition: opacity 0.15s ease-in-out;';
+                        popup.overlayElement = overlay;
+                        ctx.overlayLayer.appendChild(overlay);
+                        ctx.overlayLayer.appendChild(popup);
                         if (config.onMount) {
                             config.onMount(popup);
                         }
-
-                        const escHandler = (e: KeyboardEvent) => {
+                        const removers: Array<() => void> = [];
+                        popup.removeListeners = () => removers.splice(0).forEach((remove) => remove());
+                        removers.push(ctx.listen(ctx.root, 'keydown', (e: KeyboardEvent) => {
                             if (e.key === 'Escape') {
                                 overlay.remove();
                                 popup.remove();
-                                iframeDocument.removeEventListener('keydown', escHandler);
+                                popup.removeListeners?.();
                             }
-                        };
-                        iframeDocument.addEventListener('keydown', escHandler);
-                        (popup as any).escHandler = escHandler;
-
+                        }));
                         if (config.closeOnOutsideClick) {
-                            const outsideClickHandler = (event: MouseEvent) => {
+                            removers.push(ctx.listen(ctx.root, 'mousedown', (event: MouseEvent) => {
                                 if (!popup.contains(event.target as Node)) {
                                     overlay.remove();
                                     popup.remove();
-                                    iframeDocument.removeEventListener('mousedown', outsideClickHandler);
+                                    popup.removeListeners?.();
                                 }
-                            };
-                            iframeDocument.addEventListener('mousedown', outsideClickHandler);
+                            }));
                         }
-
                         return true;
                     },
             closePopup:
                 () =>
                     (_props: CommandProps) => {
-                        const existing = iframeDocument.querySelector('.tiptap-popup');
-                        const overlay = iframeDocument.querySelector('.tiptap-popup-overlay');
+                        const ctx = getContext(this.editor);
+                        const existing = ctx.root.querySelector('.tiptap-popup') as PopupElement | null;
                         if (existing) {
-                            const escHandler = (existing as any).escHandler;
-                            if (escHandler) {
-                                iframeDocument.removeEventListener('keydown', escHandler);
-                            }
+                            existing.removeListeners?.();
+                            existing.overlayElement?.remove();
                             existing.remove();
-
                         }
-                        if (overlay) overlay.remove();
                         return true;
                     },
         };
     },
     onCreate() {
         if (this.options.injectStyles) {
-            const style = iframeDocument.createElement('style')
-            style.innerHTML = `
+            const ctx = getContext(this.editor);
+            const style = ctx.doc.createElement('style')
+            style.textContent = `
         .${this.options.popupClass} { transition: opacity 0.2s ease-in-out; }
         .${this.options.overlayClass} 
         {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             background: rgba(0, 0, 0, 0.3);
             z-index: 9998;
             transition: background 0.2s ease-in-out; 
         }`
-            iframeDocument.head.appendChild(style)
+            ctx.styleRoot.appendChild(style)
         }
     },
 })

@@ -1,37 +1,7 @@
+# Node modules
+node_modules/
 
-#Ignore thumbnails created by Windows
-Thumbs.db
-#Ignore files built by Visual Studio
-*.obj
-*.exe
-*.pdb
-*.user
-*.aps
-*.pch
-*.vspscc
-*_i.c
-*_p.c
-*.ncb
-*.suo
-*.tlb
-*.tlh
-*.bak
-*.cache
-*.ilk
-*.log
-[Bb]in
-[Dd]ebug*/
-*.lib
-*.sbr
-obj/
-[Rr]elease*/
-_ReSharper*/
-[Tt]est[Rr]esult*
-.vs/
-.idea/
-#Nuget packages folder
-packages/
-/node_modules/
+# Build output
 dist/
 build/
 
@@ -49,10 +19,11 @@ Thumbs.db
 .idea/
 *.sw?
 
-# Environment variables
+# Environment variables and secrets
 .env
 .env.local
 .env.*
+.npmrc
 
 # TypeScript cache
 *.tsbuildinfo
@@ -60,3 +31,9 @@ Thumbs.db
 # Miscellaneous
 package-lock.json
 yarn.lock
+# Angular CLI cache (examples/angular14-demo)
+.angular/
+# Playwright output (reference screenshots in tests/e2e/__snapshots__ ARE committed)
+test-results/
+playwright-report/
+test-results-*.log

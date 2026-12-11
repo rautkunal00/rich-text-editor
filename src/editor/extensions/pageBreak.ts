@@ -8,14 +8,17 @@ export const PageBreak = Node.create({
   selectable: false,
 
   parseHTML() {
-    return [{ tag: 'div[data-page-break]' }];
+    // Above the default rule priority (50): the paragraph node also parses every <div>.
+    return [{ tag: 'div[data-page-break]', priority: 60 }];
   },
 
+  // An atom (leaf) node must not render a content hole ("0"): with it, getHTML()/getContent() threw
+  // "Content hole not allowed in a leaf node spec" as soon as a page break was in the document.
   renderHTML({ HTMLAttributes }) {
     return ['div', mergeAttributes(HTMLAttributes, {
       'data-page-break': '',
       class: 'page-break',
-    }), 0];
+    })];
   },
 
   addCommands() {

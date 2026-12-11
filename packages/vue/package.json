@@ -1,0 +1,33 @@
+{
+  "name": "wolken-rich-text-editor-vue",
+  "version": "3.0.0",
+  "description": "Vue 3 wrapper (props, v-model, events, exposed API) around the <wolken-rich-text-editor> custom element. All editor behavior lives in the core package.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "vue": ">=3.3",
+    "wolken-rich-text-editor": ">=3.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vue": "^3.5.0",
+    "wolken-rich-text-editor": "file:../.."
+  },
+  "license": "MIT"
+}

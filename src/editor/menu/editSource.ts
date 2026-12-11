@@ -1,66 +1,99 @@
 import { Editor } from "@tiptap/core";
-import { iframeDocument, iframeWindow } from "../globalVariables";
-import { sanitizeHTML } from "../extensions/sanitizer";
+import { getContext } from "../context";
+import { MAX_HTML_LENGTH, sanitizeHTML } from "../extensions/sanitizer";
+import { createModal } from "../shared/modal";
+import { ace } from "../vendor";
 
 export const addEditSource = (editor: Editor) => {
-    const button = iframeDocument.getElementById('source-code-btn')
-    if (!button) return
+  const button = getContext(editor).root.getElementById('source-code-btn');
+  if (!button) return;
 
-    button.addEventListener('click', () => {
-        openSourceEditorPopup(editor, button);
-    })
-}
+  button.addEventListener('click', () => {
+    openSourceEditorPopup(editor);
+  });
+};
 
-const openSourceEditorPopup = (editor: Editor, button: HTMLElement) => {
-    const popupHTML = iframeDocument.createElement('div');
-    popupHTML.innerHTML = `
-      <h3 style="margin: 0 0 10px;">Edit HTML Source</h3>
-      <div id="source-editor" style="min-height: 200px; width: 100%;"></div>
-      <div style="margin-top: 10px; text-align: right; margin-right: 20px">
-        <button id="cancel-source-edit">Cancel</button>
-        <button id="save-source-edit" style="margin-left: 10px;">Save</button>
-      </div>
-  `;
+const openSourceEditorPopup = (editor: Editor) => {
+  const ctx = getContext(editor);
+  const { doc } = ctx;
+  const modal = createModal({ title: 'Edit HTML Source', width: '640px' }, editor);
+  // One Ace instance per open dialog (it used to live on the frame window and outlive the dialog).
+  ctx.state.aceEditor?.destroy?.();
+  ctx.state.aceEditor = null;
+  let aceEditor: any = null;
 
-    const popupScript = `const aceEditor = ace.edit("source-editor", { mode: "ace/mode/html", theme: "ace/theme/monokai", fontSize: "14px", wrap: true, tabSize: 2, enableBasicAutocompletion: true, enableLiveAutocompletion: true, }); window.aceEditor = aceEditor;`;
+  const editorDiv = doc.createElement('div');
+  editorDiv.id = 'source-editor';
+  editorDiv.style.cssText = 'height: 320px; width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;';
 
+  // Fallback textarea in case ace is not loaded
+  const fallbackTextarea = doc.createElement('textarea');
+  fallbackTextarea.className = 'wolken-modal-textarea';
+  fallbackTextarea.style.cssText = 'height: 320px; width: 100%; font-family: monospace; font-size: 13px; display: none;';
+  fallbackTextarea.value = editor.getHTML();
 
-    editor.commands.showPopup({
-        html: popupHTML,
-        onMount: (popupEl: HTMLElement) => {
-            const cancelBtn = popupEl.querySelector('#cancel-source-edit') as HTMLButtonElement;
-            const saveBtn = popupEl.querySelector('#save-source-edit') as HTMLButtonElement;
-            const editorDiv = popupEl.querySelector('#source-editor');
+  modal.body.appendChild(editorDiv);
+  modal.body.appendChild(fallbackTextarea);
 
-            // Check if ace is loaded and #source-editor exists
-            if (iframeWindow.ace && editorDiv) {
-                const aceEditor = iframeWindow.ace.edit(editorDiv as HTMLElement, {
-                    mode: 'ace/mode/html',
-                    theme: 'ace/theme/monokai',
-                    fontSize: '14px',
-                    wrap: true,
-                    tabSize: 2,
-                    enableBasicAutocompletion: true,
-                    enableLiveAutocompletion: true,
-                });
+  const cancelBtn = modal.createButton('Cancel', 'secondary', () => {
+    editor.commands.closePopup();
+  });
 
-                iframeWindow.aceEditor = aceEditor;
-                aceEditor.setValue(editor.getHTML(), 1);
-            }
+  const saveBtn = modal.createButton('Save HTML', 'primary', () => {
+    let rawHTML = '';
+    if (aceEditor?.getValue) {
+      rawHTML = aceEditor.getValue();
+    } else {
+      rawHTML = fallbackTextarea.value;
+    }
+    // Security: oversized input is refused here so the dialog never replaces the document with an empty result.
+    if (rawHTML.length > MAX_HTML_LENGTH) {
+      modal.showError('The HTML is too large to apply.');
+      return;
+    }
+    const sanitized = sanitizeHTML(rawHTML);
+    editor.commands.setContent(sanitized, { emitUpdate: false });
+    editor.commands.closePopup();
+  });
 
-            cancelBtn.addEventListener('click', () => {
-                editor.commands.closePopup();
-            });
+  modal.actions.appendChild(cancelBtn);
+  modal.actions.appendChild(saveBtn);
 
-            saveBtn.addEventListener('click', () => {
-                const newHTML = sanitizeHTML(iframeWindow.aceEditor?.getValue?.() || '');
-                editor.commands.setContent(newHTML, { emitUpdate: false });
-                editor.commands.closePopup();
-            });
-        },
-        position: { top: 0, left: 0 },
-        height: '90%',
-        width: '100%',
-        closeOnOutsideClick: true
-    })
-}
+  editor.commands.showPopup({
+    html: modal.card,
+    center: true,
+    closeOnOutsideClick: true,
+    onMount: () => {
+      if (ace && editorDiv) {
+        try {
+          aceEditor = ace.edit(editorDiv, {
+            mode: 'ace/mode/html',
+            theme: 'ace/theme/monokai',
+            fontSize: '13px',
+            wrap: true,
+            tabSize: 2,
+            enableBasicAutocompletion: true,
+            enableLiveAutocompletion: true,
+            // Security: Ace's HTML syntax-check worker would be fetched at runtime. Ace is bundled and its
+            // dynamic loader is disabled (src/editor/vendor.ts), so the worker is turned off.
+            useWorker: false,
+          });
+          ctx.state.aceEditor = aceEditor;
+          // Ace appends its autocomplete popup to `document.body` by default, i.e. the HOST page, outside this
+          // editor's shadow root and its Ace CSS (unstyled, shifts the page layout). Give this editor's completer
+          // a parent inside the editor (bug noted in IFRAME_REMOVAL_PLAN §1.3).
+          const { Autocomplete } = (ace as any).require('ace/autocomplete');
+          Autocomplete.for(aceEditor).parentNode = ctx.overlayLayer;
+          aceEditor.setValue(editor.getHTML(), 1);
+        } catch (e) {
+          console.warn('Failed to initialize Ace Editor, falling back to textarea', e);
+          editorDiv.style.display = 'none';
+          fallbackTextarea.style.display = 'block';
+        }
+      } else {
+        editorDiv.style.display = 'none';
+        fallbackTextarea.style.display = 'block';
+      }
+    },
+  });
+};

@@ -1,9 +1,10 @@
 import { Editor } from "@tiptap/core";
-import { iframeDocument } from "../globalVariables";
+import { getContext } from "../context";
 import { TextSelection } from "prosemirror-state";
 
 export const toc = (editor: Editor) => {
-  const tocBtn = iframeDocument.getElementById("toc-btn");
+  const ctx = getContext(editor);
+  const tocBtn = ctx.root.getElementById("toc-btn");
 
   if (!tocBtn) return;
   
@@ -45,7 +46,8 @@ export const toc = (editor: Editor) => {
     editor.commands.insertContent(content.outerHTML);
   });
 
-  iframeDocument.addEventListener("click", 
+  // Scoped to this editor: #anchor links inside it scroll to targets inside it.
+  ctx.listen(ctx.root, "click", 
     (e) => {
     const target = e.target as HTMLElement;
 
@@ -58,7 +60,7 @@ export const toc = (editor: Editor) => {
     const id = link.getAttribute("href")?.slice(1);
     if (!id) return;
 
-    const el = iframeDocument.getElementById(id);
+    const el = ctx.root.getElementById(id);
     if (!el) return;
 
 

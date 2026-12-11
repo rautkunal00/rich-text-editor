@@ -1,0 +1,110 @@
+import { Editor } from "@tiptap/core";
+export interface TiptapEditorOptions {
+    selector?: string;
+    editorConfig?: EditorOptions;
+}
+export interface AiAskPayload {
+    selectedText: string;
+    instruction: string;
+}
+export type ImageUploadHandler = (file: File) => Promise<string>;
+export type AiAskHandler = (payload: AiAskPayload) => Promise<string>;
+export type ContentFormat = 'html' | 'markdown';
+export interface EditorOptions {
+    disabled?: boolean;
+    showMenu?: boolean;
+    showToolbar?: boolean;
+    height?: string;
+    width?: string;
+    cssFiles?: string;
+    resize?: boolean;
+    displayWordCount?: boolean;
+    footerMessage?: string;
+    characterLimit?: number | null;
+    onImageUpload?: ImageUploadHandler;
+    onAiAsk?: AiAskHandler;
+    format?: ContentFormat;
+    quickActions?: boolean;
+}
+export interface EditorAPI {
+    setContent: (content: string, options?: {
+        format?: ContentFormat;
+    }) => void;
+    getContent: () => string;
+    getMarkdown: () => string;
+    getContentAsText: () => string;
+    destroy: () => void;
+    enable: () => void;
+    disable: () => void;
+    onUpdate: (fn: (editor: Editor) => void) => void;
+    onSelectionUpdate: (fn: (editor: Editor) => void) => void;
+    onFocus: (fn: (editor: Editor) => void) => void;
+    onBlur: (fn: (editor: Editor) => void) => void;
+    onDestroy: (fn: (editor: Editor) => void) => void;
+    afterInit: (fn: (editor: Editor) => void) => void;
+    onPaste: (fn: (editor: Editor) => void) => void;
+    onDrop: (fn: (editor: Editor) => void) => void;
+}
+declare global {
+    interface HTMLElementTagNameMap {
+        'wolken-rich-text-editor': HTMLElement;
+    }
+    namespace JSX {
+        interface IntrinsicElements {
+            'wolken-rich-text-editor': any;
+        }
+    }
+}
+---
+import { EditorAPI, TiptapEditorOptions, EditorOptions } from './globalInterface';
+declare class WolkenRichTextEditor extends HTMLElement {
+    private _editorConfig;
+    private _api;
+    private _initPromise;
+    private _isInitialized;
+    private _apiReady;
+    private _resolveApiReady;
+    private _resetApiReady;
+    private _getApi;
+    static get observedAttributes(): string[];
+    constructor();
+    connectedCallback(): void;
+    attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void;
+    get editorConfig(): EditorOptions;
+    set editorConfig(val: EditorOptions);
+    get onImageUpload(): ((file: File) => Promise<string>) | undefined;
+    set onImageUpload(fn: ((file: File) => Promise<string>) | undefined);
+    get onAiAsk(): ((payload: {
+        selectedText: string;
+        instruction: string;
+    }) => Promise<string>) | undefined;
+    set onAiAsk(fn: ((payload: {
+        selectedText: string;
+        instruction: string;
+    }) => Promise<string>) | undefined);
+    private attributeToProperty;
+    private parseAttributeValue;
+    private readAttributes;
+    initialize(): Promise<void>;
+    setContent(content: string, options?: {
+        format?: 'html' | 'markdown';
+    }): Promise<void>;
+    getContent(): Promise<string>;
+    getMarkdown(): Promise<string>;
+    getContentAsText(): Promise<string>;
+    destroy(): Promise<void>;
+    enable(): Promise<void>;
+    disable(): Promise<void>;
+    onUpdate(fn: (editor: any) => void): Promise<void>;
+    onSelectionUpdate(fn: (editor: any) => void): Promise<void>;
+    onFocus(fn: (editor: any) => void): Promise<void>;
+    onBlur(fn: (editor: any) => void): Promise<void>;
+    onDestroy(fn: (editor: any) => void): Promise<void>;
+    afterInit(fn: (editor: any) => void): Promise<void>;
+    onPaste(fn: (editor: any) => void): Promise<void>;
+    onDrop(fn: (editor: any) => void): Promise<void>;
+    disconnectedCallback(): void;
+}
+declare const initRichTextEditor: (options: TiptapEditorOptions) => Promise<EditorAPI>;
+export { initRichTextEditor, WolkenRichTextEditor };
+export type { EditorOptions, EditorAPI, ContentFormat, ImageUploadHandler, AiAskHandler, AiAskPayload, TiptapEditorOptions, } from './globalInterface';

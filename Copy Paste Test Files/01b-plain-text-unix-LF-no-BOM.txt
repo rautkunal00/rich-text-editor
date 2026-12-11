@@ -1,0 +1,5 @@
+Unix line endings (LF only), no BOM.
+Line two.
+
+Line four after blank.
+Café 日本 🚀

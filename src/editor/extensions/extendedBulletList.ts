@@ -4,9 +4,11 @@ export const ExtendedBulletList = BulletList.extend({
   addAttributes() {
     return {
       listStyleType: {
-        default: 'disc',
-        parseHTML: element => element.style.listStyleType || 'disc',
+        // null = no inline style, so nested lists keep the browser's disc → circle → square sequence
+        default: null,
+        parseHTML: element => element.style.listStyleType || null,
         renderHTML: attributes => {
+          if (!attributes.listStyleType) return {}
           return {
             style: `list-style-type: ${attributes.listStyleType}`,
           }

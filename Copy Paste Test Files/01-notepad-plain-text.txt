@@ -1,0 +1,73 @@
+﻿COPY PASTE TEST - PLAIN TEXT (open in Notepad)
+==============================================
+
+SECTION 1 - Paragraphs and blank lines
+First paragraph line one.
+First paragraph line two (a hard line break, no blank line).
+
+Second paragraph after ONE blank line.
+
+
+Third paragraph after TWO blank lines.
+
+SECTION 2 - Tabs and spacing
+Name	Qty	Price	Note
+Widget	3	4.50	first row
+Gadget	12	19.99	second row
+Gizmo		0.00	empty middle cell
+Indented with 4 spaces:    four spaces then text
+Multiple    spaces    inside    a    line
+	Leading tab then text
+Trailing spaces here:      
+
+SECTION 3 - Unicode, symbols, emoji
+Accents: café naïve über ñ å ø ß ç
+CJK: 日本語のテキスト / 中文文本 / 한국어
+RTL: مرحبا بالعالم / שלום עולם
+Indic: नमस्ते दुनिया
+Greek: Ελληνικά Ωμέγα
+Emoji: 😀 🚀 👨‍👩‍👧‍👦 🏳️‍🌈 ❤️ 👍🏽
+Symbols: © ® ™ € £ ¥ § ¶ † ‡ • … « » “ smart quotes ” ‘ single ’ – en — em ± × ÷ ≤ ≥ ∞
+Non-breaking spaces:[   ]between brackets
+
+SECTION 4 - Markdown-looking text (the editor converts this on a normal paste; Ctrl+Shift+V keeps it literal)
+# Heading level one
+## Heading level two
+
+Some **bold** text, some *italic* text, some ~~struck~~ text and `inline code`.
+
+- bullet one
+- bullet two
+  - nested bullet
+
+1. numbered one
+2. numbered two
+
+> a block quote
+
+[a markdown link](https://example.com) and ![image](https://example.com/a.png)
+
+SECTION 5 - Markup-looking text (must stay TEXT, never become real markup)
+<b>not bold</b> <i>not italic</i> <u>not underlined</u>
+<script>alert("script-in-plain-text")</script>
+<img src=x onerror=alert("img-in-plain-text")>
+<a href="javascript:alert(1)">javascript link as text</a>
+&lt;already-escaped&gt; &amp; &nbsp; &copy;
+
+SECTION 6 - URLs and addresses
+https://example.com/path/page?query=1&other=two#fragment
+https://example.com/café?q=日本&name=José
+www.example.com (no scheme)
+mailto:someone@example.com?subject=Hello%20there
+tel:+1-555-123-4567
+javascript:alert(1)   (unsafe scheme as plain text)
+C:\Users\Test\Documents\file.txt
+
+SECTION 7 - One very long line (no breaks, 600 characters)
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+
+SECTION 8 - Whitespace-only lines follow
+   
+	
+
+END OF FILE MARKER

@@ -1,33 +1,25 @@
-import { iframeDocument, iframeWindow } from '../globalVariables';
-import { loadScript } from '../dynamicFunctions';
+import type { Editor } from '@tiptap/core';
+import { getContext } from '../context';
+import { iro, renderIcons } from '../vendor';
 
-// Global state to track active color picker
-let activeColorPicker: HTMLElement | null = null;
-let iroLoaded = false;
+/**
+ * Security: the "A" color glyph used to be built with innerHTML and an interpolated `color`. It is built with DOM
+ * APIs now; assigning style.color goes through the CSS parser, so a crafted value cannot inject markup or extra
+ * declarations.
+ */
+const createColorGlyph = (doc: Document, color: string): HTMLSpanElement => {
+    const glyph = doc.createElement('span');
+    glyph.textContent = 'A';
+    glyph.style.color = color;
+    glyph.style.textDecoration = 'underline';
+    glyph.style.fontWeight = 'bold';
+    glyph.style.fontSize = '22px';
+    return glyph;
+};
 
-const ensureIroLoaded = async (): Promise<any> => {
-    if (iroLoaded && iframeWindow.iro) {
-        return iframeWindow.iro;
-    }
-
-    try {
-        // Load iro from CDN in the iframe context
-        await loadScript('https://cdn.jsdelivr.net/npm/@jaames/iro@5', iframeDocument);
-
-        // Wait a bit for the script to initialize
-        await new Promise(resolve => setTimeout(resolve, 100));
-
-        if (iframeWindow.iro) {
-            iroLoaded = true;
-            return iframeWindow.iro;
-        } else {
-            throw new Error('iro library failed to load properly');
-        }
-    } catch (error) {
-        console.error('Failed to load iro library:', error);
-        throw new Error('Failed to load color picker library');
-    }
-}
+// The open palette is tracked per editor (ctx.state.state.activeColorPicker).
+// iro is bundled (src/editor/vendor.ts) and imported directly; it is not fetched from a CDN at runtime.
+const ensureIroLoaded = async (): Promise<any> => iro;
 
 const createColorPicker = async (container: HTMLElement, onChange: (hex: string) => void, currentColor: string = '#f00'): Promise<any> => {
     try {
@@ -51,7 +43,9 @@ const createColorPicker = async (container: HTMLElement, onChange: (hex: string)
         container.style.justifyContent = 'center';
         container.style.gap = '0px';
 
-        const picker = iro.ColorPicker(container!, {
+        const mount = container.ownerDocument.createElement('div');
+        container.appendChild(mount);
+        const picker = iro.ColorPicker(mount, {
             color: '#ff0000', // Always start with red to ensure wheel is visible
             width: 120,
             layout: [
@@ -86,7 +80,10 @@ const createColorPicker = async (container: HTMLElement, onChange: (hex: string)
     }
 }
 
-export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex: string) => void, toolbar: HTMLElement) => {
+export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex: string) => void, toolbar: HTMLElement, editor: Editor) => {
+    // Per-instance context: this editor's document/window and its own "open palette" state.
+    const ctx = getContext(editor);
+    const { doc, state } = ctx;
     let isColorpaletteOpen = false;
     let colorContainer: HTMLElement | null = null;
     let currentColor = ''; // No default color - start with original icon
@@ -111,7 +108,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                 // Check if button has any content
                 if (button.innerHTML.trim() === '') {
                     // Create icon element if button is completely empty
-                    icon = iframeDocument.createElement('i');
+                    icon = doc.createElement('i');
                     icon.setAttribute('data-lucide', 'baseline');
                     button.appendChild(icon);
                 } else {
@@ -133,7 +130,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                     icon.style.color = color;
                 } else {
                     // For other buttons, use "A" as fallback
-                    icon.innerHTML = `<span style="color: ${color}; text-decoration: underline; font-weight: bold; font-size: 22px;">A</span>`;
+                    icon.replaceChildren(createColorGlyph(doc, color));
                     icon.removeAttribute('data-lucide');
                 }
             } else {
@@ -145,14 +142,15 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                 if (isTextColorButton || isHighlightColorButton) {
                     // For both text color and highlight color buttons, recreate the icon with the new color
                     const originalIcon = button.dataset.originalIcon || (isTextColorButton ? 'baseline' : 'highlighter');
-                    button.innerHTML = `<i data-lucide="${originalIcon}" style="color: ${color};"></i>`;
+                    // Security: built with DOM APIs; `color` and `originalIcon` are never parsed as HTML.
+                    const coloredIcon = doc.createElement('i');
+                    coloredIcon.setAttribute('data-lucide', originalIcon);
+                    coloredIcon.style.color = color;
+                    button.replaceChildren(coloredIcon);
                     // Reinitialize the Lucide icon
-                    const lucide = (iframeWindow as any).lucide;
-                    if (typeof lucide?.createIcons === 'function') {
-                        lucide.createIcons();
-                    }
+                    renderIcons(ctx.root);
                 } else {
-                    button.innerHTML = `<span style="color: ${color}; text-decoration: underline; font-weight: bold; font-size: 22px;">A</span>`;
+                    button.replaceChildren(createColorGlyph(doc, color));
                 }
             }
         } else {
@@ -170,20 +168,14 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                 delete button.dataset.originalIcon;
                 
                 // Reinitialize the Lucide icon
-                const lucide = (iframeWindow as any).lucide;
-                if (typeof lucide?.createIcons === 'function') {
-                    lucide.createIcons();
-                }
+                renderIcons(ctx.root);
             } else if (button.dataset.originalContent) {
                 // Restore original button content
                 button.innerHTML = button.dataset.originalContent;
                 delete button.dataset.originalContent;
                 
                 // Reinitialize the Lucide icon
-                const lucide = (iframeWindow as any).lucide;
-                if (typeof lucide?.createIcons === 'function') {
-                    lucide.createIcons();
-                }
+                renderIcons(ctx.root);
             }
         }
     };
@@ -194,7 +186,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
             isColorpaletteOpen = false;
             colorContainer.remove();
             colorContainer = null;
-            activeColorPicker = null;
+            state.activeColorPicker = null;
             // Reset the iro picker initialization flag so Advanced button works again
             iroPickerInitialized = false;
         }
@@ -202,9 +194,9 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
 
     // Function to close any active color picker
     const closeActiveColorPicker = () => {
-        if (activeColorPicker && activeColorPicker !== colorContainer) {
-            activeColorPicker.remove();
-            activeColorPicker = null;
+        if (state.activeColorPicker && state.activeColorPicker !== colorContainer) {
+            state.activeColorPicker.remove();
+            state.activeColorPicker = null;
         }
     };
 
@@ -235,7 +227,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
     };
 
     // Add event listeners
-    iframeDocument.addEventListener('click', handleDocumentClick);
+    const removeDocumentClick = ctx.listen(ctx.root, 'click', handleDocumentClick);
     toolbar.addEventListener('click', handleToolbarClick);
 
     button.addEventListener('click', (event: MouseEvent) => {
@@ -248,12 +240,12 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
             closeActiveColorPicker();
 
             isColorpaletteOpen = true;
-            colorContainer = iframeDocument.createElement('div');
+            colorContainer = doc.createElement('div');
             colorContainer.id = 'color-picker-container';
-            activeColorPicker = colorContainer;
+            state.activeColorPicker = colorContainer;
 
             // Create palette container
-            const paletteContainer = iframeDocument.createElement('div');
+            const paletteContainer = doc.createElement('div');
             paletteContainer.id = 'color-palette';
             paletteContainer.style.cssText = `
                 display: block;
@@ -267,7 +259,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
             // Add swatches
             const swatches = ['#ff0000', '#00ff00', '#0000ff', '#000000', '#ffffff']
             swatches.forEach((hex) => {
-                const swatch = iframeDocument.createElement('div');
+                const swatch = doc.createElement('div');
                 swatch.style.cssText = `
                     background: ${hex};
                     width: 24px;
@@ -296,7 +288,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
             });
 
             // Create button container
-            const buttonContainer = iframeDocument.createElement('div');
+            const buttonContainer = doc.createElement('div');
             buttonContainer.style.cssText = `
                 display: flex;
                 gap: 6px;
@@ -305,7 +297,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
             `;
 
             // Advanced button
-            const advancedBtn = iframeDocument.createElement('button');
+            const advancedBtn = doc.createElement('button');
             advancedBtn.textContent = 'Advanced';
             advancedBtn.style.cssText = `
                 flex: 1;
@@ -328,7 +320,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                 if (!iroPickerInitialized) {
                     try {
                         // iro is available, proceed with creation
-                        const container = iframeDocument.createElement('div');
+                        const container = doc.createElement('div');
                         container.style.cssText = `
                             padding: 10px;
                             background: #fff;
@@ -345,7 +337,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                         }, currentColor || '#f00');
 
                         // Create hex input container
-                        const hexInputContainer = iframeDocument.createElement('div');
+                        const hexInputContainer = doc.createElement('div');
                         hexInputContainer.style.cssText = `
                             display: flex;
                             align-items: center;
@@ -355,7 +347,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                         `;
 
                         // Create hex label
-                        const hexLabel = iframeDocument.createElement('span');
+                        const hexLabel = doc.createElement('span');
                         hexLabel.textContent = 'HEX:';
                         hexLabel.style.cssText = `
                             font-size: 11px;
@@ -364,7 +356,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                         `;
 
                         // Create hex input
-                        const hexInput = iframeDocument.createElement('input');
+                        const hexInput = doc.createElement('input');
                         hexInput.type = 'text';
                         const initialColor = currentColor || '#f00';
                         hexInput.value = initialColor;
@@ -419,7 +411,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                         container.appendChild(hexInputContainer);
 
                         // Create confirm button container
-                        const confirmContainer = iframeDocument.createElement('div');
+                        const confirmContainer = doc.createElement('div');
                         confirmContainer.style.cssText = `
                             display: flex;
                             gap: 6px;
@@ -427,7 +419,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                         `;
 
                         // Create confirm button
-                        const confirmBtn = iframeDocument.createElement('button');
+                        const confirmBtn = doc.createElement('button');
                         confirmBtn.textContent = 'Apply';
                         confirmBtn.style.cssText = `
                             flex: 1;
@@ -464,7 +456,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
                         };
 
                         // Create reset button for advanced view
-                        const advancedResetBtn = iframeDocument.createElement('button');
+                        const advancedResetBtn = doc.createElement('button');
                         advancedResetBtn.textContent = 'Reset';
                         advancedResetBtn.style.cssText = `
                             flex: 1;
@@ -529,7 +521,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
             }
 
             // Reset button
-            const clearcolorBtn = iframeDocument.createElement('button');
+            const clearcolorBtn = doc.createElement('button');
             clearcolorBtn.id = 'clear-color-btn';
             clearcolorBtn.textContent = 'Reset';
             clearcolorBtn.style.cssText = `
@@ -569,22 +561,23 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
             buttonContainer.appendChild(clearcolorBtn);
             colorContainer.appendChild(buttonContainer);
 
-            const container = iframeDocument.createElement('div');
+            const container = doc.createElement('div');
 
             // Position the color picker
-            const buttonRect = button.getBoundingClientRect();
-            const toolbarRect = toolbar.getBoundingClientRect();
+            // Editor-viewport coordinates (the containing block of this fixed palette), as frame coordinates were.
+            const buttonRect = ctx.toLocal(button.getBoundingClientRect());
+            const toolbarRect = ctx.toLocal(toolbar.getBoundingClientRect());
             const pickerWidth = 189;
             const pickerHeight = 180;
 
             // Calculate initial position
-            let top = buttonRect.bottom + iframeWindow.scrollY;
-            let left = buttonRect.left + iframeWindow.scrollX;
+            let top = buttonRect.bottom;
+            let left = buttonRect.left;
 
             // Adjust position to stay within viewport
-            const viewportWidth = iframeWindow.innerWidth;
-            const viewportHeight = iframeWindow.innerHeight;
-            const scrollY = iframeWindow.scrollY;
+            const { width: viewportWidth, height: viewportHeight } = ctx.viewport();
+            // The editor viewport does not scroll (as the frame viewport did not).
+            const scrollY = 0;
 
             // Check right edge
             if (left + pickerWidth > viewportWidth) {
@@ -626,7 +619,7 @@ export const createColorPickerWithPalette = (button: HTMLElement, onChange: (hex
 
     // Cleanup function to remove event listeners
     return () => {
-        iframeDocument.removeEventListener('click', handleDocumentClick);
+        removeDocumentClick();
         toolbar.removeEventListener('click', handleToolbarClick);
     };
 }

@@ -1,0 +1,23 @@
+{
+  "name": "wolken-rich-text-editor-angular-build-tools",
+  "private": true,
+  "description": "Angular 14 toolchain used only to compile the Angular wrapper. Compiling with Angular 14 produces partial-Ivy output that Angular 14 and every later version can link. Kept in its own folder so these @angular/* copies are never resolved by apps that consume the wrapper.",
+  "devDependencies": {
+    "@angular/common": "~14.2.12",
+    "@angular/compiler": "~14.2.12",
+    "@angular/compiler-cli": "~14.2.12",
+    "@angular/core": "~14.2.12",
+    "@angular/forms": "~14.2.12",
+    "@angular/platform-browser": "~14.2.12",
+    "@types/node": "16.18.126",
+    "ng-packagr": "~14.2.2",
+    "rxjs": "~7.5.0",
+    "tslib": "^2.3.0",
+    "typescript": "~4.8.4",
+    "wolken-rich-text-editor": "file:../../..",
+    "zone.js": "~0.11.4"
+  },
+  "overrides": {
+    "@types/node": "16.18.126"
+  }
+}

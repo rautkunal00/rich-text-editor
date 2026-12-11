@@ -1,5 +1,5 @@
 import { Extension } from '@tiptap/core'
-import { iframeDocument } from '../globalVariables'
+import { getContext } from '../context'
 
 export const VisualBlocks = Extension.create({
     name: 'visualBlocks',
@@ -7,7 +7,7 @@ export const VisualBlocks = Extension.create({
     addCommands() {
         return {
             toggleVisualBlocks: () => () => {
-                const editorHTML = iframeDocument.querySelector('.tiptap-editor') as HTMLElement;
+                const editorHTML = getContext(this.editor).root.querySelector('.tiptap-editor') as HTMLElement;
                 editorHTML.classList.toggle('tiptap-visual-blocks');
                 return true;
             }

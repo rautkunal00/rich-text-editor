@@ -1,20 +1,35 @@
 import { Editor } from '@tiptap/core';
-import { iframeDocument } from '../globalVariables';
+import { getContext } from '../context';
 
 export const addAdditionalButtons = (editor: Editor) => {
-    iframeDocument.getElementById('insert-datetime-btn')?.addEventListener('click', () => {
+  const { root } = getContext(editor);
+    root.getElementById('insert-datetime-btn')?.addEventListener('click', () => {
         const now = new Date();
         const formattedDate = now.toLocaleString();
         editor.chain().focus().insertContent(formattedDate).run();
     });
-    iframeDocument.getElementById('visual-block-btn')?.addEventListener('click', () => {
+    root.getElementById('visual-block-btn')?.addEventListener('click', () => {
         editor.commands.toggleVisualBlocks();
     });
-    iframeDocument.getElementById('visual-chars-btn')?.addEventListener('click', () => {
+    root.getElementById('visual-chars-btn')?.addEventListener('click', () => {
         editor.commands.toggleVisualCharacters();
     });
-    iframeDocument.getElementById('toggle-code-btn')?.addEventListener('click', () => {
+
+    const codeBtn = root.getElementById('toggle-code-btn');
+    codeBtn?.addEventListener('click', () => {
         editor.chain().focus().toggleCode().run();
     });
 
-}
+    const sync = () => {
+        if (codeBtn) {
+            if (editor.isActive('code')) {
+                codeBtn.classList.add('active');
+            } else {
+                codeBtn.classList.remove('active');
+            }
+        }
+    };
+
+    editor.on('update', sync);
+    editor.on('selectionUpdate', sync);
+};

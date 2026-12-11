@@ -1,0 +1,24 @@
+{
+  "title": "Copy paste JSON",
+  "unicode": "Accents: café naïve über ñ å ø ß ç",
+  "nested": {
+    "list": [
+      1,
+      2,
+      3
+    ],
+    "html": "<b>text</b>",
+    "empty": "",
+    "nothing": null
+  },
+  "table": [
+    {
+      "name": "Widget",
+      "qty": 3
+    },
+    {
+      "name": "Gadget",
+      "qty": 12
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multiple editors</title>
+  <style>body { margin: 16px; font-family: Arial, sans-serif; } wolken-rich-text-editor { margin-bottom: 24px; }</style>
+</head>
+<body>
+  <!-- a and b: identical configuration -->
+  <wolken-rich-text-editor id="a" width="800px" height="220px" show-toolbar="true" display-word-count="true" data-initial="<p>alpha text</p>"></wolken-rich-text-editor>
+  <wolken-rich-text-editor id="b" width="800px" height="220px" show-toolbar="true" display-word-count="true" data-initial="<p>bravo text</p>"></wolken-rich-text-editor>
+  <!-- c: different configuration (character limit, no word count) -->
+  <wolken-rich-text-editor id="c" width="800px" height="220px" show-toolbar="true" character-limit="200" data-initial="<p>charlie text</p>"></wolken-rich-text-editor>
+  <div id="dynamic"></div>
+  <script type="module" src="/tests/e2e/pages/harness.js"></script>
+</body>
+</html>

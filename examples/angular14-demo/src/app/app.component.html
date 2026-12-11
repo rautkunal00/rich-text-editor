@@ -1,0 +1,48 @@
+<div class="page">
+  <header>
+    <h1>wolken-rich-text-editor-angular</h1>
+    <p>Angular 14 <code>&lt;wolken-rich-text-editor-ng&gt;</code> wrapper over the core <code>dist</code> build.</p>
+  </header>
+
+  <form [formGroup]="form">
+    <wolken-rich-text-editor-ng
+      formControlName="body"
+      [format]="format"
+      height="280px"
+      [displayWordCount]="true"
+      [resize]="true"
+      [onImageUpload]="onImageUpload"
+      [onAiAsk]="onAiAsk"
+      (ready)="onReady()"
+      (editorFocus)="log('focus')"
+      (editorBlur)="log('blur')"
+    ></wolken-rich-text-editor-ng>
+  </form>
+
+  <div class="controls">
+    <button type="button" id="toggle-disabled" (click)="toggleDisabled()">
+      {{ body.disabled ? 'Enable' : 'Disable' }} editor
+    </button>
+    <button type="button" id="set-value" (click)="setFromForm()">Set value from the form</button>
+    <button type="button" id="set-content" (click)="setViaApi()">Set content via component API</button>
+    <label>
+      Form value format
+      <select id="format" [value]="format" (change)="setFormat($any($event.target).value)">
+        <option value="html">HTML</option>
+        <option value="markdown">Markdown</option>
+      </select>
+    </label>
+    <span class="status">ready: <b id="ready">{{ ready }}</b></span>
+  </div>
+
+  <section class="panels">
+    <div>
+      <h2>Live {{ format === 'markdown' ? 'Markdown' : 'HTML' }} value (form control)</h2>
+      <pre id="value">{{ body.value }}</pre>
+    </div>
+    <div>
+      <h2>Events</h2>
+      <pre id="events">{{ events.join('\n') }}</pre>
+    </div>
+  </section>
+</div>

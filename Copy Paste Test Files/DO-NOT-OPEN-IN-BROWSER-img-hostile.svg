@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" onload="alert('XSS-svg-file-onload')"><script>alert('XSS-svg-file-script')</script><rect width="200" height="80" fill="#c2185b"/><text x="10" y="45" fill="#fff" font-size="18" font-family="Arial">hostile SVG</text></svg>

@@ -1,69 +1,69 @@
 import { Editor } from '@tiptap/core';
-import { iframeDocument } from '../globalVariables';
-
-let copiedMarks: { type: string; attrs: any }[] = [];
-let isPainterActive = false;
+import { getContext } from '../context';
+import { showToolbarHint } from '../shared/toolbarHint';
 
 export const setupFormatPainter = (editor: Editor) => {
-  const painterBtn = iframeDocument.getElementById('format-painter-btn');
+  const ctx = getContext(editor);
+  const painterBtn = ctx.root.getElementById('format-painter-btn');
+  // Per-editor painter state (it used to be module-level, so arming the painter in one editor painted the next
+  // selection in another editor).
+  const painter: NonNullable<typeof ctx.state.formatPainter> = { copiedMarks: [], active: false };
+  ctx.state.formatPainter = painter;
 
   painterBtn?.addEventListener('click', () => {
     const { from, to, empty } = editor.state.selection;
 
     if (empty || from === to) {
-      alert('Select text to copy formatting from.');
+      showToolbarHint(painterBtn, 'Select text to copy formatting from.');
       return;
     }
 
     // copying the format
     const slice = editor.state.doc.cut(from, to);
     const marksSet = new Set<string>();
-    copiedMarks = [];
+    painter.copiedMarks = [];
 
     slice.content.descendants((node) => {
       node.marks.forEach((mark) => {
         if (!marksSet.has(mark.type.name)) {
           marksSet.add(mark.type.name);
-          copiedMarks.push({ type: mark.type.name, attrs: mark.attrs });
+          painter.copiedMarks.push({ type: mark.type.name, attrs: mark.attrs });
         }
       });
       return true;
     });
 
-    if (copiedMarks.length === 0) {
-      // alert('No formatting found in the selected text.');
-    } else {
-      isPainterActive = true;
+    if (painter.copiedMarks.length > 0) {
+      painter.active = true;
       painterBtn.classList.add('active');
-      // alert('Formatting copied. Now select text to apply it.');
     }
   });
 
   // Applying the copied format
   const applyFormattingIfNeeded = () => {
-    if (!isPainterActive || copiedMarks.length === 0) return;
+    if (!painter.active || painter.copiedMarks.length === 0) return;
 
     const { from, to, empty } = editor.state.selection;
     if (empty || from === to) return;
 
     let chain = editor.chain().focus().setTextSelection({ from, to });
 
-    copiedMarks.forEach(({ type, attrs }) => {
+    painter.copiedMarks.forEach(({ type, attrs }) => {
       chain = chain.setMark(type, attrs);
     });
 
     chain.run();
 
-    isPainterActive = false;
-    copiedMarks = [];
+    painter.active = false;
+    painter.copiedMarks = [];
     painterBtn?.classList.remove('active');
-    // alert('Formatting applied.');
   };
 
-  // Listening for user finalizing selection
-  iframeDocument.addEventListener('mouseup', applyFormattingIfNeeded);
-  iframeDocument.addEventListener('keyup', (e) => {
-    if (e.key === 'Shift' || e.key.startsWith('Arrow')) {
+  // Listening for the user finalizing a selection in THIS editor
+  ctx.listen(ctx.root, 'mouseup', applyFormattingIfNeeded);
+  ctx.listen(ctx.root, 'keyup', (e) => {
+    const key = (e as KeyboardEvent).key;
+    if (key === 'Shift' || key.startsWith('Arrow')) {
       applyFormattingIfNeeded();
     }
   });

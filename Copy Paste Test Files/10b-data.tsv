@@ -1,0 +1,7 @@
+Item	Quantity	Unit price	Note
+Widget	3	4.50	plain
+Gadget, large	12	19.99	comma inside quotes
+Gizmo		0.00	empty quantity
+Café 日本	7	1,234.56	unicode and thousands separator
+Multi line	1	2.00	line break inside a quoted cell
+"Quoted" name	2	3.00	quotes inside a cell

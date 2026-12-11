@@ -1,0 +1,159 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R /F5 9 0 R >> >> /Contents 10 0 R /Annots [12 0 R] >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R /F3 7 0 R /F4 8 0 R /F5 9 0 R >> >> /Contents 11 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>
+endobj
+10 0 obj
+<< /Length 4074 >>
+stream
+BT 0.12 0.24 0.55 rg /F2 22 Tf 60 780 Td (Copy Paste Test - PDF Document) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 758 Td (Select text with the mouse in a PDF viewer, copy, paste into the editor. PDF text arrives as plain text with hard line breaks.) Tj ET
+1.2 w 60 750 m 535 750 l S
+BT 0 0 0 rg /F2 15 Tf 60 725 Td (1. Fonts, styles and colors) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 705 Td (Helvetica regular, ) Tj ET
+BT 0 0 0 rg /F2 11 Tf 160 705 Td (Helvetica bold, ) Tj ET
+BT 0 0 0 rg /F3 11 Tf 250 705 Td (Helvetica oblique, ) Tj ET
+BT 0 0 0 rg /F4 11 Tf 350 705 Td (Courier monospaced, ) Tj ET
+BT 0 0 0 rg /F5 11 Tf 470 705 Td (Times Roman) Tj ET
+BT 0.85 0.1 0.1 rg /F1 11 Tf 60 688 Td (Red text) Tj ET
+BT 0.1 0.35 0.8 rg /F1 11 Tf 130 688 Td (blue text) Tj ET
+BT 0.1 0.55 0.2 rg /F1 11 Tf 200 688 Td (green text) Tj ET
+BT 0 0 0 rg /F1 18 Tf 280 688 Td (large 18pt) Tj ET
+BT 0 0 0 rg /F1 8 Tf 380 688 Td (small 8pt text) Tj ET
+BT 0 0 0 rg /F2 15 Tf 60 662 Td (2. Wrapped paragraph \(line breaks are hard breaks when copied\)) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 642 Td (Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 628 Td (labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 614 Td (laboris nisi ut aliquip ex ea commodo consequat. Lorem ipsum dolor sit amet, consectetur) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 600 Td (adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 586 Td (ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 572 Td (consequat.) Tj ET
+BT 0 0 0 rg /F2 15 Tf 60 560 Td (3. Bullet and numbered lists) Tj ET
+BT 0 0 0 rg /F1 11 Tf 70 540 Td (•) Tj ET
+BT 0 0 0 rg /F1 11 Tf 85 540 Td (Bullet one) Tj ET
+BT 0 0 0 rg /F1 11 Tf 70 524 Td (•) Tj ET
+BT 0 0 0 rg /F1 11 Tf 85 524 Td (Bullet two with a longer text to see wrapping behavior in the pasted result) Tj ET
+BT 0 0 0 rg /F1 11 Tf 70 508 Td (•) Tj ET
+BT 0 0 0 rg /F1 11 Tf 85 508 Td (Bullet three) Tj ET
+BT 0 0 0 rg /F1 11 Tf 70 484 Td (1.  Numbered one) Tj ET
+BT 0 0 0 rg /F1 11 Tf 70 468 Td (2.  Numbered two) Tj ET
+BT 0 0 0 rg /F1 11 Tf 70 452 Td (3.  Numbered three) Tj ET
+BT 0 0 0 rg /F2 15 Tf 60 425 Td (4. Table \(drawn with lines, so copy yields rows of text\)) Tj ET
+0.85 0.89 0.97 rg 60 360 360 20 re f
+0 g
+BT 0 0 0 rg /F2 11 Tf 66 426 Td (Item) Tj ET
+BT 0 0 0 rg /F2 11 Tf 186 426 Td (Qty) Tj ET
+BT 0 0 0 rg /F2 11 Tf 306 426 Td (Price) Tj ET
+BT 0 0 0 rg /F1 11 Tf 66 406 Td (Widget) Tj ET
+BT 0 0 0 rg /F1 11 Tf 186 406 Td (3) Tj ET
+BT 0 0 0 rg /F1 11 Tf 306 406 Td (4.50) Tj ET
+BT 0 0 0 rg /F1 11 Tf 66 386 Td (Gadget) Tj ET
+BT 0 0 0 rg /F1 11 Tf 186 386 Td (12) Tj ET
+BT 0 0 0 rg /F1 11 Tf 306 386 Td (19.99) Tj ET
+BT 0 0 0 rg /F1 11 Tf 66 366 Td (Gizmo) Tj ET
+BT 0 0 0 rg /F1 11 Tf 186 366 Td () Tj ET
+BT 0 0 0 rg /F1 11 Tf 306 366 Td (0.00) Tj ET
+0.8 w 60 380 m 420 380 l S
+0.8 w 60 360 m 420 360 l S
+0.8 w 60 340 m 420 340 l S
+0.8 w 60 320 m 420 320 l S
+0.8 w 60 300 m 420 300 l S
+0.8 w 60 380 m 60 300 l S
+0.8 w 180 380 m 180 300 l S
+0.8 w 300 380 m 300 300 l S
+0.8 w 420 380 m 420 300 l S
+BT 0 0 0 rg /F2 15 Tf 60 270 Td (5. Links) Tj ET
+BT 0.02 0.39 0.76 rg /F1 11 Tf 60 250 Td (https://example.com/path?x=1&y=2#frag) Tj ET
+0.5 w 60 248 m 232 248 l S
+BT 0 0 0 rg /F1 11 Tf 60 232 Td (\(clickable link annotation above; copying the text copies the visible URL only\)) Tj ET
+BT 0 0 0 rg /F2 15 Tf 60 200 Td (6. Special characters \(PDF base fonts: Latin-1 / WinAnsi only\)) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 182 Td (Accents: café naïve über ñ å ø ß ç) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 166 Td (Symbols: © ® ™ € £ ¥ § • … « » “quotes” ‘single’ – —) Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 150 Td (Markup as text: <b>not bold</b> <script>alert\(1\)</script> & &amp; "quoted") Tj ET
+BT 0 0 0 rg /F1 11 Tf 60 134 Td (javascript:alert\(1\) \(unsafe scheme shown as plain text\)) Tj ET
+BT 0.4 0.4 0.4 rg /F3 9 Tf 60 60 Td (Page 1 of 2) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Length 2480 >>
+stream
+BT 0.12 0.24 0.55 rg /F2 18 Tf 60 780 Td (Page 2: multi-column text and long lines) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 750 Td (Column A. Lorem ipsum dolor sit amet,) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 736 Td (consectetur adipiscing elit, sed do) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 722 Td (eiusmod tempor incididunt ut labore et) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 708 Td (dolore magna aliqua. Ut enim ad minim) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 694 Td (veniam, quis nostrud exercitation ullamco) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 680 Td (laboris nisi ut aliquip ex ea commodo) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 666 Td (consequat. Lorem ipsum dolor sit amet,) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 652 Td (consectetur adipiscing elit, sed do) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 638 Td (eiusmod tempor incididunt ut labore et) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 624 Td (dolore magna aliqua. Ut enim ad minim) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 610 Td (veniam, quis nostrud exercitation ullamco) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 596 Td (laboris nisi ut aliquip ex ea commodo) Tj ET
+BT 0 0 0 rg /F1 10 Tf 60 582 Td (consequat.) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 750 Td (Column B. Lorem ipsum dolor sit amet,) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 736 Td (consectetur adipiscing elit, sed do) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 722 Td (eiusmod tempor incididunt ut labore et) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 708 Td (dolore magna aliqua. Ut enim ad minim) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 694 Td (veniam, quis nostrud exercitation ullamco) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 680 Td (laboris nisi ut aliquip ex ea commodo) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 666 Td (consequat. Lorem ipsum dolor sit amet,) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 652 Td (consectetur adipiscing elit, sed do) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 638 Td (eiusmod tempor incididunt ut labore et) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 624 Td (dolore magna aliqua. Ut enim ad minim) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 610 Td (veniam, quis nostrud exercitation ullamco) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 596 Td (laboris nisi ut aliquip ex ea commodo) Tj ET
+BT 0 0 0 rg /F1 10 Tf 310 582 Td (consequat.) Tj ET
+BT 0 0 0 rg /F2 13 Tf 60 560 Td (Text copied across the two columns above interleaves lines in many PDF viewers.) Tj ET
+BT 0 0 0 rg /F4 10 Tf 60 530 Td (function hello\(name\) {) Tj ET
+BT 0 0 0 rg /F4 10 Tf 60 516 Td (    return "Hello, " + name;   // monospaced code, 4-space indent) Tj ET
+BT 0 0 0 rg /F4 10 Tf 60 502 Td (}) Tj ET
+BT 0.4 0.4 0.4 rg /F3 9 Tf 60 60 Td (Page 2 of 2) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [60 244 232 262] /Border [0 0 0] /A << /S /URI /URI (https://example.com/path?x=1&y=2#frag) >> >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000311 00000 n 
+0000000478 00000 n 
+0000000575 00000 n 
+0000000677 00000 n 
+0000000782 00000 n 
+0000000877 00000 n 
+0000000976 00000 n 
+0000005102 00000 n 
+0000007634 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info << /Title (Copy Paste Test PDF) >> >>
+startxref
+7785
+%%EOF

@@ -2,14 +2,7 @@ import '@tiptap/core'
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
-    fontSize: {
-      setFontSize: (fontSize: string) => ReturnType
-      unsetFontSize: () => ReturnType
-    },
-    fontFamily: {
-      setFontFamily: (font: string) => ReturnType
-      unsetFontFamily: () => ReturnType
-    },
+    // setFontSize / setFontFamily (and unset*) are declared by @tiptap/extension-text-style (TextStyleKit).
     textColor: {
       setTextColor: (color: string) => ReturnType
       unsetTextColor: () => ReturnType
@@ -30,7 +23,7 @@ declare module '@tiptap/core' {
       }) => ReturnType;
       closePopup: () => ReturnType;
     },
-    textDirection: {
+    paragraphDirection: {
       setLTR: () => ReturnType;
       setRTL: () => ReturnType;
     },

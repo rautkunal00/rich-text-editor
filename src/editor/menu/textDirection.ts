@@ -1,9 +1,10 @@
 import { Editor } from '@tiptap/core';
-import { iframeDocument } from '../globalVariables';
+import { getContext } from '../context';
 
 export const textDirectionMenu = (editor: Editor) => {
+  const { root } = getContext(editor);
     
-  iframeDocument.getElementById('left-to-right-btn')?.addEventListener('click', () => {
+  root.getElementById('left-to-right-btn')?.addEventListener('click', () => {
     const isLTRActive = editor.isActive('paragraph', { dir: 'ltr' });
     if (isLTRActive) {
       editor.chain().focus().updateAttributes('paragraph', { dir: null }).run();
@@ -12,7 +13,7 @@ export const textDirectionMenu = (editor: Editor) => {
     }
   });
 
-  iframeDocument.getElementById('right-to-left-btn')?.addEventListener('click', () => {
+  root.getElementById('right-to-left-btn')?.addEventListener('click', () => {
     const isRTLActive = editor.isActive('paragraph', { dir: 'rtl' });
     if (isRTLActive) {
       editor.chain().focus().updateAttributes('paragraph', { dir: null }).run();

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plain text source: pasting must keep this as visible text -->
+<config>
+  <title>Copy &amp; paste test</title>
+  <item id="1" enabled="true">First &lt;item&gt;</item>
+  <item id="2"><![CDATA[<b>cdata</b> stays text]]></item>
+</config>

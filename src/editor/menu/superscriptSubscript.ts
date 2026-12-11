@@ -1,9 +1,10 @@
 import { Editor } from '@tiptap/core';
-import { iframeDocument } from '../globalVariables';
-
+import { getContext } from '../context';
+import { syncToolbarState } from '../shared/editorToolBar';
 export const superscriptSubscript = (editor: Editor) => {
+  const { root } = getContext(editor);
 
-    iframeDocument.getElementById('superscript-btn')?.addEventListener('click', () => {
+    root.getElementById('superscript-btn')?.addEventListener('click', () => {
         
         const isActive = editor.isActive('superscript');
 
@@ -15,7 +16,7 @@ export const superscriptSubscript = (editor: Editor) => {
         }
     });
     
-    iframeDocument.getElementById('subscript-btn')?.addEventListener('click', () => {
+    root.getElementById('subscript-btn')?.addEventListener('click', () => {
         
         const isActive = editor.isActive('subscript');
 
@@ -26,4 +27,21 @@ export const superscriptSubscript = (editor: Editor) => {
             editor.chain().focus().setSubscript().run();
         }
     });
+
+    const superscriptButton = root.getElementById('superscript-btn');
+    const subscriptButton = root.getElementById('subscript-btn');
+
+
+
+    const sync = () => {
+        syncToolbarState(editor, {
+            superscript: superscriptButton,
+            subscript: subscriptButton,
+        });
+    };
+
+
+    editor.on('update', sync);
+    editor.on('selectionUpdate', sync);
+
 }

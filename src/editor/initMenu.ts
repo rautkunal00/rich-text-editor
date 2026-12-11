@@ -1,4 +1,5 @@
 import { Editor } from '@tiptap/core';
+import { EditorOptions } from '../globalInterface';
 import { allowBase64Images } from './extensions/images';
 import { setupAddAnchorDialog } from './menu/addAnchorId';
 import { setupAddLink } from './menu/addLink';
@@ -11,11 +12,11 @@ import { setupImageUpload } from './menu/images';
 import { setupLists } from './menu/lists';
 import { setupFontFamily } from './menu/setupFontFamily';
 import { setupFontSize } from './menu/setupFontSize';
+import { setupLineHeight } from './menu/setupLineHeight';
 import { setupFormatPainter } from './menu/setupFormatPainter';
 import { setupSearchReplace } from './menu/setupSearchReplace';
 import { setupSpellcheckToggle } from './menu/spellCheck';
 import { setupTableMenu } from './menu/tables';
-import { setupTextColor } from './menu/textColorSetup';
 import { setupUndoRedo } from './menu/undoRedo';
 import { setupWordCount } from './menu/wordCount';
 import { setupHeadingStyle } from './menu/heading';
@@ -23,45 +24,54 @@ import { superscriptSubscript } from './menu/superscriptSubscript';
 import { addAdditionalButtons } from './menu/addAdditionalButton';
 import { addEmojisAndCharacters } from './menu/addEmojisAndCharacters';
 import { setupFullscreenToggle } from './menu/fullScreen';
-import { showPreview } from './menu/showPreview'
+import { showPreview } from './menu/showPreview';
 import { addEditSource } from './menu/editSource';
 import { setupHorizontalRule } from './menu/setupHorizontal';
 import { textDirectionMenu } from './menu/textDirection';
 import { pageBreakMenu } from './menu/pageBreakMenu';
 import { setupMediaUpload } from './menu/mediaPicker';
 import { toc } from './menu/table-of-content';
+import { setupIndent } from './menu/indent';
+import { setupBlockquotesAndCode } from './menu/blockquotesAndCode';
+import { setupAiAsk } from './menu/aiAsk';
+import { setupQuickActionsText } from './menu/quickActionsText';
 
-export const initMenu = (editor: Editor, editorElement: HTMLDivElement) => {
+export const initMenu = (editor: Editor, editorElement: HTMLDivElement, editorConfig: EditorOptions = {}) => {
     setupFormatting(editor);
     setupLists(editor);
     setupAlignment(editor);
-    setupTableMenu(editor);
-    setupImageUpload(editor, editorElement);
+    setupIndent(editor);
+    setupBlockquotesAndCode(editor);
+    setupTableMenu(editor, editorElement);
+    if (editorConfig.quickActions !== false) {
+        setupQuickActionsText(editor, editorElement, editorConfig);
+    }
+    setupImageUpload(editor, editorElement, editorConfig);
     setupMediaUpload(editor);
     setupUndoRedo(editor);
     setupClearFormatting(editor);
     setupFontSize(editor);
+    setupLineHeight(editor);
     setupFontFamily(editor);
-    setupTextColor(editor);
     setupCapitalizationMenu(editor);
-    setupWordCount(editor);
+    setupWordCount(editor, editorConfig);
     setupChecklist(editor);
-    setupSpellcheckToggle();
+    setupSpellcheckToggle(editor);
     setupSearchReplace(editor);
     setupFormatPainter(editor);
     setupAddAnchorDialog(editor);
-    setupAddLink(editor);
+    setupAddLink(editor, editorElement);
     allowBase64Images(editor);
     setupHeadingStyle(editor);
     superscriptSubscript(editor);
     addAdditionalButtons(editor);
-    setupAddLink(editor);
     addEmojisAndCharacters(editor);
-    setupFullscreenToggle();
+    setupFullscreenToggle(editor);
     showPreview(editor);
     addEditSource(editor);
     setupHorizontalRule(editor);
     textDirectionMenu(editor);
     pageBreakMenu(editor);
     toc(editor);
-}
+    setupAiAsk(editor, editorConfig);
+};

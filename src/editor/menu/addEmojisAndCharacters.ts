@@ -1,107 +1,111 @@
 import { Editor } from "@tiptap/core";
-import { iframeDocument, iframeWindow } from "../globalVariables";
+import { getContext } from '../context';
+import { createModal } from "../shared/modal";
 
 export const addEmojisAndCharacters = (editor: Editor) => {
-    const button = iframeDocument.getElementById('insert-emoji-char-btn');
-    button?.addEventListener('click', () => {
-        const popupContent = createEmojiPopupWithTabs();
-        popupContent.addEventListener('emoji-select', (e: any) => {
-            editor.commands.insertContent(e.detail);
-        });
-        // get position for popup
-        const rect = button.getBoundingClientRect();
-        const top = rect.bottom + iframeWindow.scrollY;
-        const left = rect.left + iframeWindow.scrollX;
+  const { root, doc } = getContext(editor);
+  const button = root.getElementById('insert-emoji-char-btn');
+  button?.addEventListener('click', () => {
+    const modal = createEmojiPopup(editor);
 
-        editor.commands.showPopup({
-            html: popupContent,
-            position: { top: top, left: left },
-            closeOnOutsideClick: true
-        });
+    (editor.commands as any).showPopup?.({
+      html: modal.card,
+      center: true,
+      closeOnOutsideClick: true,
     });
-}
+  });
+};
 
-const createEmojiPopupWithTabs = (): HTMLDivElement => {
-    const categories = {
-        Emoji: ['😀', '😂', '😍', '😎', '👍', '🎉', '❤️', '🔥'],
-        Symbols: ['©', '®', '™', '✓', '∞', '§', '¶', '•'],
-        Math: ['+', '-', '×', '÷', '=', '≠', '<', '≥']
+const createEmojiPopup = (editor: Editor) => {
+  const { doc } = getContext(editor);
+  const categories: Record<string, string[]> = {
+    Emoji: ['😀', '😂', '😍', '😎', '👍', '🎉', '❤️', '🔥', '✨', '🚀', '💡', '✅', '⚠️', '⭐', '👏', '🎯'],
+    Symbols: ['©', '®', '™', '✓', '∞', '§', '¶', '•', '—', '–', '†', '‡', '°', 'µ', '←', '→'],
+    Math: ['+', '-', '×', '÷', '=', '≠', '≈', '<', '>', '≤', '≥', '±', 'π', '∑', '√', '∫'],
+  };
+
+  const modal = createModal({ title: 'Insert Emoji & Symbol', width: '320px' }, editor);
+
+  const tabHeader = doc.createElement('div');
+  tabHeader.style.cssText = 'display: flex; gap: 4px; background: #f1f5f9; padding: 3px; border-radius: 6px; margin-bottom: 10px;';
+
+  const tabContent = doc.createElement('div');
+  tabContent.style.cssText = 'display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; min-height: 80px;';
+
+  let activeTab = 'Emoji';
+
+  const renderTab = (tabName: string) => {
+    activeTab = tabName;
+    tabContent.innerHTML = '';
+
+    categories[tabName].forEach((char) => {
+      const charBtn = doc.createElement('button');
+      charBtn.type = 'button';
+      charBtn.textContent = char;
+      charBtn.style.cssText = 'display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; font-size: 16px; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff; cursor: pointer; transition: all 0.15s ease;';
+
+      charBtn.addEventListener('mouseenter', () => {
+        charBtn.style.backgroundColor = '#eff6ff';
+        charBtn.style.borderColor = '#93c5fd';
+        charBtn.style.transform = 'scale(1.1)';
+      });
+      charBtn.addEventListener('mouseleave', () => {
+        charBtn.style.backgroundColor = '#ffffff';
+        charBtn.style.borderColor = '#e2e8f0';
+        charBtn.style.transform = 'scale(1)';
+      });
+
+      charBtn.addEventListener('click', () => {
+        editor.chain().focus().insertContent(char).run();
+        (editor.commands as any).closePopup?.();
+      });
+
+      tabContent.appendChild(charBtn);
+    });
+  };
+
+  Object.keys(categories).forEach((tabName) => {
+    const tabBtn = doc.createElement('button');
+    tabBtn.type = 'button';
+    tabBtn.textContent = tabName;
+    tabBtn.style.cssText = 'flex: 1; padding: 5px 8px; border: none; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; transition: all 0.15s ease;';
+
+    const updateTabStyles = () => {
+      Array.from(tabHeader.children).forEach((child) => {
+        const btn = child as HTMLElement;
+        const isActive = btn.textContent === activeTab;
+        btn.style.background = isActive ? '#ffffff' : 'transparent';
+        btn.style.color = isActive ? '#0f172a' : '#64748b';
+        btn.style.boxShadow = isActive ? '0 1px 2px rgba(0,0,0,0.06)' : 'none';
+      });
     };
 
-    const container = iframeDocument.createElement('div');
-    container.style.width = '240px';
-    container.style.border = '1px solid #ccc';
-    container.style.borderRadius = '8px';
-    container.style.overflow = 'hidden';
-    container.style.fontFamily = 'sans-serif';
-    container.style.background = '#fff';
-
-    const tabHeader = iframeDocument.createElement('div');
-    const tabContent = iframeDocument.createElement('div');
-    let activeTab = 'Emoji';
-
-    tabHeader.style.display = 'flex';
-    tabHeader.style.borderBottom = '1px solid #ddd';
-    tabHeader.style.background = '#f8f8f8';
-
-    tabContent.style.padding = '10px';
-    tabContent.style.display = 'flex';
-    tabContent.style.flexWrap = 'wrap';
-    tabContent.style.gap = '8px';
-
-    const renderTab = (tabName: keyof typeof categories) => {
-        activeTab = tabName;
-        tabContent.innerHTML = '';
-
-        categories[tabName].forEach((char) => {
-            const button = iframeDocument.createElement('button');
-            button.className = 'emoji-btn';
-            button.textContent = char;
-            button.style.border = '1px solid #ddd';
-            button.style.borderRadius = '4px';
-            button.style.padding = '5px 8px';
-            button.style.fontSize = '18px';
-            button.style.cursor = 'pointer';
-            button.style.background = 'white';
-
-            button.addEventListener('click', () => {
-                const event = new CustomEvent('emoji-select', { detail: char });
-                container.dispatchEvent(event);
-            });
-
-            tabContent.appendChild(button);
-        });
-    };
-
-    Object.keys(categories).forEach((tabName) => {
-        const tabBtn = iframeDocument.createElement('button');
-        tabBtn.textContent = tabName;
-        tabBtn.style.flex = '1';
-        tabBtn.style.padding = '6px';
-        tabBtn.style.border = 'none';
-        tabBtn.style.background = tabName === activeTab ? '#fff' : '#eee';
-        tabBtn.style.cursor = 'pointer';
-        tabBtn.style.fontWeight = tabName === activeTab ? 'bold' : 'normal';
-
-        tabBtn.addEventListener('click', () => {
-            renderTab(tabName as keyof typeof categories);
-            Array.from(tabHeader.children).forEach((child) => {
-                (child as HTMLElement).style.background = '#eee';
-                (child as HTMLElement).style.fontWeight = 'normal';
-            });
-            tabBtn.style.background = '#fff';
-            tabBtn.style.fontWeight = 'bold';
-        });
-
-        tabHeader.appendChild(tabBtn);
+    tabBtn.addEventListener('click', () => {
+      renderTab(tabName);
+      updateTabStyles();
     });
 
-    container.appendChild(tabHeader);
-    container.appendChild(tabContent);
-    renderTab(activeTab as keyof typeof categories);
+    tabHeader.appendChild(tabBtn);
+  });
 
-    return container;
-}
+  renderTab(activeTab);
 
+  // Initialize active button styling
+  Array.from(tabHeader.children).forEach((child) => {
+    const btn = child as HTMLElement;
+    const isActive = btn.textContent === activeTab;
+    btn.style.background = isActive ? '#ffffff' : 'transparent';
+    btn.style.color = isActive ? '#0f172a' : '#64748b';
+    btn.style.boxShadow = isActive ? '0 1px 2px rgba(0,0,0,0.06)' : 'none';
+  });
 
+  modal.body.appendChild(tabHeader);
+  modal.body.appendChild(tabContent);
 
+  const cancelBtn = modal.createButton('Close', 'secondary', () => {
+    (editor.commands as any).closePopup?.();
+  });
+  modal.actions.appendChild(cancelBtn);
+
+  return modal;
+};

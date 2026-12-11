@@ -8,5 +8,5 @@ export const textColorInit = (button: HTMLButtonElement, editor: Editor, toolbar
         } else {
             editor?.chain().focus().unsetColor().run();
         }
-    }, toolbar);
+    }, toolbar, editor);
 }
