@@ -1,0 +1,28 @@
+{
+  "name": "react-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Vite + React demo of wolken-rich-text-editor-react, using the core package's dist build.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "wolken-rich-text-editor": "file:../..",
+    "wolken-rich-text-editor-react": "file:../../packages/react"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.2"
+  },
+  "overrides": {
+    "rollup": "4.41.1"
+  }
+}

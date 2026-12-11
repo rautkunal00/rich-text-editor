@@ -1,0 +1,7 @@
+/* Global styles. The editor brings its own styles in its shadow root, so no editor stylesheet is needed here. */
+body {
+  margin: 0;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}

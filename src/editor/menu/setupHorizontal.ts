@@ -1,8 +1,9 @@
 import { Editor } from '@tiptap/core'
-import { iframeDocument } from '../globalVariables'
+import { getContext } from '../context';
 
 export const setupHorizontalRule = (editor: Editor) => {
-  const button = iframeDocument.getElementById('horizontal-btn');
+  const { root } = getContext(editor);
+  const button = root.getElementById('horizontal-btn');
   if (!button) return;
 
   button.addEventListener('click', () => {

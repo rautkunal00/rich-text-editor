@@ -1,11 +1,12 @@
 import { Editor } from '@tiptap/core';
-import { iframeDocument } from '../globalVariables';
+import { getContext } from '../context';
 
 export const pageBreakMenu = (editor: Editor) => {
-  const pageBreakBtn = iframeDocument.getElementById('page-break-btn');
+  const { root } = getContext(editor);
+  const pageBreakBtn = root.getElementById('page-break-btn');
 
   if (!pageBreakBtn) {
-    console.warn('Page Break button not found in iframeDocument');
+    console.warn('Page Break button not found in the editor toolbar');
     return;
   }
 

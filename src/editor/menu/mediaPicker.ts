@@ -1,96 +1,75 @@
-import { iframeWindow, iframeDocument } from '../globalVariables';
+import { getContext } from '../context';
 import { Editor } from '@tiptap/core';
+import { parseVideoUrl } from '../extensions/video';
+import { createModal } from '../shared/modal';
+import { sanitizeUrl } from '../security/urlPolicy';
 
 export const setupMediaUpload = (editor: Editor) => {
-  const button = iframeDocument.getElementById('media-upload-btn');
+  const { root, doc } = getContext(editor);
+  const button = root.getElementById('media-upload-btn');
   if (!button) return;
 
   button.addEventListener('click', () => {
-    editor.commands.showPopup({
-      html: createMediaInputPopup(
-        iframeDocument,
-        (url) => {
-          const trimmedUrl = url.trim();
-          const lowerUrl = trimmedUrl.toLowerCase();
-
-          // YouTube URL
-          const ytMatch = trimmedUrl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-          if (ytMatch) {
-            const embedUrl = `https://www.youtube.com/embed/${ytMatch[1]}`;
-            editor.commands.insertMedia({ src: embedUrl, type: 'video' });
-            editor.commands.closePopup();
-            return;
-          }
-
-          // Vimeo
-          const vimeoMatch = trimmedUrl.match(/vimeo\.com\/(\d+)/);
-          if (vimeoMatch) {
-            const embedUrl = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-            editor.commands.insertMedia({ src: embedUrl, type: 'video' });
-            editor.commands.closePopup();
-            return;
-          }
-
-          // Audio / Video extensions
-          const ext = trimmedUrl.split('.').pop()?.toLowerCase() || '';
-          const isVideo = ['mp4', 'webm', 'mov'].includes(ext);
-          const isAudio = ['mp3', 'ogg', 'wav'].includes(ext);
-
-          if (isVideo) {
-            editor.commands.insertMedia({ src: trimmedUrl, type: 'video' });
-          } else if (isAudio) {
-            editor.commands.insertMedia({ src: trimmedUrl, type: 'audio' });
-          } else {
-            alert('Unsupported URL. Please enter a valid YouTube, Vimeo, audio, or video link.');
-            return;
-          }
-
-          editor.commands.closePopup();
-        },
-        () => editor.commands.closePopup()
-      ),
+    (editor.commands as any).showPopup?.({
+      html: createMediaInputPopup(editor),
       center: true,
       closeOnOutsideClick: true,
     });
   });
 };
 
-const createMediaInputPopup = (
-  iframeDocument: Document,
-  onInsert: (url: string) => void,
-  onCancel: () => void = () => {}
-) => {
-  const container = iframeDocument.createElement('div');
-  container.style.padding = '12px';
-  container.style.minWidth = '280px';
+function createMediaInputPopup(editor: Editor): HTMLDivElement {
+  const { doc } = getContext(editor);
+  const modal = createModal({ title: 'Insert Media', width: '380px' }, editor);
 
-  const title = iframeDocument.createElement('h3');
-  title.innerText = 'Insert Media';
-  title.style.marginBottom = '10px';
+  const input = modal.addTextInput({ placeholder: 'Paste YouTube, Vimeo, video, or audio URL…' });
+  modal.addField(
+    'Media URL or Embed Code:',
+    input,
+    'Supports YouTube (with timestamps), Vimeo, HTML5 Video (.mp4, .webm, .mov), or Audio (.mp3, .ogg, .wav).'
+  );
 
-  const input = iframeDocument.createElement('input');
-  input.type = 'text';
-  input.placeholder = 'Enter media URL (YouTube, Vimeo, .mp4, .mp3)';
-  input.style.width = '100%';
-  input.style.padding = '6px';
-  input.style.marginBottom = '10px';
+  const errorDiv = doc.createElement('div');
+  errorDiv.className = 'wolken-modal-error';
+  errorDiv.style.display = 'none';
+  modal.body.appendChild(errorDiv);
 
-  const buttons = iframeDocument.createElement('div');
-  buttons.style.textAlign = 'right';
+  const cancelBtn = modal.createButton('Cancel', 'secondary', () => {
+    (editor.commands as any).closePopup?.();
+  });
 
-  const cancelBtn = iframeDocument.createElement('button');
-  cancelBtn.innerText = 'Cancel';
-  cancelBtn.onclick = () => onCancel();
+  const insertBtn = modal.createButton('Insert Media', 'primary', () => {
+    const raw = input.value.trim();
+    if (!raw) return;
 
-  const insertBtn = iframeDocument.createElement('button');
-  insertBtn.innerText = 'Insert';
-  insertBtn.style.marginLeft = '8px';
-  insertBtn.onclick = () => {
-    const url = input.value.trim();
-    if (url) onInsert(url);
-  };
+    // First check audio extensions
+    const ext = raw.split('.').pop()?.split('?')[0]?.toLowerCase() || '';
+    if (['mp3', 'ogg', 'wav'].includes(ext)) {
+      // Security: same URL policy as the audio node (http/https/relative only).
+      if (!sanitizeUrl(raw, 'media')) {
+        errorDiv.textContent = 'Unsupported audio URL. Please use an http(s) link.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      (editor.commands as any).insertMedia?.({ src: raw, type: 'audio' });
+      (editor.commands as any).closePopup?.();
+      return;
+    }
 
-  buttons.append(cancelBtn, insertBtn);
-  container.append(title, input, buttons);
-  return container;
-};
+    // Check video url/embed
+    const parsed = parseVideoUrl(raw);
+    if (parsed) {
+      editor.chain().focus().setVideo(parsed).run();
+      (editor.commands as any).closePopup?.();
+      return;
+    }
+
+    errorDiv.textContent = 'Unsupported media URL. Please use YouTube, Vimeo, or direct video/audio file links.';
+    errorDiv.style.display = 'block';
+  });
+
+  modal.actions.appendChild(cancelBtn);
+  modal.actions.appendChild(insertBtn);
+
+  return modal.card;
+}

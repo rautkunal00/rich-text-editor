@@ -1,57 +1,26 @@
-import {
-  Mark,
-  mergeAttributes,
-  CommandProps,
-  RawCommands,
-} from '@tiptap/core'
+import { Extension, CommandProps, RawCommands } from '@tiptap/core'
 
-const TextColor = Mark.create({
+/**
+ * `setTextColor` / `unsetTextColor` commands, kept for compatibility.
+ *
+ * This used to be a separate `textColor` mark that parsed every `<span style="color: …">`. TextStyleKit's colour
+ * attribute parses the same span, so loading HTML produced two nested spans with the same colour
+ * (`<span style="color:x"><span style="color:x">…</span></span>`). The colour now lives only on TextStyleKit's
+ * `textStyle` mark (which the toolbar already used through `setColor`), and these commands delegate to it.
+ */
+const TextColor = Extension.create({
   name: 'textColor',
-
-  addAttributes() {
-    return {
-      color: {
-        default: null,
-        parseHTML: element => element.style.color || null,
-        renderHTML: attributes => {
-          if (!attributes.color) {
-            return {}
-          }
-          return {
-            style: `color: ${attributes.color}`,
-          }
-        },
-      },
-    }
-  },
-
-  parseHTML() {
-    return [
-      {
-        tag: 'span[style*=color]',
-      },
-    ]
-  },
-
-  renderHTML({ HTMLAttributes }) {
-    return ['span', mergeAttributes(HTMLAttributes), 0]
-  },
-
   addCommands() {
     return {
       setTextColor:
         (color: string) =>
-        ({ chain }: CommandProps) => {
-          return chain().setMark(this.name, { color }).run()
-        },
-
+        ({ commands }: CommandProps) =>
+          commands.setColor(color),
       unsetTextColor:
         () =>
-        ({ chain }: CommandProps) => {
-          return chain().unsetMark(this.name).run()
-        },
+        ({ commands }: CommandProps) =>
+          commands.unsetColor(),
     } as Partial<RawCommands>
   },
 })
-
 export default TextColor

@@ -1,23 +1,68 @@
-import { Editor } from '@tiptap/core'
-import { iframeDocument } from '../globalVariables';
+import { Editor } from '@tiptap/core';
+import { getContext } from '../context';
+
 type Level = 1 | 2 | 3 | 4 | 5 | 6;
 
 export const setupHeadingStyle = (editor: Editor) => {
-    const select = iframeDocument.getElementById('heading-select') as HTMLSelectElement | null;
+  const { root } = getContext(editor);
+    const select = root.getElementById('heading-select') as HTMLSelectElement | null;
     if (!select) return;
+
+    select.value = 'Paragraph';
+
     select.addEventListener('change', () => {
         const value = select.value;
-        if (value === 'paragraph') {
+        const lower = value.toLowerCase().trim();
+
+        if (lower === 'paragraph' || lower === '') {
             editor.chain().focus().setParagraph().run();
-        } else if (value?.startsWith('h')) {
-            const levelNum = parseInt(value.substring(1), 10);
-            if (levelNum >= 1 && levelNum <= 6) {
-                setHeading(editor, levelNum as Level);
+        } else if (lower.startsWith('heading') || lower.startsWith('h')) {
+            const numMatch = lower.match(/\d+/);
+            if (numMatch) {
+                const level = parseInt(numMatch[0], 10) as Level;
+                if (level >= 1 && level <= 6) {
+                    editor.chain().focus().toggleHeading({ level }).run();
+                }
             }
         }
     });
-}
 
-const setHeading = (editor: Editor, level: Level) => {
-    editor.chain().focus().toggleHeading({ level }).run();
-}
+    const syncHeading = () => {
+        let activeLevel: Level | null = null;
+        for (let level = 1; level <= 6; level++) {
+            if (editor.isActive('heading', { level: level as Level })) {
+                activeLevel = level as Level;
+                break;
+            }
+        }
+
+        if (activeLevel !== null) {
+            const target = `Heading ${activeLevel}`;
+            const targetShort = `h${activeLevel}`;
+            const match = Array.from(select.options).find(
+                opt => opt.value === target || opt.value.toLowerCase() === targetShort
+            );
+            if (match) {
+                select.value = match.value;
+                return;
+            }
+        }
+
+        if (editor.isActive('paragraph')) {
+            const match = Array.from(select.options).find(
+                opt => opt.value.toLowerCase() === 'paragraph'
+            );
+            if (match) {
+                select.value = match.value;
+                return;
+            }
+        }
+
+        select.value = 'Paragraph';
+    };
+
+    editor.on('selectionUpdate', syncHeading);
+    editor.on('transaction', syncHeading);
+    editor.on('create', syncHeading);
+    editor.on('focus', syncHeading);
+};

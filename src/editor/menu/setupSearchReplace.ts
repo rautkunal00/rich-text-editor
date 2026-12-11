@@ -1,230 +1,196 @@
 import { Editor } from '@tiptap/core';
-import { iframeDocument, iframeWindow } from '../globalVariables';
-
-let lastSearchTerm = "";
-let lastReplaceTerm = "";
+import { getContext } from '../context';
+import { getFindState } from '../extensions/findReplace';
+import { replaceTextMatches } from '../utils/find-text';
+import { createModal } from '../shared/modal';
 
 export const setupSearchReplace = (editor: Editor) => {
-  const button = iframeDocument.getElementById('open-search-dialog-btn');
+  const button = getContext(editor).root.getElementById('open-search-dialog-btn');
   if (!button) return;
 
   button.addEventListener('click', () => {
     const popupContent = createSearchReplacePopup(editor);
 
-    editor.commands.showPopup({
+    (editor.commands as any).showPopup?.({
       html: popupContent,
       center: true,
       closeOnOutsideClick: true,
+      onClose: () => {
+        editor.commands.clearFind();
+      },
     });
-
-    const lucide = (iframeWindow as any).lucide;
-    if (typeof lucide?.createIcons === 'function') {
-      lucide.createIcons();
-    }
   });
 };
 
 function createSearchReplacePopup(editor: Editor): HTMLDivElement {
-  const container = iframeDocument.createElement('div');
-  container.style.width = '300px';
-  container.style.padding = '12px';
-  container.style.fontFamily = 'sans-serif';
-  container.style.background = '#fff';
+  const ctx = getContext(editor);
+  const doc = ctx.doc;
+  // Search terms are remembered per editor (decision O3); they used to be shared by all editors on the page.
+  const last = (ctx.state.search ??= { term: '', replace: '', matchCase: false, wholeWord: false });
+  const modal = createModal(
+    {
+      title: 'Find & Replace',
+      width: '360px',
+      onClose: () => {
+        editor.commands.clearFind();
+      },
+    },
+    editor,
+  );
 
-  // Creating inputs and buttons
-  const searchInput = iframeDocument.createElement('input');
-  searchInput.placeholder = 'Search...';
-  searchInput.style.width = '100%';
-  searchInput.style.marginBottom = '8px';
-  searchInput.style.padding = '6px';
-  searchInput.style.marginTop = '30px';
-  searchInput.value = lastSearchTerm;
-
-  const replaceInput = iframeDocument.createElement('input');
-  replaceInput.placeholder = 'Replace with...';
-  replaceInput.style.width = '100%';
-  replaceInput.style.marginBottom = '8px';
-  replaceInput.style.padding = '6px';
-  replaceInput.value = lastReplaceTerm;
-
-  searchInput.addEventListener('input',()=>{
-    lastSearchTerm = searchInput.value;
-  })
-
-  replaceInput.addEventListener('input',()=>{
-    lastReplaceTerm = replaceInput.value;
-  })
-
-  const searchBtn = iframeDocument.createElement('button');
-  searchBtn.textContent = 'Search';
-  searchBtn.style.marginRight = '6px';
-
-  const replaceBtn = iframeDocument.createElement('button');
-  replaceBtn.textContent = 'Replace';
-
-  const replaceAllBtn = iframeDocument.createElement('button');
-  replaceAllBtn.textContent = 'Replace All';
-  replaceAllBtn.style.marginLeft = '6px';
-
-  // creating button to close the popup
-  const closePopBtn = iframeDocument.createElement('button');
-  closePopBtn.type = 'button';
-  closePopBtn.title = 'Close';
-  closePopBtn.innerHTML = `<i data-lucide="x"></i>`;
-  closePopBtn.className = 'close-popup-btn';
-  closePopBtn.addEventListener('click', () => {
-    editor.commands.closePopup();
+  const searchInput = modal.addTextInput({
+    placeholder: 'Find in document…',
+    value: last.term,
   });
+  modal.addField('Find:', searchInput);
 
-  const actions = iframeDocument.createElement('div');
-  actions.style.marginTop = '8px';
-  actions.appendChild(searchBtn);
-  actions.appendChild(replaceBtn);
-  actions.appendChild(replaceAllBtn);
-
-  const resultMsg = iframeDocument.createElement('div');
-  resultMsg.style.marginTop = '8px';
-  resultMsg.style.fontSize = '12px';
-  resultMsg.style.color = '#555';
-
-  container.appendChild(searchInput);
-  container.appendChild(replaceInput);
-  container.appendChild(actions);
-  container.appendChild(resultMsg);
-  container.appendChild(closePopBtn);
-
-  const clearHighlights = () => {
-    editor.chain().focus().unsetMark('highlight').run();
-  };
-
- function findMatches(editor: Editor, searchTerm: string): { from: number; to: number }[] {
-  const matches: { from: number; to: number }[] = [];
-  if (!searchTerm) return matches;
-
-  const regex = new RegExp(searchTerm, 'gi');
-
-  editor.state.doc.descendants((node, pos) => {
-    if (!node.isText) return true;
-
-    const text = node.text || '';
-    let match;
-
-    while ((match = regex.exec(text)) !== null) {
-      const start = pos + match.index;
-      const end = start + match[0].length;
-
-      matches.push({
-        from: start,
-        to: end,
-      });
-
-      if (regex.lastIndex === match.index) {
-        regex.lastIndex++;
-      }
-    }
-
-    return true;
+  const replaceInput = modal.addTextInput({
+    placeholder: 'Replace with…',
+    value: last.replace,
   });
+  modal.addField('Replace with:', replaceInput);
 
-  return matches;
-}
+  // Options row
+  const optionsRow = doc.createElement('div');
+  optionsRow.style.cssText = 'display: flex; gap: 16px; margin: 2px 0 6px; font-size: 12px; color: #475569;';
 
-  const highlightMatches = (matches: { from: number; to: number }[]) => {
-    if (matches.length === 0) return;
+  const caseLabel = doc.createElement('label');
+  caseLabel.style.cssText = 'display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;';
+  const caseCheck = doc.createElement('input');
+  caseCheck.type = 'checkbox';
+  caseCheck.checked = last.matchCase;
+  caseCheck.style.cursor = 'pointer';
+  caseLabel.appendChild(caseCheck);
+  caseLabel.appendChild(doc.createTextNode('Match case'));
 
-    clearHighlights();
+  const wordLabel = doc.createElement('label');
+  wordLabel.style.cssText = 'display: flex; align-items: center; gap: 6px; cursor: pointer; user-select: none;';
+  const wordCheck = doc.createElement('input');
+  wordCheck.type = 'checkbox';
+  wordCheck.checked = last.wholeWord;
+  wordCheck.style.cursor = 'pointer';
+  wordLabel.appendChild(wordCheck);
+  wordLabel.appendChild(doc.createTextNode('Whole word'));
 
-    matches.forEach(({ from, to }) => {
-      editor
-        .chain()
-        .focus()
-        .setTextSelection({ from, to })  
-        .setMark('highlight')
-        .run();
-    });
-  };
+  optionsRow.appendChild(caseLabel);
+  optionsRow.appendChild(wordLabel);
+  modal.body.appendChild(optionsRow);
 
-  searchBtn.addEventListener('click', () => {
-    lastSearchTerm = searchInput.value.trim();
-    const searchTerm = searchInput.value.trim();
-    if (!searchTerm) return;
+  // Status & Navigation
+  const statusAndNav = doc.createElement('div');
+  statusAndNav.style.cssText = 'display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px;';
 
-    const matches = findMatches(editor, searchTerm);
+  const statusMsg = doc.createElement('div');
+  statusMsg.style.cssText = 'font-size: 12px; color: #64748b; font-weight: 500; min-height: 18px;';
 
-    if (matches.length === 0) {
-      resultMsg.textContent = 'No matches found.';
-      clearHighlights();
+  const navBtns = doc.createElement('div');
+  navBtns.style.cssText = 'display: flex; gap: 6px;';
+
+  const updateSearch = (targetIndex?: number) => {
+    const query = searchInput.value;
+    last.term = query;
+    last.replace = replaceInput.value;
+    last.matchCase = caseCheck.checked;
+    last.wholeWord = wordCheck.checked;
+
+    if (!query) {
+      editor.commands.clearFind();
+      statusMsg.textContent = '';
       return;
     }
 
-    highlightMatches(matches);
-    resultMsg.textContent = `Found ${matches.length} match${matches.length > 1 ? 'es' : ''}.`;
+    const state = getFindState(editor.state);
+    const index = targetIndex !== undefined ? targetIndex : state.index;
+
+    editor.commands.setFindQuery({
+      query,
+      index,
+      caseSensitive: caseCheck.checked,
+      wholeWord: wordCheck.checked,
+    });
+
+    const updated = getFindState(editor.state);
+    if (!updated.matches.length) {
+      statusMsg.textContent = 'No matches found';
+    } else {
+      statusMsg.textContent = `${updated.index + 1} of ${updated.matches.length} matches`;
+    }
+  };
+
+  const prevBtn = modal.createButton('◀ Prev', 'secondary', () => {
+    const state = getFindState(editor.state);
+    if (state.matches.length) {
+      const nextIdx = (state.index - 1 + state.matches.length) % state.matches.length;
+      updateSearch(nextIdx);
+    }
+  });
+  prevBtn.style.padding = '4px 8px';
+  prevBtn.style.fontSize = '12px';
+
+  const nextBtn = modal.createButton('Next ▶', 'secondary', () => {
+    const state = getFindState(editor.state);
+    if (state.matches.length) {
+      const nextIdx = (state.index + 1) % state.matches.length;
+      updateSearch(nextIdx);
+    }
+  });
+  nextBtn.style.padding = '4px 8px';
+  nextBtn.style.fontSize = '12px';
+
+  navBtns.appendChild(prevBtn);
+  navBtns.appendChild(nextBtn);
+
+  statusAndNav.appendChild(statusMsg);
+  statusAndNav.appendChild(navBtns);
+  modal.body.appendChild(statusAndNav);
+
+  searchInput.addEventListener('input', () => updateSearch(0));
+  caseCheck.addEventListener('change', () => updateSearch(0));
+  wordCheck.addEventListener('change', () => updateSearch(0));
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      nextBtn.click();
+    }
   });
 
-  replaceBtn.addEventListener('click', () => {
-  lastSearchTerm = searchInput.value.trim(); 
-  lastReplaceTerm = replaceInput.value; 
-  const searchTerm = searchInput.value.trim();
-  const replaceTerm = replaceInput.value;
-  if (!searchTerm) return;
-
-  clearHighlights();
-
-  const matches = findMatches(editor, searchTerm);
-  if (matches.length === 0) {
-    resultMsg.textContent = 'No match found to replace.';
-    return;
-  }
-
-  const firstMatch = matches[0];
-
-  const docText = editor.state.doc.textBetween(firstMatch.from, firstMatch.to + 1, '\n', '\n');
-  const nextChar = docText[searchTerm.length]; 
-  const adjustedReplacement = replaceTerm + (nextChar === ' ' ? ' ' : '');
-
-  editor
-    .chain()
-    .focus()
-    .deleteRange({ from: firstMatch.from, to: firstMatch.to })
-    .insertContentAt(firstMatch.from, adjustedReplacement)
-    .run();
-
-  resultMsg.textContent = 'Replaced first match.';
-});
-
-
-  replaceAllBtn.addEventListener('click', () => {
-  lastSearchTerm = searchInput.value.trim();
-  lastReplaceTerm = replaceInput.value; 
-  const searchTerm = searchInput.value.trim();
-  const replaceTerm = replaceInput.value;
-  if (!searchTerm) return;
-
-  clearHighlights();
-
-  const matches = findMatches(editor, searchTerm);
-
-  if (matches.length === 0) {
-    resultMsg.textContent = 'No matches found to replace.';
-    return;
-  }
-
-  matches.reverse().forEach(({ from, to }) => {
-    const nextChar = editor.state.doc.textBetween(to, to + 1, '\n', '\n');
-    const adjustedReplacement =
-      replaceTerm + (nextChar === ' ' ? ' ' : '');
-
-    editor
-      .chain()
-      .focus()
-      .deleteRange({ from, to })
-      .insertContentAt(from, adjustedReplacement)
-      .run();
+  // Footer Actions
+  const cancelBtn = modal.createButton('Close', 'secondary', () => {
+    editor.commands.clearFind();
+    (editor.commands as any).closePopup?.();
   });
 
-  resultMsg.textContent = `Replaced ${matches.length} match${matches.length > 1 ? 'es' : ''}.`;
-});
+  const replaceBtn = modal.createButton('Replace', 'secondary', () => {
+    const state = getFindState(editor.state);
+    if (!state.matches.length) return;
+    const match = state.matches[state.index];
+    if (!match) return;
 
+    const tr = editor.state.tr;
+    replaceTextMatches(tr, [match], replaceInput.value);
+    editor.view.dispatch(tr);
+    updateSearch();
+  });
 
-  return container;
+  const replaceAllBtn = modal.createButton('Replace All', 'primary', () => {
+    const state = getFindState(editor.state);
+    if (!state.matches.length) return;
+
+    const tr = editor.state.tr;
+    const replaced = replaceTextMatches(tr, state.matches, replaceInput.value);
+    editor.view.dispatch(tr);
+    statusMsg.textContent = `Replaced ${replaced} match${replaced === 1 ? '' : 'es'}`;
+    editor.commands.clearFind();
+  });
+
+  modal.actions.appendChild(cancelBtn);
+  modal.actions.appendChild(replaceBtn);
+  modal.actions.appendChild(replaceAllBtn);
+
+  if (last.term) {
+    setTimeout(() => updateSearch(0), 50);
+  }
+
+  return modal.card;
 }

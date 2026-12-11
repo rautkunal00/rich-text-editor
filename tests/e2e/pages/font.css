@@ -1,0 +1,8 @@
+/* css-files fixture (same origin): an @font-face rule and a rule that uses it inside the editor. */
+@font-face {
+  font-family: "WolkenTestFont";
+  src: local("Arial");
+}
+.ProseMirror p {
+  font-family: "WolkenTestFont", serif;
+}

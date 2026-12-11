@@ -1,0 +1,35 @@
+// Used by ng-packagr 14 (build-tools/). baseUrl points at build-tools so @angular/*, rxjs, tslib and the
+// core package resolve to the copies installed there (TypeScript 4.8, which Angular 14 requires).
+{
+  "compilerOptions": {
+    "baseUrl": "./build-tools",
+    "paths": {
+      "@angular/*": ["node_modules/@angular/*"],
+      "rxjs": ["node_modules/rxjs"],
+      "rxjs/*": ["node_modules/rxjs/*"],
+      "tslib": ["node_modules/tslib"],
+      "wolken-rich-text-editor": ["node_modules/wolken-rich-text-editor"]
+    },
+    "target": "es2020",
+    "module": "es2020",
+    "moduleResolution": "node",
+    "lib": ["es2020", "dom", "dom.iterable"],
+    "declaration": true,
+    "sourceMap": true,
+    "inlineSources": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "importHelpers": true,
+    "types": [],
+    "typeRoots": ["./build-tools/node_modules/@types"]
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial",
+    "strictTemplates": true,
+    "strictInjectionParameters": true
+  },
+  "include": ["src/**/*.ts"]
+}

@@ -1,68 +1,27 @@
-import { Node, mergeAttributes } from '@tiptap/core'
+import Heading from '@tiptap/extension-heading'
 import { alignmentAttributes } from './alignAttributes'
 
-const defaultLevels = [1, 2, 3, 4, 5, 6]
-
-export const AlignedHeading = Node.create({
-    name: 'heading',
-
-    addOptions() {
-        return {
-            levels: defaultLevels,
-        }
-    },
-
-    content: 'inline*',
-    group: 'block',
-    defining: true,
-
+/**
+ * Heading with a text-align attribute.
+ *
+ * Extends Tiptap's Heading, so commands, shortcuts (Mod-Alt-1…6), `#` input rules, parse rules (h1–h6) and
+ * rendering come from one definition. Previously StarterKit's heading and a bare `Node.create` were both
+ * registered under the name "heading": the schema took parse/render rules from StarterKit's copy and the
+ * attributes from both. This extension reproduces exactly that effective behavior, including the `level`
+ * attribute written by getHTML() (removed again by sanitizeHTML in getContent()). The bare node's
+ * "<p> with a large font-size becomes a heading" parse rule was never in effect and is not carried over.
+ */
+export const AlignedHeading = Heading.extend({
     addAttributes() {
         return {
+            ...this.parent?.(),
             ...alignmentAttributes,
             level: {
                 default: 1,
-                parseHTML: (element: HTMLElement) => {
-                    const tag = element.tagName.toLowerCase()
-                    return parseInt(tag.replace('h', ''), 10)
-                },
-                renderHTML: (attributes: { level: number }) => ({
-                    level: attributes.level,
-                }),
+                rendered: true,
+                parseHTML: (element: HTMLElement) => parseInt(element.tagName.toLowerCase().replace('h', ''), 10),
+                renderHTML: (attributes: { level: number }) => ({ level: attributes.level }),
             },
         }
-    },
-
-    parseHTML() {
-        return [
-            ...defaultLevels.map(level => ({
-                tag: `h${level}`,
-                getAttrs: (element: HTMLElement) => ({
-                    level,
-                    textAlign: element.style.textAlign || null,
-                }),
-            })),
-
-            {
-                tag: 'p',
-                getAttrs: (element: HTMLElement) => {
-                    const size = parseInt(getComputedStyle(element).fontSize || '', 10)
-
-                    if (size >= 30) {
-                        return { level: 1, textAlign: element.style.textAlign || null }
-                    } else if (size >= 24) {
-                        return { level: 2, textAlign: element.style.textAlign || null }
-                    } else if (size >= 20) {
-                        return { level: 3, textAlign: element.style.textAlign || null }
-                    }
-
-                    return false
-                },
-            },
-        ]
-    },
-
-    renderHTML({ node, HTMLAttributes }) {
-        const tag = `h${node.attrs.level}`
-        return [tag, mergeAttributes(HTMLAttributes), 0]
     },
 })

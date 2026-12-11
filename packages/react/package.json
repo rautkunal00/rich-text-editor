@@ -1,0 +1,36 @@
+{
+  "name": "wolken-rich-text-editor-react",
+  "version": "3.0.0",
+  "description": "React wrapper (props, events, ref API, controlled value) around the <wolken-rich-text-editor> custom element. All editor behavior lives in the core package.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "wolken-rich-text-editor": ">=3.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "5.9.3",
+    "wolken-rich-text-editor": "file:../.."
+  },
+  "license": "MIT"
+}

@@ -8,5 +8,5 @@ export const highlightInit = (button: HTMLButtonElement, editor: Editor, toolbar
         } else {
             editor?.chain().focus().unsetHighlight().run();
         }
-    }, toolbar);
+    }, toolbar, editor);
 }

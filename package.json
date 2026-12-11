@@ -1,23 +1,23 @@
 {
-  "name": "wolken-unified-rich-text-editor",
-  "version": "1.1.0",
+  "name": "wolken-rich-text-editor",
+  "version": "3.0.0",
   "description": "A powerful, extensible custom rich text editor built on Tiptap v3.",
-  "main": "./dist/wolken-unified-rich-text-editor.umd.min.cjs",
-  "module": "./dist/wolken-unified-rich-text-editor.es.min.js",
+  "main": "./dist/wolken-rich-text-editor.umd.min.cjs",
+  "module": "./dist/wolken-rich-text-editor.es.min.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/wolken-unified-rich-text-editor.es.min.js",
-      "require": "./dist/wolken-unified-rich-text-editor.umd.min.cjs"
+      "import": "./dist/wolken-rich-text-editor.es.min.js",
+      "require": "./dist/wolken-rich-text-editor.umd.min.cjs"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "docs",
+    "CHANGELOG.md"
   ],
-  "sideEffects": [
-    "*.css"
-  ],
+  "sideEffects": true,
   "publishConfig": {
     "access": "public"
   },
@@ -29,7 +29,16 @@
     "dev": "npm run build:sass && vite",
     "build:sass": "sass src/assets/styles/style.scss src/assets/styles/style.css --no-source-map",
     "build": "npm run build:sass && tsc && vite build",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build:react": "npm --prefix packages/react install --no-audit --no-fund && npm --prefix packages/react run build",
+    "build:vue": "npm --prefix packages/vue install --no-audit --no-fund && npm --prefix packages/vue run build",
+    "build:angular": "npm --prefix packages/angular run build",
+    "build:wrappers": "npm run build:react && npm run build:vue && npm run build:angular",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:browser": "node tests/browser/run-browser-tests.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:baseline": "playwright test --update-snapshots",
+    "test:e2e:perf": "node tests/e2e/perf.mjs"
   },
   "keywords": [
     "rich-text-editor",
@@ -42,9 +51,9 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/wolken-unified-rich-text-editor.git"
+    "url": "git+https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp.git"
   },
-  "homepage": "https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/master/",
+  "homepage": "https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp#readme",
   "bugs": {
     "url": "https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/issues"
   },
@@ -52,32 +61,41 @@
   "license": "MIT",
   "type": "module",
   "peerDependencies": {
-    "@tiptap/core": "^3.24.0",
-    "@tiptap/starter-kit": "^3.24.0",
-    "@tiptap/extensions": "^3.24.0"
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extensions": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1"
   },
   "dependencies": {
-    "@floating-ui/dom": "1.7.6",
     "@jaames/iro": "5.5.2",
-    "@tiptap/extension-highlight": "3.24.0",
-    "@tiptap/extension-subscript": "3.24.0",
-    "@tiptap/extension-superscript": "3.24.0",
-    "@tiptap/extension-table": "3.24.0",
-    "@tiptap/extension-table-cell": "3.24.0",
-    "@tiptap/extension-table-header": "3.24.0",
-    "@tiptap/extension-table-row": "3.24.0",
-    "@tiptap/extension-text-align": "3.24.0",
-    "@tiptap/extension-text-style": "3.24.0",
-    "dompurify": "3.4.7",
-    "@tiptap/extension-table-of-contents": "3.24.0"
+    "@tiptap/extension-blockquote": "3.35.1",
+    "@tiptap/extension-code-block-lowlight": "^3.35.1",
+    "@tiptap/extension-heading": "3.35.1",
+    "@tiptap/extension-highlight": "3.35.1",
+    "@tiptap/extension-paragraph": "3.35.1",
+    "@tiptap/extension-subscript": "3.35.1",
+    "@tiptap/extension-superscript": "3.35.1",
+    "@tiptap/extension-table": "3.35.1",
+    "@tiptap/extension-table-of-contents": "3.35.1",
+    "@tiptap/extension-text-align": "3.35.1",
+    "@tiptap/extension-text-style": "3.35.1",
+    "@tiptap/markdown": "^3.35.1",
+    "ace-builds": "1.45.2",
+    "dompurify": "3.5.0",
+    "lowlight": "^3.3.0",
+    "lucide": "1.83.0",
+    "marked": "17.0.6"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tiptap/core": "3.35.1",
+    "@tiptap/extensions": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
     "@types/node": "25.9.1",
-    "@tiptap/core": "3.24.0",
-    "@tiptap/starter-kit": "3.24.0",
-    "@tiptap/extensions": "3.24.0",
-    "sass": "1.100.0",
+    "jsdom": "31.0.1",
+    "playwright-core": "1.65.1",
+    "sass": "1.108.2",
     "typescript": "5.9.3",
-    "vite": "6.4.2"
+    "vite": "6.4.6",
+    "vitest": "5.1.2"
   }
 }

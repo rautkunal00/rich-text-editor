@@ -1,8 +1,9 @@
 import { Editor } from '@tiptap/core'
-import { iframeDocument } from '../globalVariables'
+import { getContext } from '../context';
 
 export const setupClearFormatting  = (editor: Editor) => {
-  const button = iframeDocument.getElementById('clear-formatting-btn')
+  const { root } = getContext(editor);
+  const button = root.getElementById('clear-formatting-btn')
   if (!button) return
 
   button.addEventListener('click', () => {

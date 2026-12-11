@@ -1,10 +1,12 @@
-import { iframeDocument } from "../globalVariables";
+import type { Editor } from "@tiptap/core";
+import { getContext } from "../context";
 
-export const setupSpellcheckToggle = () => {
-  const toggleBtn = iframeDocument.getElementById('spellCheck-btn'); // Use your toolbar ID
+export const setupSpellcheckToggle = (editor: Editor) => {
+  const { root } = getContext(editor);
+  const toggleBtn = root.getElementById('spellCheck-btn'); // Use your toolbar ID
 
   const getEditorEl = () =>
-    iframeDocument.querySelector('.tiptap [contenteditable="true"]') as HTMLElement;
+    root.querySelector('.tiptap [contenteditable="true"]') as HTMLElement;
 
   if (!toggleBtn) return;
 
