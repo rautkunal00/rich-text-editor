@@ -9,8 +9,8 @@ export default defineConfig({
         // Test files run one after another: each holds a full jsdom + editor, and the timing-based sanitizer performance tests
         // (2 MB nested content, 10 s limit) fail when many heavy files share a smaller machine.
         fileParallelism: false,
-        // Use single thread with forks pool to avoid undici worker issues in CI (Node 22+)
-        pool: 'forks',
+        // Use threads pool with single thread to avoid undici worker issues in CI (Node 22+)
+        pool: 'threads',
         singleThread: true,
         isolate: false,
     },
