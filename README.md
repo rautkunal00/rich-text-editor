@@ -8,19 +8,19 @@ A modular rich text editor web component built using **Tiptap v3** (each editor 
 
 For detailed engineering guides, architectural blueprints, and deep audits, see our documentation library:
 
-- 📑 **[Master Documentation Hub](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/INDEX.md)**: Master documentation index and guide hub.
-- 📋 **[Complete Features Catalog](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/FEATURES.md)**: Exhaustive catalog and feature matrix of all 50+ built-in features, media types, lists, and tools.
-- 🏛️ **[Architecture & System Design](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/ARCHITECTURE.md)**: Web Component lifecycle, per-editor Shadow DOM isolation, and ProseMirror engine state.
-- 🧩 **[Extensions & Features Reference](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/EXTENSIONS_AND_FEATURES.md)**: Specifications for 20+ custom extensions (Resizable Images, Aligned Headings, Page Breaks, Table of Contents).
-- 🛠️ **[Toolbar & Menu System](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/TOOLBAR_AND_MENU_SYSTEM.md)**: Catalog of 32 toolbar actions, custom color palettes, and dynamic popup dialogs.
-- 📖 **[API Reference](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/API_REFERENCE.md)**: Complete guide to attributes, properties, methods, events, and lifecycle callbacks.
-- 🚀 **[Framework Integration Guide](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/INTEGRATION_GUIDE.md)**: Production examples for React, Next.js (App & Pages Router), Angular, Vue 3, and Vanilla JS.
-- 🔒 **[Security & HTML Sanitization](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/SECURITY_AND_SANITIZATION.md)**: DOMPurify allow-lists, URL and CSS policies, embed rules and the host CSP requirements and recommendations.
-- 🧭 **[Iframe Removal Plan](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/IFRAME_REMOVAL_PLAN.md)**: Move from the iframe to per-instance Shadow DOM, done in 3.0.0: per-instance editor context, multi-editor isolation, no leak on removal, Shadow DOM mount, click-to-play videos.
-- 🛡️ **Security audit documents**: [Audit Report](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/SECURITY_AUDIT_REPORT.md), [Security Architecture](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/SECURITY_ARCHITECTURE.md), [Security Changelog](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/SECURITY_CHANGELOG.md), [Test Report](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/SECURITY_TEST_REPORT.md), [Security Decisions](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/SECURITY_DECISIONS.md).
-- 💻 **[Development & Contributing Guide](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/DEVELOPMENT_AND_CONTRIBUTING.md)**: Local setup, SASS build pipeline, adding extensions, and publishing.
-- 🔍 **[Codebase Audit & Recommendations](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/CODE_AUDIT_AND_RECOMMENDATIONS.md)**: Technical audit covering schema collisions and packaging (multi-instance singletons and CDN dependencies now resolved).
-- 📝 **[Changelog](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/CHANGELOG.md)**: Release notes, version history, and maintenance log.
+- 📑 **[Master Documentation Hub](https://www.npmjs.com/package/@rautkunal00/rich-text-editorINDEX.md)**: Master documentation index and guide hub.
+- 📋 **[Complete Features Catalog](https://www.npmjs.com/package/@rautkunal00/rich-text-editorFEATURES.md)**: Exhaustive catalog and feature matrix of all 50+ built-in features, media types, lists, and tools.
+- 🏛️ **[Architecture & System Design](https://www.npmjs.com/package/@rautkunal00/rich-text-editorARCHITECTURE.md)**: Web Component lifecycle, per-editor Shadow DOM isolation, and ProseMirror engine state.
+- 🧩 **[Extensions & Features Reference](https://www.npmjs.com/package/@rautkunal00/rich-text-editorEXTENSIONS_AND_FEATURES.md)**: Specifications for 20+ custom extensions (Resizable Images, Aligned Headings, Page Breaks, Table of Contents).
+- 🛠️ **[Toolbar & Menu System](https://www.npmjs.com/package/@rautkunal00/rich-text-editorTOOLBAR_AND_MENU_SYSTEM.md)**: Catalog of 32 toolbar actions, custom color palettes, and dynamic popup dialogs.
+- 📖 **[API Reference](https://www.npmjs.com/package/@rautkunal00/rich-text-editorAPI_REFERENCE.md)**: Complete guide to attributes, properties, methods, events, and lifecycle callbacks.
+- 🚀 **[Framework Integration Guide](https://www.npmjs.com/package/@rautkunal00/rich-text-editorINTEGRATION_GUIDE.md)**: Production examples for React, Next.js (App & Pages Router), Angular, Vue 3, and Vanilla JS.
+- 🔒 **[Security & HTML Sanitization](https://www.npmjs.com/package/@rautkunal00/rich-text-editorSECURITY_AND_SANITIZATION.md)**: DOMPurify allow-lists, URL and CSS policies, embed rules and the host CSP requirements and recommendations.
+- 🧭 **[Iframe Removal Plan](https://www.npmjs.com/package/@rautkunal00/rich-text-editorIFRAME_REMOVAL_PLAN.md)**: Move from the iframe to per-instance Shadow DOM, done in 3.0.0: per-instance editor context, multi-editor isolation, no leak on removal, Shadow DOM mount, click-to-play videos.
+- 🛡️ **Security audit documents**: [Audit Report](https://www.npmjs.com/package/@rautkunal00/rich-text-editorSECURITY_AUDIT_REPORT.md), [Security Architecture](https://www.npmjs.com/package/@rautkunal00/rich-text-editorSECURITY_ARCHITECTURE.md), [Security Changelog](https://www.npmjs.com/package/@rautkunal00/rich-text-editorSECURITY_CHANGELOG.md), [Test Report](https://www.npmjs.com/package/@rautkunal00/rich-text-editorSECURITY_TEST_REPORT.md), [Security Decisions](https://www.npmjs.com/package/@rautkunal00/rich-text-editorSECURITY_DECISIONS.md).
+- 💻 **[Development & Contributing Guide](https://www.npmjs.com/package/@rautkunal00/rich-text-editorDEVELOPMENT_AND_CONTRIBUTING.md)**: Local setup, SASS build pipeline, adding extensions, and publishing.
+- 🔍 **[Codebase Audit & Recommendations](https://www.npmjs.com/package/@rautkunal00/rich-text-editorCODE_AUDIT_AND_RECOMMENDATIONS.md)**: Technical audit covering schema collisions and packaging (multi-instance singletons and CDN dependencies now resolved).
+- 📝 **[Changelog](https://www.npmjs.com/package/@rautkunal00/rich-text-editor)**: Release notes, version history, and maintenance log.
 
 ---
 
@@ -28,7 +28,7 @@ For detailed engineering guides, architectural blueprints, and deep audits, see 
 
 ### ✒️ Core Editing
 - **Tiptap v3 Engine**: Built on the latest powerful headless editor framework.
-- **Shadow DOM CSS Isolation**: Each editor lives in its own open shadow root. Editor styles and host styles do not affect each other, and several editors on one page are independent. Shadow DOM isolates CSS, not script: the host page's CSP must forbid inline script (see [Integration Guide §9](https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/src/main/docs/INTEGRATION_GUIDE.md)).
+- **Shadow DOM CSS Isolation**: Each editor lives in its own open shadow root. Editor styles and host styles do not affect each other, and several editors on one page are independent. Shadow DOM isolates CSS, not script: the host page's CSP must forbid inline script (see [Integration Guide §9](https://www.npmjs.com/package/@rautkunal00/rich-text-editorINTEGRATION_GUIDE.md)).
 - **History Management**: Robust Undo / Redo functionality.
 - **Security**: HTML sanitization via **DOMPurify** allow-lists with URL and CSS policies, sanitized paste/drop, schema-level URL/style validation, YouTube/Vimeo-only embeds, and no runtime script loading (works under a strict CSP without `unsafe-eval` or CDN hosts). See the [Security Audit Report](./docs/SECURITY_AUDIT_REPORT.md).
 
