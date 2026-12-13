@@ -29,7 +29,7 @@ function mt(title: string, body: () => Promise<void>) {
 async function snapshot(ed: EditorHandle) {
   return {
     html: await ed.html(),
-    popups: await ed.ui.locator('.tiptap-popup, .toolbar-dropdown-menu, .wolken-table-grid-dropdown, #color-picker-container, #editor-preview-overlay, .wolken-list-style-dropdown').count(),
+    popups: await ed.ui.locator('.tiptap-popup, .toolbar-dropdown-menu, .rte-table-grid-dropdown, #color-picker-container, #editor-preview-overlay, .rte-list-style-dropdown').count(),
     active: await ed.ui.locator('.toolbar .active').count(),
     fullscreen: await ed.ui.locator('.editor-container.fullscreen-mode').count(),
   };
@@ -93,7 +93,7 @@ mt('dialogs open in A and B at the same time; Escape closes only the focused one
 mt('closing a dialog in A does not close the dialog in B', async () => {
   await A.tool('add-link-btn');
   await B.tool('add-link-btn');
-  await A.dialog('Insert Link').locator('.wolken-modal-close').click();
+  await A.dialog('Insert Link').locator('.rte-modal-close').click();
   await expect(A.ui.locator('.tiptap-popup')).toHaveCount(0);
   await expect(B.dialog('Insert Link')).toBeVisible();
 });
@@ -102,7 +102,7 @@ mt('table grid in A inserts into A', async () => {
   const b = await snapshot(B);
   await A.focusEnd();
   await A.tool('insert-table-btn');
-  await A.ui.locator('.wolken-table-grid-dropdown div > div').nth(11).click();
+  await A.ui.locator('.rte-table-grid-dropdown div > div').nth(11).click();
   await expectHtml(A, /<table/);
   await expectUnchanged(B, b);
 });
@@ -212,19 +212,19 @@ mt('callbacks fire only for the editor that changed', async () => {
 mt('quick actions bar shows in A only', async () => {
   const r = await A.find('alpha');
   await A.dragSelect(r.from, r.to);
-  await expect(A.ui.locator('.wolken-quick-actions-bar')).toBeVisible();
-  await expect(B.ui.locator('.wolken-quick-actions-bar')).toBeHidden();
-  await A.ui.locator('.wolken-quick-actions-bar').getByTitle('Bold (Ctrl+B)').click();
+  await expect(A.ui.locator('.rte-quick-actions-bar')).toBeVisible();
+  await expect(B.ui.locator('.rte-quick-actions-bar')).toBeHidden();
+  await A.ui.locator('.rte-quick-actions-bar').getByTitle('Bold (Ctrl+B)').click();
   await expectHtml(A, /<strong>alpha<\/strong>/);
 });
 
 mt('link bubble in B belongs to B', async () => {
   await B.setContent('<p>bravo <a href="https://example.com/b">link</a></p>');
   await B.content.locator('a').click();
-  await expect(B.ui.locator('.wolken-link-bubble-popup .link-url-text')).toContainText('example.com/b');
-  await B.ui.locator('.wolken-link-bubble-popup .unlink-btn').click();
+  await expect(B.ui.locator('.rte-link-bubble-popup .link-url-text')).toContainText('example.com/b');
+  await B.ui.locator('.rte-link-bubble-popup .unlink-btn').click();
   await expectHtml(B, /^<p>bravo link<\/p>$/);
-  await expect(A.ui.locator('.wolken-link-bubble-popup:visible')).toHaveCount(0);
+  await expect(A.ui.locator('.rte-link-bubble-popup:visible')).toHaveCount(0);
 });
 
 mt('emoji dialog in B inserts into B', async () => {
@@ -278,6 +278,6 @@ mt('playing a video in A does not start or change the one in B', async () => {
   await A.content.getByRole('button', { name: 'Play video (YouTube)' }).click();
   await expect.poll(() => frames(A)).toBe(1);
   expect(await frames(B)).toBe(0);
-  await expect(B.content.locator('.wolken-video-card')).toBeVisible();
+  await expect(B.content.locator('.rte-video-card')).toBeVisible();
   expect(await B.html()).toBe(htmlB);
 });

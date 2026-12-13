@@ -229,7 +229,7 @@ export const hideLinkBubble = (editor: Editor) => {
 function createLinkBubble(editor: Editor, container: HTMLElement): HTMLDivElement {
   const ctx = getContext(editor);
   const bubble = ctx.doc.createElement('div');
-  bubble.className = 'wolken-link-bubble-popup';
+  bubble.className = 'rte-link-bubble-popup';
 
   const previewAnchor = ctx.doc.createElement('a');
   previewAnchor.className = 'link-url-preview';

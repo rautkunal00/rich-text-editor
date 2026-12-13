@@ -69,7 +69,7 @@ export const IframeNode = Node.create({
             }
             const card = createVideoCard(document, src, () => card.replaceWith(createPlayerIframe(document, src, true)))
             box.appendChild(card)
-            const button = card.querySelector('.wolken-video-play') as HTMLElement
+            const button = card.querySelector('.rte-video-play') as HTMLElement
             return {
                 dom: box,
                 stopEvent: (event: Event) => button.isConnected && button.contains(event.target as globalThis.Node),

@@ -28,7 +28,7 @@ const openSourceEditorPopup = (editor: Editor) => {
 
   // Fallback textarea in case ace is not loaded
   const fallbackTextarea = doc.createElement('textarea');
-  fallbackTextarea.className = 'wolken-modal-textarea';
+  fallbackTextarea.className = 'rte-modal-textarea';
   fallbackTextarea.style.cssText = 'height: 320px; width: 100%; font-family: monospace; font-size: 13px; display: none;';
   fallbackTextarea.value = editor.getHTML();
 

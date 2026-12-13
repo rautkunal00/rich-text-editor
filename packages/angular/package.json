@@ -1,6 +1,6 @@
 {
   "name": "@rautkunal00/rich-text-editor-angular",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Angular 14+ wrapper (standalone component, ControlValueAccessor, inputs/outputs) around the <rich-text-editor> custom element. All editor behavior lives in the core package.",
   "scripts": {
     "setup": "npm --prefix build-tools install --no-audit --no-fund",

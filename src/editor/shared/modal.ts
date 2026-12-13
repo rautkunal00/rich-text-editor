@@ -25,28 +25,28 @@ export interface ModalInstance {
 }
 
 /**
- * Creates a unified, beautifully styled modal dialog following the Wolken design system.
+ * Creates a unified, beautifully styled modal dialog following the Rich Text Editor design system.
  */
 export function createModal(config: ModalConfig, editor: Editor): ModalInstance {
   // Elements are created in this editor's document (per-instance context).
   const doc = getContext(editor).doc;
   const card = doc.createElement('div');
-  card.className = 'wolken-modal-card';
+  card.className = 'rte-modal-card';
   if (config.width) {
     card.style.width = config.width;
   }
 
   // Header
   const header = doc.createElement('div');
-  header.className = 'wolken-modal-header';
+  header.className = 'rte-modal-header';
 
   const title = doc.createElement('h3');
-  title.className = 'wolken-modal-title';
+  title.className = 'rte-modal-title';
   title.textContent = config.title;
 
   const closeBtn = doc.createElement('button');
   closeBtn.type = 'button';
-  closeBtn.className = 'wolken-modal-close';
+  closeBtn.className = 'rte-modal-close';
   closeBtn.title = 'Close dialog (Esc)';
   closeBtn.setAttribute('aria-label', 'Close dialog');
   closeBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
@@ -62,11 +62,11 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
 
   // Body
   const body = doc.createElement('div');
-  body.className = 'wolken-modal-body';
+  body.className = 'rte-modal-body';
 
   // Error container
   const errorEl = doc.createElement('div');
-  errorEl.className = 'wolken-modal-error';
+  errorEl.className = 'rte-modal-error';
   body.appendChild(errorEl);
 
   const showError = (message: string) => {
@@ -83,7 +83,7 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
 
   // Actions footer
   const actions = doc.createElement('div');
-  actions.className = 'wolken-modal-actions';
+  actions.className = 'rte-modal-actions';
 
   card.appendChild(header);
   card.appendChild(body);
@@ -91,10 +91,10 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
 
   const addField = (labelText: string, element: HTMLElement, hintText?: string): HTMLDivElement => {
     const field = doc.createElement('div');
-    field.className = 'wolken-modal-field';
+    field.className = 'rte-modal-field';
 
     const label = doc.createElement('label');
-    label.className = 'wolken-modal-label';
+    label.className = 'rte-modal-label';
     label.textContent = labelText;
 
     field.appendChild(label);
@@ -102,7 +102,7 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
 
     if (hintText) {
       const hint = doc.createElement('div');
-      hint.className = 'wolken-modal-hint';
+      hint.className = 'rte-modal-hint';
       hint.textContent = hintText;
       field.appendChild(hint);
     }
@@ -114,7 +114,7 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
   const addTextInput = (opts?: { id?: string; placeholder?: string; value?: string; type?: string }): HTMLInputElement => {
     const input = doc.createElement('input');
     input.type = opts?.type || 'text';
-    input.className = 'wolken-modal-input';
+    input.className = 'rte-modal-input';
     if (opts?.id) input.id = opts.id;
     if (opts?.placeholder) input.placeholder = opts.placeholder;
     if (opts?.value !== undefined) input.value = opts.value;
@@ -123,7 +123,7 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
 
   const addTextarea = (opts?: { id?: string; placeholder?: string; value?: string; rows?: number }): HTMLTextAreaElement => {
     const textarea = doc.createElement('textarea');
-    textarea.className = 'wolken-modal-textarea';
+    textarea.className = 'rte-modal-textarea';
     textarea.rows = opts?.rows || 3;
     if (opts?.id) textarea.id = opts.id;
     if (opts?.placeholder) textarea.placeholder = opts.placeholder;
@@ -133,7 +133,7 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
 
   const addSelect = (options: Array<{ label: string; value: string }>, selectedValue = ''): HTMLSelectElement => {
     const select = doc.createElement('select');
-    select.className = 'wolken-modal-select';
+    select.className = 'rte-modal-select';
 
     options.forEach((opt) => {
       const option = doc.createElement('option');
@@ -177,7 +177,7 @@ export function createModal(config: ModalConfig, editor: Editor): ModalInstance 
   ): HTMLButtonElement => {
     const btn = doc.createElement('button');
     btn.type = 'button';
-    btn.className = `wolken-btn-${variant}`;
+    btn.className = `RTE-btn-${variant}`;
     btn.textContent = text;
     btn.addEventListener('click', (e) => {
       e.preventDefault();

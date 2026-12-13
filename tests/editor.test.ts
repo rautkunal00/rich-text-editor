@@ -308,13 +308,13 @@ describe('functional regression: links, images, media', () => {
         const before = editor.getHTML();
         const dom = editor.view.dom;
         expect(dom.querySelectorAll('iframe').length).toBe(0);
-        const cards = Array.from(dom.querySelectorAll('.wolken-video-card'));
+        const cards = Array.from(dom.querySelectorAll('.rte-video-card'));
         expect(cards.map((c) => c.getAttribute('data-provider'))).toEqual(['youtube', 'vimeo']);
         expect(cards[0].querySelector('img')?.getAttribute('src')).toBe('https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
         expect(cards[1].querySelector('img')).toBeNull();
         let updates = 0;
         editor.on('update', () => updates++);
-        (cards[0].querySelector('.wolken-video-play') as HTMLButtonElement).click();
+        (cards[0].querySelector('.rte-video-play') as HTMLButtonElement).click();
         const frames = Array.from(dom.querySelectorAll('iframe'));
         expect(frames.map((f) => f.getAttribute('src'))).toEqual(['https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1']);
         expect(frames[0].getAttribute('sandbox')).not.toMatch(/allow-top-navigation|allow-forms|allow-modals/);

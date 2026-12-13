@@ -90,7 +90,7 @@ export function openImageModal(editor: Editor, config: EditorOptions = {}) {
   const fileInput = doc.createElement('input');
   fileInput.type = 'file';
   fileInput.accept = 'image/*';
-  fileInput.className = 'wolken-modal-input';
+  fileInput.className = 'rte-modal-input';
   fileInput.style.padding = '4px';
 
   modal.addField(
@@ -120,14 +120,14 @@ export function openImageModal(editor: Editor, config: EditorOptions = {}) {
   const widthContainer = doc.createElement('div');
   widthContainer.style.flex = '1';
   const widthLabel = doc.createElement('label');
-  widthLabel.className = 'wolken-modal-label';
+  widthLabel.className = 'rte-modal-label';
   widthLabel.textContent = 'Width (px):';
   const widthInput = doc.createElement('input');
   widthInput.type = 'number';
   widthInput.min = '1';
   widthInput.max = '10000';
   widthInput.placeholder = 'Auto';
-  widthInput.className = 'wolken-modal-input';
+  widthInput.className = 'rte-modal-input';
   widthInput.value = currentAttrs.width ? String(currentAttrs.width) : '';
   widthContainer.appendChild(widthLabel);
   widthContainer.appendChild(widthInput);
@@ -135,14 +135,14 @@ export function openImageModal(editor: Editor, config: EditorOptions = {}) {
   const heightContainer = doc.createElement('div');
   heightContainer.style.flex = '1';
   const heightLabel = doc.createElement('label');
-  heightLabel.className = 'wolken-modal-label';
+  heightLabel.className = 'rte-modal-label';
   heightLabel.textContent = 'Height (px):';
   const heightInput = doc.createElement('input');
   heightInput.type = 'number';
   heightInput.min = '1';
   heightInput.max = '10000';
   heightInput.placeholder = 'Auto';
-  heightInput.className = 'wolken-modal-input';
+  heightInput.className = 'rte-modal-input';
   heightInput.value = currentAttrs.height ? String(currentAttrs.height) : '';
   heightContainer.appendChild(heightLabel);
   heightContainer.appendChild(heightInput);

@@ -47,7 +47,7 @@ Measured on `b0bf160`.
 | `position: fixed` overlays positioned in the frame viewport | `popup.ts`, `showPreview.ts`, `tables.ts`, `colorPicker.ts`, `style.scss` (`.editor-container.fullscreen-mode`, dialogs) | 13 |
 | Viewport size reads (`iframeWindow.innerWidth/innerHeight`) | `colorPicker.ts`, `lists.ts`, `tables.ts`, `selectDropdown.ts` | 8 |
 | Native selection / focus reads | `quickActionsText.ts` (`win.getSelection()`), `readOnly.ts`, `quickActionsText.ts`, `tables.ts` (`activeElement`) | 4 |
-| Frame-only infrastructure in `src/index.ts` | `srcdoc` + frame CSP meta, `onload`, ResizeObserver auto-height, fullscreen on the iframe element + CSS fallback + `postMessage`, `__wolkenToggleFullscreen`, attribute handlers that call `querySelector('iframe')` | — |
+| Frame-only infrastructure in `src/index.ts` | `srcdoc` + frame CSP meta, `onload`, ResizeObserver auto-height, fullscreen on the iframe element + CSS fallback + `postMessage`, `__rteToggleFullscreen`, attribute handlers that call `querySelector('iframe')` | — |
 | Cross-realm workarounds | `vendor.ts` (iro mount + drag forwarding, Ace CSS into the frame), `colorPicker.ts` (`iframeWindow.iro`), `editSource.ts` (`iframeWindow.ace`, `iframeWindow.aceEditor`) | — |
 | Tests that reach into the frame | `tests/browser/run-browser-tests.mjs`, `tests/browser/page.js` | 18 references |
 | Docs and wrappers mentioning the iframe | `ARCHITECTURE.md`, `FEATURES.md`, `SECURITY_*.md`, wrapper READMEs and `cssFiles` JSDoc (`packages/react`, `vue`, `angular`), `examples/angular14-demo/src/styles.css` | — |
@@ -59,7 +59,7 @@ flowchart TB
     subgraph Page["Host page (one document, host CSP)"]
         subgraph E1["&lt;rich-text-editor&gt; #1 (host element)"]
             SR1["open ShadowRoot<br/>adoptedStyleSheets: editor CSS + Ace CSS"]
-            subgraph R1[".wolken-root (containing block: contain: layout)"]
+            subgraph R1[".rte-root (containing block: contain: layout)"]
                 T1["toolbar"]
                 PM1[".tiptap-editor / .ProseMirror"]
                 F1["footer"]
@@ -80,7 +80,7 @@ flowchart TB
 export interface EditorContext {
   host: HTMLElement;            // the custom element
   root: ShadowRoot;             // getElementById / querySelector / event scope
-  container: HTMLElement;       // .wolken-root: replaces iframeDocument.body
+  container: HTMLElement;       // .rte-root: replaces iframeDocument.body
   overlayLayer: HTMLElement;    // where dialogs, dropdowns, bubbles, preview are appended
   doc: Document;                // host document: createElement
   win: Window;                  // host window
@@ -122,16 +122,16 @@ export const getContext = (editor: Editor): EditorContext => contexts.get(editor
 ```html
 <rich-text-editor>            <!-- :host { all: initial; display: block; position: relative; contain: layout; } -->
   #shadow-root (open)
-    <div class="wolken-root editor-container">   <!-- replaces the frame <body class="editor-container"> -->
+    <div class="rte-root editor-container">   <!-- replaces the frame <body class="editor-container"> -->
       <div class="toolbar">…</div>
       <div class="tiptap-editor rich-text-editor"><div class="ProseMirror" contenteditable>…</div></div>
       <div class="editor-footer">…</div>
-      <div class="wolken-overlay-layer"></div>    <!-- dialogs, dropdowns, link bubble, preview, Ace popup -->
+      <div class="rte-overlay-layer"></div>    <!-- dialogs, dropdowns, link bubble, preview, Ace popup -->
     </div>
 </rich-text-editor>
 ```
 
-- `.wolken-root` keeps the class `editor-container`, so existing selectors in `style.scss` (`.editor-container.fullscreen-mode`, `.editor-container.editor-readonly`) keep working.
+- `.rte-root` keeps the class `editor-container`, so existing selectors in `style.scss` (`.editor-container.fullscreen-mode`, `.editor-container.editor-readonly`) keep working.
 - IDs (`bold-btn`, `word-count`, `source-code-btn`, …) stay **unchanged**. IDs are scoped per shadow root, so two editors can both contain `#bold-btn`. `ctx.root.getElementById()` replaces `iframeDocument.getElementById()`.
 
 ## 5. Design decisions
@@ -147,7 +147,7 @@ export const getContext = (editor: Editor): EditorContext => contexts.get(editor
 - `:host { all: initial; display: block; … }` resets every property inherited from the page (font, colour, line height, direction, letter spacing, …), which the iframe blocked implicitly.
 - `rem` (6 uses) is replaced with `px` at today's 16 px root size, because `rem` would now follow the host page's `html { font-size }`.
 - The editor CSS (`style.css?raw`) and the Ace CSS are applied with **constructable stylesheets** (`shadowRoot.adoptedStyleSheets`), parsed once and shared by all instances. A `<style>` element in the shadow root is the fallback where `adoptedStyleSheets` is unavailable.
-- The page-level stylesheet `#wolken-editor-host-styles` (border and focus ring on the element) stays as it is. The loading spinner style moves into the shadow root.
+- The page-level stylesheet `#rte-editor-host-styles` (border and focus ring on the element) stays as it is. The loading spinner style moves into the shadow root.
 - `cssFiles` stylesheets become `<link>` elements in the shadow root, so they style only that editor. `@font-face` rules inside shadow trees are not applied in Chromium (to be confirmed per engine in Phase 5), so after a stylesheet loads, its `@font-face` rules are copied into one document-level constructable sheet. That needs `crossorigin="anonymous"` on the link and CORS on the stylesheet (Google Fonts sends it). Without CORS, fonts declared there will not load; the integrator then has to load the font stylesheet on the page. See open decision O4.
 
 ### 5.3 "Viewport" parity: popups stay inside the editor box
@@ -160,7 +160,7 @@ In the iframe, every `position: fixed` dialog, dropdown and overlay was position
 ### 5.4 Fullscreen
 - Native: `host.requestFullscreen()`. `document.fullscreenElement === host` and `:host(:fullscreen)` replace the iframe checks.
 - CSS fallback: the same fixed full-viewport style, applied to the host (the host's own containing block is the page viewport, because its ancestors are not contained).
-- `postMessage('FULLSCREEN_STATE')`, the frame `message` listener and `__wolkenToggleFullscreen` are removed. The toolbar calls `ctx.toggleFullscreen()` directly, inside the click, which keeps the user activation.
+- `postMessage('FULLSCREEN_STATE')`, the frame `message` listener and `__rteToggleFullscreen` are removed. The toolbar calls `ctx.toggleFullscreen()` directly, inside the click, which keeps the user activation.
 - Escape exit, icon toggle, the `.fullscreen-mode` classes and the "pause auto-height" rule keep their behavior. Auto-height itself is removed (5.5).
 
 ### 5.5 Sizing
@@ -194,7 +194,7 @@ In the iframe, every `position: fixed` dialog, dropdown and overlay was position
 ### 5.10 Initialization and lifecycle
 - `coreInit` attaches the shadow root (once per element; reconnection reuses it), adopts the stylesheets, builds the container, creates the context, then the editor, toolbar, menus and footer, and resolves on the next task, as today (`ready` still fires after Tiptap's `create`).
 - `disconnectedCallback` → `ctx.destroy()`: removes listeners and observers, closes popups, destroys Ace instances and the Tiptap editor, and clears the shadow root content. Reconnecting creates a fresh context.
-- The loader/spinner and fade-in move from the iframe to `.wolken-root` (same 0.3 s opacity transition).
+- The loader/spinner and fade-in move from the iframe to `.rte-root` (same 0.3 s opacity transition).
 
 ## 6. File-by-file change list
 
@@ -219,7 +219,7 @@ In the iframe, every `position: fixed` dialog, dropdown and overlay was position
 | `src/editor/menu/editSource.ts` | Ace from the module import; completer parent in the overlay layer; no `iframeWindow.aceEditor`. |
 | `src/editor/menu/table-of-content.ts`, `addLink.ts` | `#anchor` click interception on `ctx.root`; `scrollIntoView` target via `ctx.root.getElementById`. |
 | `src/editor/menu/showPreview.ts` | Overlay layer; `vw/vh` → `%`; `container.style.overflow`. |
-| `src/assets/styles/style.scss` | `:host` rules; `body.fullscreen-mode` → `:host(.fullscreen-mode)`/`.wolken-root.fullscreen-mode`; `vw/vh` → `%`; `rem` → `px`; spinner styles. |
+| `src/assets/styles/style.scss` | `:host` rules; `body.fullscreen-mode` → `:host(.fullscreen-mode)`/`.rte-root.fullscreen-mode`; `vw/vh` → `%`; `rem` → `px`; spinner styles. |
 | `src/globalInterface.ts` | No API change; JSDoc mentions of "iframe" updated. |
 | `tests/browser/*` | Reach editors through `host.shadowRoot` instead of `iframe.contentDocument`; add the suites in section 8. |
 | `tests/editor.test.ts` | Add a shadow-root mounted harness; multi-instance unit tests. |
@@ -324,7 +324,7 @@ Everything else must be identical (A2/A3).
 | O3 | Find & replace search terms shared across editors, or per editor? | **Per editor** (`ctx.state.search`). |
 | O4 | `@font-face` from `cssFiles` without CORS | **Document "load web-font stylesheets on the page".** Hoisting is still done when CORS allows it. No new option. |
 | O5 | 3.0.0 or 2.x minor? | **3.0.0** (internal DOM, CSP requirement and video rendering change). |
-| O6 | `::part()` hooks or fully closed? | **Fully closed.** No `::part()` names. Page CSS styles only the host element box (`#wolken-editor-host-styles`). |
+| O6 | `::part()` hooks or fully closed? | **Fully closed.** No `::part()` names. Page CSS styles only the host element box (`#rte-editor-host-styles`). |
 | O7 | Firefox/Safari testing | **Download Playwright's Firefox and WebKit builds.** No device cloud offers free use for a private commercial project (BrowserStack, Sauce Labs and LambdaTest offer time-limited trials or open-source plans only). Note that Playwright's WebKit is close to Safari but not Safari itself. Real Safari on macOS/iOS stays **NOT VERIFIED** unless a Mac or a paid cloud becomes available. |
 
 ### Behavior differences: approval status
@@ -425,7 +425,7 @@ Status: **done**. The iframe is unchanged; only how modules find their editor ch
 | `src/editor/globalVariables.ts` | Deleted. 0 references to `iframeDocument`/`iframeWindow` remain. The `Window` declarations for the bundled libraries moved to `src/editor/vendor.ts` |
 | Module-level state (§4.2) | Moved into `ctx.state`: colour picker, link bubble and active link, list-style dropdown, format painter, find & replace terms (per editor, decision O3), table grid, open select dropdown, Ace editor |
 | Listeners outside the editor DOM | Registered with `ctx.listen()` and removed by `ctx.destroy()`; the height `ResizeObserver` and the fullscreen hook are cleaned up through `onDestroy` |
-| Lifecycle | `createEditor(el, config, ctx)` binds the context in the `wolkenContextBinding` extension's `onBeforeCreate`. The element's `destroy()` destroys the Tiptap editor, then the context |
+| Lifecycle | `createEditor(el, config, ctx)` binds the context in the `rteContextBinding` extension's `onBeforeCreate`. The element's `destroy()` destroys the Tiptap editor, then the context |
 | Markdown parser | `Markdown.configure({ marked: new Marked() })`: one parser per editor. `@tiptap/markdown` otherwise calls `marked.use()` on the page-wide instance for every editor, which was the main leak (§16.3). `marked` 17.0.6 is now a pinned direct dependency (same version as before) |
 | Ace autocomplete | `Autocomplete.for(aceEditor).parentNode = ctx.overlayLayer` in `editSource.ts`: the popup opens inside the editor, styled |
 | Editor frame | Dropped the redundant `allowfullscreen` attribute (`allow="fullscreen"` grants it); Chrome logged a warning per editor for the pair |
@@ -470,18 +470,18 @@ Status: **done** (2026-12-01). The editor no longer creates an iframe. The work 
 
 | Item | Change |
 | :--- | :--- |
-| Mount (`src/index.ts`) | `attachShadow({ mode: 'open' })` (reused on reconnect); `.wolken-root` (former frame `<html>`/viewport) > `.editor-container` (former frame `<body>`). Removed: iframe, `srcdoc`, `EDITOR_FRAME_CSP`, `onload`, auto-height `ResizeObserver`, `postMessage`, `__wolkenToggleFullscreen`, the spinner `<style>` in the page `<head>` |
+| Mount (`src/index.ts`) | `attachShadow({ mode: 'open' })` (reused on reconnect); `.rte-root` (former frame `<html>`/viewport) > `.editor-container` (former frame `<body>`). Removed: iframe, `srcdoc`, `EDITOR_FRAME_CSP`, `onload`, auto-height `ResizeObserver`, `postMessage`, `__rteToggleFullscreen`, the spinner `<style>` in the page `<head>` |
 | Styles | Editor CSS and Ace CSS as shared constructable stylesheets (`adoptedStyleSheets`; `<style>` fallback). `cssFiles` as `<link>` in the shadow root (`loadCSS(href, shadowRoot)`) |
-| CSS isolation (§5.2) | `.wolken-root { all: initial; direction: ltr; unicode-bidi: normal }` (`all` does not cover `direction`); `rem` → `px` |
-| Viewport (§5.3) | `.wolken-root { contain: layout; position: relative }` is the containing block of fixed/absolute UI. `vw`/`vh` in `style.scss` → `calc(N * var(--wolken-vw/vh))` (set from a `ResizeObserver`); plain `%` would have resolved against shrink-to-fit popups (e.g. modal cards 32 px narrower). Inline overlay sizes on fixed elements → `%`. `ctx.viewport()` / `ctx.toLocal()` replace `innerWidth`/`innerHeight` and frame coordinates (colour palette, list-style dropdown, table grid, styled select, toolbar hint) |
-| Fullscreen (§5.4) | `element.requestFullscreen()` / CSS fallback on the element; `ctx.toggleFullscreen()` called directly; state via `ctx.state.fullscreenUi`; `.wolken-root.wolken-fullscreen` fills the element (overrides the `width` option); `rich-text-editor:fullscreen` has no border |
-| Focus (§5.6) | `.wolken-root` `tabindex="-1"`: a click on non-focusable UI (and on buttons in Safari) focuses the editor like the frame did, so Escape reaches it |
+| CSS isolation (§5.2) | `.rte-root { all: initial; direction: ltr; unicode-bidi: normal }` (`all` does not cover `direction`); `rem` → `px` |
+| Viewport (§5.3) | `.rte-root { contain: layout; position: relative }` is the containing block of fixed/absolute UI. `vw`/`vh` in `style.scss` → `calc(N * var(--rte-vw/vh))` (set from a `ResizeObserver`); plain `%` would have resolved against shrink-to-fit popups (e.g. modal cards 32 px narrower). Inline overlay sizes on fixed elements → `%`. `ctx.viewport()` / `ctx.toLocal()` replace `innerWidth`/`innerHeight` and frame coordinates (colour palette, list-style dropdown, table grid, styled select, toolbar hint) |
+| Fullscreen (§5.4) | `element.requestFullscreen()` / CSS fallback on the element; `ctx.toggleFullscreen()` called directly; state via `ctx.state.fullscreenUi`; `.rte-root.rte-fullscreen` fills the element (overrides the `width` option); `rich-text-editor:fullscreen` has no border |
+| Focus (§5.6) | `.rte-root` `tabindex="-1"`: a click on non-focusable UI (and on buttons in Safari) focuses the editor like the frame did, so Escape reaches it |
 | Selection (§5.6) | Quick actions: rectangle from the DOM range of `view.domAtPos(from/to)`; collapsed check with `Selection.getComposedRanges({ shadowRoots })` (Chrome, Edge, Firefox, Safari; Safari's `ShadowRoot.getSelection()` is retargeted) |
 | Libraries (§5.9) | `vendor.ts` exports `ace`, `iro`, `renderIcons(root)`, `ACE_CSS`; `installVendorLibraries` and `createIroMount` deleted; nothing is installed on any window |
 | Loader | Stops taking pointer events when the editor is revealed (it swallowed clicks during the 0.3 s fade: 2 of 160 quick-actions runs failed) |
 | `.editor-container` | `resize: none` (as the frame `<body>`, its `resize: vertical` never applied; as a `div` it showed a grip) |
 | Table width drag | Cursor set on `.editor-container`, not the page `<body>` |
-| Size options | `width` → `.wolken-root`, `height` → `.tiptap-editor` (also on attribute/property changes) |
+| Size options | `width` → `.rte-root`, `height` → `.tiptap-editor` (also on attribute/property changes) |
 | Tests | `helpers.ts` `dialog()` fixed for shadow mode (its `has:` locator carried the host prefix); specs unchanged. `tests/browser/*` ported to `shadowRoot`; frame-CSP checks replaced by host-CSP checks (§7) |
 
 ### 17.2 Results (Chrome 158, Edge 158, Firefox 159, WebKit 27.2)
@@ -504,7 +504,7 @@ Before re-recording, every screenshot matched the iframe-build references within
 
 ### 17.4 Remaining
 
-- ~~Phase 4: floating UI listens to the page window's `resize` only~~ **Done (Phase 4 completed):** `.wolken-root` fires a non-bubbling `resize` event whenever the editor box changes size (the same `ResizeObserver` that keeps `--wolken-vw/vh` current; not for the initial size), exactly when the frame window fired `resize`. The quick-actions bar, the floating table toolbar and styled selects listen to it (`ctx.listen(ctx.viewportElement, 'resize', …)`). New parity test: an open toolbar dropdown closes when the editor box changes size (4 browsers).
+- ~~Phase 4: floating UI listens to the page window's `resize` only~~ **Done (Phase 4 completed):** `.rte-root` fires a non-bubbling `resize` event whenever the editor box changes size (the same `ResizeObserver` that keeps `--rte-vw/vh` current; not for the initial size), exactly when the frame window fired `resize`. The quick-actions bar, the floating table toolbar and styled selects listen to it (`ctx.listen(ctx.viewportElement, 'resize', …)`). New parity test: an open toolbar dropdown closes when the editor box changes size (4 browsers).
 - ~~Phase 5~~ **Done (Phase 5 completed):**
   - Click-to-play cards (§14) for `Video` and the legacy `iframe` node (300 × 150 card, its former size) in the editor, and in the preview (`toClickToPlay`). YouTube thumbnail `i.ytimg.com/vi/<id>/hqdefault.jpg` from the validated ID; Vimeo placeholder. Play (click, Enter/Space; the node view's `stopEvent` keeps those keys from ProseMirror) swaps in the sandboxed player with `autoplay=1`; no transaction, no `onUpdate`. The icon is a CSS triangle, so the editor DOM still contains no SVG. Stored HTML byte-identical (contract golden files unchanged).
   - `@font-face` hoisting (§5.2, O4) from readable (same-origin) `cssFiles` sheets into one page-level constructable sheet per document; cross-origin font stylesheets: load them on the page (no `crossorigin` is added, which would break sheets without CORS).

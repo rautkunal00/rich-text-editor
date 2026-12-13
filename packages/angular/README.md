@@ -9,10 +9,10 @@ npm install @rautkunal00/rich-text-editor @rautkunal00/rich-text-editor-angular
 ```
 
 ```ts
-// Standalone component (or add WolkenEditorComponent to an NgModule's imports)
+// Standalone component (or add RichTextEditorComponent to an NgModule's imports)
 @Component({
   standalone: true,
-  imports: [ReactiveFormsModule, WolkenEditorComponent],
+  imports: [ReactiveFormsModule, RichTextEditorComponent],
   template: `<rich-text-editor-ng [formControl]="body" height="300px" [displayWordCount]="true"></rich-text-editor-ng>`,
 })
 export class EditorPage {
@@ -42,7 +42,7 @@ Inputs marked "no" are read when the editor is created.
 
 `contentChange` (content in `format`), `ready` (the component), `editorFocus`, `editorBlur`. Blur also marks the form control as touched.
 
-## Methods (via `@ViewChild(WolkenEditorComponent)`)
+## Methods (via `@ViewChild(RichTextEditorComponent)`)
 
 `getValue()`, `getHTML()`, `getMarkdown()`, `getText()`, `setContent(content, { format })` (promises) and `nativeEditor` (the underlying custom element).
 

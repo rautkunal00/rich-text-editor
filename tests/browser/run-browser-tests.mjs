@@ -149,7 +149,7 @@ async function run(channel, { noWorker = false } = {}) {
       /src="https:\/\/www\.youtube-nocookie\.com\/embed\/dQw4w9WgXcQ"/.test(storedFrame) && /sandbox="allow-scripts/.test(storedFrame) && !/top-navigation/.test(storedFrame), storedFrame);
     const beforePlay = await page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.querySelectorAll('.ProseMirror iframe').length);
     check(label, 'no player iframe in the editor before play (card only)', beforePlay === 0, `iframes=${beforePlay}`);
-    await page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.querySelector('.wolken-video-play').click());
+    await page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.querySelector('.rte-video-play').click());
     const yt = await page.evaluate(() => {
       const f = document.querySelector('rich-text-editor').shadowRoot.querySelector('.ProseMirror iframe');
       return f ? { src: f.getAttribute('src'), sandbox: f.getAttribute('sandbox') } : null;

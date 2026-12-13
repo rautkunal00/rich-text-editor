@@ -1,5 +1,5 @@
-export { WolkenEditor } from './WolkenEditor';
-export type { WolkenEditorProps, WolkenEditorHandle } from './WolkenEditor';
+export { RichTextEditor } from './RichTextEditor';
+export type { RichTextEditorProps, RichTextEditorHandle } from './RichTextEditor';
 export type {
   AiAskHandler,
   AiAskPayload,

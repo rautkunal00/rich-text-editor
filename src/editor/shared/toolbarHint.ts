@@ -19,7 +19,7 @@ export function showToolbarHint(button: HTMLElement, message: string): HTMLEleme
   }
 
   const hint = doc.createElement('div');
-  hint.className = 'wolken-toolbar-hint';
+  hint.className = 'rte-toolbar-hint';
   hint.setAttribute('role', 'status');
   hint.setAttribute('aria-live', 'polite');
   hint.textContent = message;

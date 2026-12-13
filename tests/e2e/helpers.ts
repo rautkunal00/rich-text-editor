@@ -100,8 +100,8 @@ export async function editor(page: Page, id = 'ed'): Promise<EditorHandle> {
     },
     // `has` is resolved relative to the matched card, so the inner locator must not carry the `#id` host prefix
     // that `ui` has in shadow mode (it would look for the host inside the card).
-    dialog: (title) => ui.locator('.tiptap-popup .wolken-modal-card', {
-      has: (mode === 'iframe' ? ui : page).locator('.wolken-modal-title', { hasText: title }),
+    dialog: (title) => ui.locator('.tiptap-popup .rte-modal-card', {
+      has: (mode === 'iframe' ? ui : page).locator('.rte-modal-title', { hasText: title }),
     }),
     coordsAt: async (pos) => {
       const c = await handle.tiptap((e: any, p: number) => {

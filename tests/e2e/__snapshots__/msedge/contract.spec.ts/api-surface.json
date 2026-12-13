@@ -1,6 +1,6 @@
 {
   "moduleExports": [
-    "WolkenRichTextEditor",
+    "RichTextEditor",
     "initRichTextEditor"
   ],
   "observedAttributes": [

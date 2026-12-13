@@ -55,7 +55,7 @@ const adoptEditorStyles = (shadow: ShadowRoot): void => {
  *
  *   host (<rich-text-editor>)          the former iframe's place in the page
  *     #shadow-root (open)
- *       .wolken-root                          the former frame <html>/viewport: `all: initial`, `contain: layout`
+ *       .rte-root                          the former frame <html>/viewport: `all: initial`, `contain: layout`
  *         .editor-container                   the former frame <body>: toolbar, editor, footer, dialogs
  *
  * Nothing the editor creates is outside the shadow root, except the page-level host border stylesheet
@@ -98,14 +98,14 @@ const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOption
         editorParentContainer.style.overflow = 'hidden';
 
         // The editor viewport (former iframe box): sized like the iframe was (width option, height from content).
-        const wolkenRoot = document.createElement('div');
-        wolkenRoot.className = 'wolken-root';
-        wolkenRoot.style.width = editorConfig.width || '100%';
+        const RTERoot = document.createElement('div');
+        RTERoot.className = 'rte-root';
+        RTERoot.style.width = editorConfig.width || '100%';
         // A click on non-focusable editor UI (dialog padding, toolbar gaps, and buttons in Safari, which does not
         // focus buttons on click) focuses the editor root, as it used to focus the frame. Keyboard events (Escape
         // for dialogs and the preview) then reach this editor's shadow root instead of the host page's <body>.
-        wolkenRoot.tabIndex = -1;
-        shadow.appendChild(wolkenRoot);
+        RTERoot.tabIndex = -1;
+        shadow.appendChild(RTERoot);
 
         // Loader, removed after the fade-in (spinner styles are part of the editor stylesheet)
         const loader = document.createElement('div');
@@ -128,13 +128,13 @@ const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOption
             z-index: 1000;
             border-radius: 6px;
         `;
-        wolkenRoot.appendChild(loader);
+        RTERoot.appendChild(loader);
 
         const editorContainer = document.createElement('div');
         editorContainer.className = 'editor-container';
         editorContainer.style.opacity = '0';
         editorContainer.style.transition = 'opacity 0.3s ease-in-out';
-        wolkenRoot.appendChild(editorContainer);
+        RTERoot.appendChild(editorContainer);
 
         // Per-instance context (replaces the page-wide iframeWindow/iframeDocument singletons).
         const ctx = createContext({
@@ -145,24 +145,24 @@ const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOption
             container: editorContainer,
             overlayLayer: editorContainer,
             styleRoot: shadow,
-            viewportElement: wolkenRoot,
+            viewportElement: RTERoot,
             config: editorConfig,
         });
 
         // vw/vh of the former frame: 1% of the editor viewport, used by the editor stylesheet.
         const updateViewportUnits = () => {
-            wolkenRoot.style.setProperty('--wolken-vw', `${wolkenRoot.clientWidth / 100}px`);
-            wolkenRoot.style.setProperty('--wolken-vh', `${wolkenRoot.clientHeight / 100}px`);
+            RTERoot.style.setProperty('--rte-vw', `${RTERoot.clientWidth / 100}px`);
+            RTERoot.style.setProperty('--rte-vh', `${RTERoot.clientHeight / 100}px`);
         };
         // Floating UI listens for `resize` on the viewport element: the frame window fired `resize` whenever the
         // editor box changed size (content growth, width, fullscreen), and only then. Not for the initial size.
         let observedOnce = false;
         const viewportObserver = new ResizeObserver(() => {
             updateViewportUnits();
-            if (observedOnce) wolkenRoot.dispatchEvent(new Event('resize'));
+            if (observedOnce) RTERoot.dispatchEvent(new Event('resize'));
             observedOnce = true;
         });
-        viewportObserver.observe(wolkenRoot);
+        viewportObserver.observe(RTERoot);
         ctx.onDestroy(() => viewportObserver.disconnect());
 
         // Fullscreen: an in-page overlay. The host is pinned to the page viewport (position: fixed), so the
@@ -171,7 +171,7 @@ const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOption
         let isCssFullscreen = false;
         let hostCssText = '';
         const setFullscreenUi = (fullscreen: boolean) => {
-            wolkenRoot.classList.toggle('wolken-fullscreen', fullscreen);
+            RTERoot.classList.toggle('rte-fullscreen', fullscreen);
             ctx.state.fullscreenUi?.(fullscreen);
         };
         const emitFullscreen = (fullscreen: boolean) => {
@@ -322,7 +322,7 @@ const applySize = (host: HTMLElement, name: 'width' | 'height', value: string | 
     const root = host.shadowRoot;
     if (!root) return;
     if (name === 'width') {
-        const viewport = root.querySelector('.wolken-root') as HTMLElement | null;
+        const viewport = root.querySelector('.rte-root') as HTMLElement | null;
         if (viewport) viewport.style.width = value || '100%';
     } else {
         const area = root.querySelector('.tiptap-editor') as HTMLElement | null;

@@ -143,7 +143,7 @@ Defined in [src/editor/menu/setupFormatPainter.ts](../src/editor/menu/setupForma
 ### 2.10 Floating Contextual Table Toolbar
 Defined in [src/editor/menu/tables.ts](../src/editor/menu/tables.ts):
 - Reactively monitors selection updates via `editor.on('selectionUpdate')` and scroll events on `.tiptap-editor`.
-- When the cursor enters a table (`editor.isActive('table')`), dynamically displays a floating toolbar `.wolken-floating-table-toolbar` positioned directly above the active `.tableWrapper`.
+- When the cursor enters a table (`editor.isActive('table')`), dynamically displays a floating toolbar `.rte-floating-table-toolbar` positioned directly above the active `.tableWrapper`.
 - Automatically clamps horizontal coordinates within editor viewport boundaries and docks within viewport when scrolled.
 - Features quick one-click actions: Add Row Above/Below, Delete Row, Add Col Left/Right, Delete Col, Merge Cells (state-aware), Split Cell, Toggle Header Row/Col, Table Properties, Cell Properties, and Delete Table.
 - Automatically dismisses when selection leaves the table or the table is deleted.
@@ -151,7 +151,7 @@ Defined in [src/editor/menu/tables.ts](../src/editor/menu/tables.ts):
 ### 2.11 Floating Quick Actions Bar for Text Selection
 Defined in [src/editor/menu/quickActionsText.ts](../src/editor/menu/quickActionsText.ts):
 - Listens to `selectionUpdate`, `transaction`, `focus`, and `scroll` events within the editor container.
-- Renders `.wolken-quick-actions-bar` anchored to the exact bounding box of native text selections (`window.getSelection().getRangeAt(0).getBoundingClientRect()`).
+- Renders `.rte-quick-actions-bar` anchored to the exact bounding box of native text selections (`window.getSelection().getRangeAt(0).getBoundingClientRect()`).
 - Flips below selection if the text is near the top edge of the editor container, and clamps within container horizontal bounds.
 - Provides immediate access to:
   - Text Style select dropdown (`Normal`, `H1`, `H2`, `H3`, `Quote`)
@@ -165,7 +165,7 @@ Defined in [src/editor/menu/addLink.ts](../src/editor/menu/addLink.ts):
 - Intercepts clicks on all anchor elements inside the editor DOM.
 - **Redirection Safeguard**: Standard clicks call `preventDefault()` to ensure links never navigate the page away from the editor.
 - **Ctrl+Click Redirection**: Holding `Ctrl` (or `Cmd` on macOS) while clicking a link safely follows the link in a new browser tab (temporary `<a target="_blank" rel="noopener noreferrer">` click, never a popup window) or smooth-scrolls to local anchor IDs.
-- **Link Bubble Popup**: A floating pill `.wolken-link-bubble-popup` appears upon clicking or focusing any link, providing a destination preview, Edit button (launches pre-filled modal), Copy button, Open button, and Unlink button.
+- **Link Bubble Popup**: A floating pill `.rte-link-bubble-popup` appears upon clicking or focusing any link, providing a destination preview, Edit button (launches pre-filled modal), Copy button, Open button, and Unlink button.
 - **Pre-populated In-Place Editing**: Opening the Link dialog on an existing link populates its current URL, anchor, text, and target checkbox, enabling lossless in-place link editing. Double-clicking any link also triggers this dialog.
 
 ### 2.13 Block-Level Line Height Extension

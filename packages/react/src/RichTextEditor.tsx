@@ -6,10 +6,10 @@ import type {
   ContentFormat,
   EditorOptions,
   ImageUploadHandler,
-  RichTextEditor,
+  RichTextEditor as RichTextEditorElement,
 } from '@rautkunal00/rich-text-editor';
 
-export interface WolkenEditorProps {
+export interface RichTextEditorProps {
   /** Controlled content, in `format`. When it changes, the editor content is replaced. */
   value?: string;
   /** Initial content (in `format`) for uncontrolled use. Ignored when `value` is set. */
@@ -43,7 +43,7 @@ export interface WolkenEditorProps {
   /** Fires on every content change with the content in `format`. */
   onChange?: (value: string) => void;
   /** Fires once the editor has finished loading. */
-  onReady?: (editor: WolkenEditorHandle) => void;
+  onReady?: (editor: RichTextEditorHandle) => void;
   onFocus?: () => void;
   onBlur?: () => void;
   className?: string;
@@ -51,7 +51,7 @@ export interface WolkenEditorProps {
 }
 
 /** Imperative API exposed through `ref`. Methods resolve once the editor is ready. */
-export interface WolkenEditorHandle {
+export interface RichTextEditorHandle {
   /** Content in `format`. */
   getValue: () => Promise<string>;
   getHTML: () => Promise<string>;
@@ -61,18 +61,18 @@ export interface WolkenEditorHandle {
   enable: () => Promise<void>;
   disable: () => Promise<void>;
   /** The underlying `<rich-text-editor>` element, once mounted. */
-  readonly element: RichTextEditor | null;
+  readonly element: RichTextEditorElement | null;
 }
 
 const TAG = 'rich-text-editor';
 
 /**
- * `<WolkenEditor>`: React wrapper around the `<rich-text-editor>` custom element.
+ * `<RichTextEditor>`: React wrapper around the `<rich-text-editor>` custom element.
  * The core package is imported on mount, so the component is safe to render on the server (Next.js).
  */
-export const WolkenEditor = forwardRef<WolkenEditorHandle, WolkenEditorProps>(function WolkenEditor(props, ref) {
+export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorProps>(function RichTextEditor(props, ref) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const elementRef = useRef<RichTextEditor | null>(null);
+  const elementRef = useRef<RichTextEditorElement | null>(null);
   const readyRef = useRef(false);
   /** Last content seen or written, in `format`; stops a written value from echoing back through `onChange`. */
   const lastValueRef = useRef<string | undefined>(undefined);
@@ -81,9 +81,9 @@ export const WolkenEditor = forwardRef<WolkenEditorHandle, WolkenEditorProps>(fu
   propsRef.current = props;
 
   const format = (): ContentFormat => propsRef.current.format ?? 'html';
-  const read = async (el: RichTextEditor) => (format() === 'markdown' ? el.getMarkdown() : el.getContent());
+  const read = async (el: RichTextEditorElement) => (format() === 'markdown' ? el.getMarkdown() : el.getContent());
 
-  const handle = useRef<WolkenEditorHandle>({
+  const handle = useRef<RichTextEditorHandle>({
     getValue: async () => (elementRef.current ? read(elementRef.current) : ''),
     getHTML: async () => elementRef.current?.getContent() ?? '',
     getMarkdown: async () => elementRef.current?.getMarkdown() ?? '',
@@ -101,12 +101,12 @@ export const WolkenEditor = forwardRef<WolkenEditorHandle, WolkenEditorProps>(fu
   // Create the editor once per mount
   useEffect(() => {
     let cancelled = false;
-    let el: RichTextEditor | null = null;
+    let el: RichTextEditorElement | null = null;
 
     import('@rautkunal00/rich-text-editor').then(() => {
       if (cancelled || !hostRef.current) return;
       const p = propsRef.current;
-      el = document.createElement(TAG) as RichTextEditor;
+      el = document.createElement(TAG) as RichTextEditorElement;
       const config: EditorOptions = {
         showToolbar: p.showToolbar ?? true,
         disabled: p.disabled ?? false,

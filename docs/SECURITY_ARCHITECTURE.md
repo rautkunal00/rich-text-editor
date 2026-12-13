@@ -73,9 +73,9 @@ Rules that must hold:
 
 ## 4. CSS isolation
 
-- Each editor's shadow root isolates editor CSS from host CSS in both directions; `.wolken-root { all: initial }` stops inherited page styles (verified by `tests/e2e/css-isolation.spec.ts` against a hostile page).
+- Each editor's shadow root isolates editor CSS from host CSS in both directions; `.rte-root { all: initial }` stops inherited page styles (verified by `tests/e2e/css-isolation.spec.ts` against a hostile page).
 - Ace runs in strict-CSP mode. Its static stylesheet is adopted by each shadow root only. The browser tests check that no `.ace_*` rule reaches the host.
-- The host page receives one small static stylesheet (`#wolken-editor-host-styles`: border, focus ring, fullscreen).
+- The host page receives one small static stylesheet (`#rte-editor-host-styles`: border, focus ring, fullscreen).
 - Content CSS is limited to an allow-list of formatting properties. Values cannot load resources (`url(`, `image-set`, `@import`) or escape the declaration, and positioning is allowed only inside video embeds.
 - `cssFiles` (integrator configuration) may add stylesheets from http(s) or relative URLs only.
 

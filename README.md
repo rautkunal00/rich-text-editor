@@ -91,7 +91,7 @@ For detailed engineering guides, architectural blueprints, and deep audits, see 
 ```bash
 npm install @rautkunal00/rich-text-editor
 ```
-> **Upgrading from `wolken-unified-rich-text-editor` (1.x)?** Version 2.0.0 renamed the package to `wolken-rich-text-editor` and the tag to `<wolken-rich-text-editor>`, and the Angular selector is now `<wolken-rich-text-editor-ng>`. The editor API is unchanged. See the [2.0.0 upgrade steps](CHANGELOG.md#200---2026-11-18).
+> **Upgrading from `RTE-unified-rich-text-editor` (1.x)?** Version 2.0.0 renamed the package to `RTE-rich-text-editor` and the tag to `<RTE-rich-text-editor>`, and the Angular selector is now `<RTE-rich-text-editor-ng>`. The editor API is unchanged. See the [2.0.0 upgrade steps](CHANGELOG.md#200---2026-11-18).
 
 > **Upgrading from 2.x to 3.0.0?** The editor now renders in a Shadow DOM instead of an iframe; the API and stored HTML are unchanged. Your page's CSP must not allow inline script, code that used `el.querySelector('iframe')` must use `el.shadowRoot`, and cross-origin web-font stylesheets go on the page. See [Upgrading from 2.x](CHANGELOG.md#upgrading-from-2x).
 
@@ -165,8 +165,8 @@ Official wrappers (see [`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md#1
 
 | Package | Use |
 | :--- | :--- |
-| [`@rautkunal00/rich-text-editor-react`](packages/react) | `<WolkenEditor value={html} onChange={setHtml} />` (React 18+, Next.js safe) |
-| [`@rautkunal00/rich-text-editor-vue`](packages/vue) | `<WolkenEditor v-model="html" />` (Vue 3.3+) |
+| [`@rautkunal00/rich-text-editor-react`](packages/react) | `<RichTextEditor value={html} onChange={setHtml} />` (React 18+, Next.js safe) |
+| [`@rautkunal00/rich-text-editor-vue`](packages/vue) | `<RichTextEditor v-model="html" />` (Vue 3.3+) |
 | [`@rautkunal00/rich-text-editor-angular`](packages/angular) | `<rich-text-editor-ng formControlName="body">` (Angular 14+) |
 
 Runnable demos for each are in [`examples/`](examples/README.md). The snippets below use the raw custom element instead.

@@ -87,7 +87,7 @@ class TableViewWithStyle extends TableView {
     this.editorView = view;
 
     const doc = this.dom.ownerDocument;
-    this.dom.classList.add('wolken-table-wrapper');
+    this.dom.classList.add('RTE-table-wrapper');
 
     this.handle = doc.createElement('div');
     this.handle.className = 'table-resize-handle';

@@ -25,13 +25,13 @@ function showPreviewOverLay(editor: Editor) {
   const previewOverLay = doc.createElement('div');
   previewOverLay.id = 'editor-preview-overlay';
   // Same header and close button as the other dialogs (shared/modal.ts)
-  previewOverLay.className = 'wolken-modal-card preview-container';
+  previewOverLay.className = 'rte-modal-card preview-container';
   previewOverLay.setAttribute('role', 'dialog');
   previewOverLay.setAttribute('aria-label', 'Preview');
   previewOverLay.innerHTML = `
-    <div class="wolken-modal-header">
-      <h3 class="wolken-modal-title">Preview</h3>
-      <button type="button" id="close-preview-btn" class="wolken-modal-close" title="Close preview (Esc)" aria-label="Close preview">
+    <div class="rte-modal-header">
+      <h3 class="rte-modal-title">Preview</h3>
+      <button type="button" id="close-preview-btn" class="rte-modal-close" title="Close preview (Esc)" aria-label="Close preview">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>

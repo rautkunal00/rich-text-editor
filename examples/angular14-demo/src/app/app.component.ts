@@ -4,7 +4,7 @@ import { RichTextEditorComponent } from '@rautkunal00/rich-text-editor-angular';
 import type { AiAskHandler, AiAskPayload, ContentFormat, ImageUploadHandler } from '@rautkunal00/rich-text-editor-angular';
 
 const INITIAL_CONTENT = `
-  <h2>Wolken editor in Angular 14</h2>
+  <h2>RTE Editor in Angular 14</h2>
   <p>Bound through <code>formControlName</code> inside a typed <code>FormGroup</code>, like any other form control.</p>
   <ul><li>Bullet and numbered lists</li><li>Tables</li><li>Images</li><li>Text color &amp; highlight</li></ul>
 `;

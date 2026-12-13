@@ -127,7 +127,7 @@ export function openAiDialog(
 
 function showAiResult(editor: Editor, modal: any, selectedText: string, result: string) {
   const { doc } = getContext(editor);
-  const title = modal.header.querySelector('.wolken-modal-title');
+  const title = modal.header.querySelector('.rte-modal-title');
   if (title) title.textContent = '✨ AI Suggestion';
 
   modal.body.innerHTML = '';

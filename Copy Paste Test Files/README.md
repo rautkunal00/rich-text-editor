@@ -1,6 +1,6 @@
 # Copy Paste Test Files
 
-Sample files for **manual** copy/paste testing of the Wolken rich text editor. Each file holds a mix of formatting, structure and special content, with sections labelled so you can tell what you are copying and what to look for after pasting.
+Sample files for **manual** copy/paste testing of the RTE rich text editor. Each file holds a mix of formatting, structure and special content, with sections labelled so you can tell what you are copying and what to look for after pasting.
 
 Fill in the results in **`00-test-checklist.csv`** (open it in Excel; columns *Result* and *Actual / notes* are yours).
 
