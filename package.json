@@ -1,6 +1,6 @@
 {
   "name": "@rautkunal00/rich-text-editor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A powerful, extensible custom rich text editor built on Tiptap v3.",
   "main": "./dist/rich-text-editor.umd.min.cjs",
   "module": "./dist/rich-text-editor.es.min.js",
