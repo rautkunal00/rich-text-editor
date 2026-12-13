@@ -5,4 +5,4 @@ export type {
   AiAskPayload,
   ContentFormat,
   ImageUploadHandler,
-} from 'wolken-rich-text-editor';
+} from '@rautkunal00/rich-text-editor';

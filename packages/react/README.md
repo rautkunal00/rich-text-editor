@@ -1,14 +1,14 @@
-# wolken-rich-text-editor-react
+# rich-text-editor-react
 
-React wrapper around the `<wolken-rich-text-editor>` custom element. All toolbar, dialog and editor behavior lives in the core package (`wolken-rich-text-editor`); this component only maps it to props, events and a ref.
+React wrapper around the `<rich-text-editor>` custom element. All toolbar, dialog and editor behavior lives in the core package (`rich-text-editor`); this component only maps it to props, events and a ref.
 
 ```bash
-npm install wolken-rich-text-editor wolken-rich-text-editor-react
+npm install rich-text-editor rich-text-editor-react
 ```
 
 ```tsx
 import { useRef, useState } from 'react';
-import { WolkenEditor, type WolkenEditorHandle } from 'wolken-rich-text-editor-react';
+import { WolkenEditor, type WolkenEditorHandle } from 'rich-text-editor-react';
 
 export function Page() {
   const ref = useRef<WolkenEditorHandle>(null);

@@ -5,7 +5,7 @@
 
 | Item | Value |
 | :--- | :--- |
-| Project | `wolken-rich-text-editor` 2.0.0 |
+| Project | `rich-text-editor` 2.0.0 |
 | Branch / base commit | `feature/security-update-kunal` / `7450cf3` |
 | Audit date | 2026-11-30 |
 | Scope | Everything in this repository: `src/`, `packages/` (React, Vue, Angular wrappers), `examples/`, build config, dependencies |
@@ -28,7 +28,7 @@ Related documents: [Security changelog](./SECURITY_CHANGELOG.md) · [Test report
 
 ## 2. Existing architecture (as found)
 
-- `<wolken-rich-text-editor>` custom element (`src/index.ts`) creates a **same-origin `srcdoc` iframe** and builds the toolbar, the Tiptap editor and the dialogs inside it. All editor code runs in the **host** JavaScript realm and drives the frame's DOM through `iframeWindow` / `iframeDocument` (`src/editor/globalVariables.ts`).
+- `<rich-text-editor>` custom element (`src/index.ts`) creates a **same-origin `srcdoc` iframe** and builds the toolbar, the Tiptap editor and the dialogs inside it. All editor code runs in the **host** JavaScript realm and drives the frame's DOM through `iframeWindow` / `iframeDocument` (`src/editor/globalVariables.ts`).
 - Tiptap 3 / ProseMirror, with about 40 custom extensions (`src/editor/extensions.ts`).
 - HTML sanitization: `sanitizeHTML()` (DOMPurify) on `setContent()`, `getContent()` and the HTML source dialog, followed by a regex post-filter (`removeWAFTraps`).
 - At runtime the editor loaded Lucide (`unpkg.com/lucide@latest`), Ace 1.32.3 (cdnjs) and iro (`cdn.jsdelivr.net/npm/@jaames/iro@5`) as `<script>` elements into the frame. None had Subresource Integrity, and two versions floated.

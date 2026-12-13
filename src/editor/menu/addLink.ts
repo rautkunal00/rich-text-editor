@@ -2,15 +2,17 @@ import { Editor } from '@tiptap/core';
 import { getContext, type EditorContext } from '../context';
 import { createModal } from '../shared/modal';
 import { renderIcons } from '../vendor';
+import { sanitizeUrl } from '../security/urlPolicy';
 
 /**
  * Opens a link in a new browser tab. Passing window features (e.g. 'noopener,noreferrer') to
  * window.open makes browsers open a separate popup window, so a temporary anchor is clicked instead.
  */
 const openLinkInNewTab = (ctx: EditorContext, href: string) => {
-  if (!href || /^\s*(javascript|vbscript|data):/i.test(href)) return;
+  const safeUrl = sanitizeUrl(href, 'link');
+  if (!safeUrl) return;
   const a = ctx.doc.createElement('a');
-  a.href = href;
+  a.href = safeUrl;
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
   a.style.display = 'none';
@@ -112,22 +114,14 @@ const createLinkPopup = (
         anchor = '#' + anchor;
       }
       url = anchor;
-    } else if (
-      url &&
-      !url.startsWith('http://') &&
-      !url.startsWith('https://') &&
-      !url.startsWith('#') &&
-      !url.startsWith('mailto:') &&
-      !url.startsWith('tel:')
-    ) {
-      if (url.includes('.')) {
-        url = 'https://' + url;
-      } else {
-        url = '#' + url;
-      }
     }
 
-    if (!url) {
+    const safeUrl = sanitizeUrl(url, 'link');
+    if (!safeUrl && url && !anchor) {
+      modal.showError('Invalid or disallowed URL.');
+      return;
+    }
+    if (!url && !anchor) {
       if (editor.isActive('link')) {
         editor.chain().focus().extendMarkRange('link').unsetLink().run();
         (editor.commands as any).closePopup?.();
@@ -149,20 +143,20 @@ const createLinkPopup = (
         editor.chain().focus().insertContent({
           type: 'text',
           text,
-          marks: [{ type: 'link', attrs: { href: url, target, rel } }],
+          marks: [{ type: 'link', attrs: { href: safeUrl, target, rel } }],
         }).run();
       } else {
-        editor.chain().focus().setLink({ href: url, target, rel }).run();
+        editor.chain().focus().setLink({ href: safeUrl ?? '', target, rel }).run();
       }
     } else {
       if (text) {
         editor.chain().focus().insertContent({
           type: 'text',
           text,
-          marks: [{ type: 'link', attrs: { href: url, target, rel } }],
+          marks: [{ type: 'link', attrs: { href: safeUrl ?? '', target, rel } }],
         }).run();
       } else {
-        editor.chain().focus().setLink({ href: url, target, rel }).run();
+        editor.chain().focus().setLink({ href: safeUrl ?? '', target, rel }).run();
       }
     }
 

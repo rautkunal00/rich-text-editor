@@ -1,11 +1,11 @@
-# wolken-rich-text-editor-angular
+# rich-text-editor-angular
 
-Angular wrapper around the `<wolken-rich-text-editor>` custom element: a standalone component that implements `ControlValueAccessor`. All toolbar, dialog and editor behavior lives in the core package (`wolken-rich-text-editor`).
+Angular wrapper around the `<rich-text-editor>` custom element: a standalone component that implements `ControlValueAccessor`. All toolbar, dialog and editor behavior lives in the core package (`rich-text-editor`).
 
 It is compiled with Angular 14 in Ivy partial mode, so it works in Angular **14 and every later version**.
 
 ```bash
-npm install wolken-rich-text-editor wolken-rich-text-editor-angular
+npm install rich-text-editor rich-text-editor-angular
 ```
 
 ```ts
@@ -13,7 +13,7 @@ npm install wolken-rich-text-editor wolken-rich-text-editor-angular
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, WolkenEditorComponent],
-  template: `<wolken-rich-text-editor-ng [formControl]="body" height="300px" [displayWordCount]="true"></wolken-rich-text-editor-ng>`,
+  template: `<rich-text-editor-ng [formControl]="body" height="300px" [displayWordCount]="true"></rich-text-editor-ng>`,
 })
 export class EditorPage {
   body = new FormControl('<p>Hello</p>', { nonNullable: true });

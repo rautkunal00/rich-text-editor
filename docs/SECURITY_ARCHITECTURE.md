@@ -7,7 +7,7 @@ How the editor handles untrusted content, where the trust boundaries are, and wh
 ```mermaid
 flowchart TB
     subgraph Host["Host page (integrator origin, host CSP)"]
-        WC["&lt;wolken-rich-text-editor&gt; custom element (src/index.ts)"]
+        WC["&lt;rich-text-editor&gt; custom element (src/index.ts)"]
         Code["All editor JavaScript: Tiptap/ProseMirror, toolbar, dialogs,<br/>DOMPurify, bundled Lucide / iro / Ace (src/editor/vendor.ts)"]
     end
     subgraph Frame["Editor shadow root (open, one per editor)<br/>same document, origin and realm as the host; host CSP applies"]

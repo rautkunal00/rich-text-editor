@@ -1,6 +1,6 @@
-# Wolken Rich Text Editor Documentation Hub
+# Rich Text Editor Documentation Hub
 
-Welcome to the comprehensive documentation suite for the **Wolken Rich Text Editor** (`wolken-rich-text-editor`).
+Welcome to the comprehensive documentation suite for the **Rich Text Editor** (`rich-text-editor`).
 
 ---
 
@@ -33,22 +33,22 @@ Welcome to the comprehensive documentation suite for the **Wolken Rich Text Edit
 
 ```html
 <!-- Register custom element -->
-<script type="module" src="./dist/wolken-rich-text-editor.es.min.js"></script>
+<script type="module" src="./dist/rich-text-editor.es.min.js"></script>
 
 <!-- Declare in HTML -->
-<wolken-rich-text-editor
+<rich-text-editor
   id="my-editor"
   height="450px"
   show-toolbar="true"
   display-word-count="true"
   resize="true"
-></wolken-rich-text-editor>
+></rich-text-editor>
 
 <script type="module">
   const editor = document.getElementById('my-editor');
   
   editor.addEventListener('ready', () => {
-    editor.setContent('<h2>Welcome to Wolken Editor</h2><p>Start typing...</p>');
+    editor.setContent('<h2>Welcome to Rich Text Editor</h2><p>Start typing...</p>');
   });
 
   editor.onUpdate(() => {

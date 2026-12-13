@@ -33,7 +33,7 @@ export const PasteRtf = Extension.create({
             try {
               html = rtfToHtml(rtf);
             } catch (error) {
-              console.warn('WolkenRichTextEditor: RTF conversion failed, pasting plain text:', (error as Error)?.message || error);
+              console.warn('RichTextEditor: RTF conversion failed, pasting plain text:', (error as Error)?.message || error);
             }
             if (!html) return false;
             busy = true;

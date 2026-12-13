@@ -37,7 +37,7 @@ export const setIframeContext = (win: Window, doc: Document) => {
 ```
 
 #### Problem
-Every time an editor instance initializes in `src/index.ts`, it calls `setIframeContext(editorWindow, editorDocument)`. If a webpage contains more than one `<wolken-rich-text-editor>` component:
+Every time an editor instance initializes in `src/index.ts`, it calls `setIframeContext(editorWindow, editorDocument)`. If a webpage contains more than one `<rich-text-editor>` component:
 1. The global `iframeWindow` and `iframeDocument` variables point to the **last mounted editor**.
 2. When a user clicks toolbar buttons (such as font family, tables, search & replace, or source code) on the **first editor**, the actions execute against the **second editor's DOM**.
 
@@ -144,7 +144,7 @@ In Single Page Applications (SPAs) where components mount and unmount dynamicall
 #### Recommended Solution
 Store the listener reference on the component instance and remove it in `disconnectedCallback`:
 ```typescript
-class WolkenRichTextEditor extends HTMLElement {
+class RichTextEditor extends HTMLElement {
   private _messageHandler = (event: MessageEvent) => { ... };
 
   connectedCallback() {

@@ -1,6 +1,6 @@
 # Complete Features Catalog
 
-This document provides an exhaustive catalog of all built-in features, tools, extensions, and capabilities of the **Wolken Rich Text Editor** (`wolken-rich-text-editor`).
+This document provides an exhaustive catalog of all built-in features, tools, extensions, and capabilities of the **Rich Text Editor** (`rich-text-editor`).
 
 ---
 
@@ -9,7 +9,7 @@ This document provides an exhaustive catalog of all built-in features, tools, ex
 | Category | Feature | Options / Sub-features | Toolbar Trigger | Underlying Tech / Extension |
 | :--- | :--- | :--- | :--- | :--- |
 | **Encapsulation** | Shadow DOM Isolation | Complete host CSS isolation per editor; independent editors on one page | Automatic | Open shadow root, `.wolken-root` (`all: initial`, `contain: layout`) |
-| **Encapsulation** | Web Component | Custom element `<wolken-rich-text-editor>` | Automatic | Custom Elements v1 API |
+| **Encapsulation** | Web Component | Custom element `<rich-text-editor>` | Automatic | Custom Elements v1 API |
 | **Encapsulation** | Height Auto-fit | The element grows with its content | Automatic | Normal block layout |
 | **Encapsulation** | Drag-to-Resize | Vertical manual height resize handle | Footer icon | Pointer/Mouse drag handler |
 | **Encapsulation** | Fullscreen Mode | Distraction-free full-viewport toggle | `expand` button | In-page overlay + `fullscreen` event |
@@ -80,14 +80,14 @@ This document provides an exhaustive catalog of all built-in features, tools, ex
 ## 1. Core Architecture & Isolation Features
 
 ### 1.1 Shadow DOM Encapsulation
-- Each `<wolken-rich-text-editor>` renders into its own open shadow root (`element.shadowRoot`). The editor UI sits in a `.wolken-root` wrapper with `all: initial`, so nothing inherited from the page (font, colour, direction, …) reaches it.
+- Each `<rich-text-editor>` renders into its own open shadow root (`element.shadowRoot`). The editor UI sits in a `.wolken-root` wrapper with `all: initial`, so nothing inherited from the page (font, colour, direction, …) reaches it.
 - Several editors on one page are independent: IDs, dialogs, dropdowns, find & replace terms and the format painter are per editor.
 - Prevents CSS leakage: styles from the host application (e.g. Tailwind, Bootstrap resets) never distort editor typography or toolbar buttons.
 - Styles from the editor (`style.css`) never leak into the host application.
 - **No Runtime Script Loading**: Lucide icons, the iro colour picker and Ace are bundled, so the editor works offline and under a strict CSP. Shadow DOM isolates CSS, not script: the host page's CSP is the script policy and must not allow inline script (see [Security Architecture](./SECURITY_ARCHITECTURE.md)).
 
 ### 1.2 Web Component Native API
-- Custom element `<wolken-rich-text-editor>` can be placed directly in HTML markup or integrated seamlessly with React, Next.js, Angular, and Vue.
+- Custom element `<rich-text-editor>` can be placed directly in HTML markup or integrated seamlessly with React, Next.js, Angular, and Vue.
 - Automatically observes HTML attributes (`disabled`, `height`, `show-toolbar`, `display-word-count`, `resize`, `css-files`, etc.).
 
 ### 1.3 Asynchronous API Buffering
@@ -99,7 +99,7 @@ This document provides an exhaustive catalog of all built-in features, tools, ex
 
 ### 1.5 In-Page Fullscreen Overlay
 - Pressing the **Fullscreen** button toggles a distraction-free fullscreen mode for this editor.
-- **In-page overlay**: The `<wolken-rich-text-editor>` element is pinned over the page (`position: fixed`, `100vw` / `100vh`, `z-index: 2147483647`). The browser does not enter native fullscreen, so users can still switch browser tabs and windows.
+- **In-page overlay**: The `<rich-text-editor>` element is pinned over the page (`position: fixed`, `100vw` / `100vh`, `z-index: 2147483647`). The browser does not enter native fullscreen, so users can still switch browser tabs and windows.
 - **`fullscreen` event**: A bubbling, composed `CustomEvent` with `detail: { fullscreen: boolean }` is dispatched on the element on every enter/exit, for custom handling.
 - **Responsive Flex Canvas**: In fullscreen mode, `.tiptap-editor` dynamically flexes to fill 100% of the viewport height between the toolbar and footer, 
 - **Escape Key & Live Icon Synchronization**: Easily exit via the `Esc` key or the fullscreen button, dynamically toggling icons between expand and collapse.

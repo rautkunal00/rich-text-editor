@@ -57,7 +57,7 @@ Measured on `b0bf160`.
 ```mermaid
 flowchart TB
     subgraph Page["Host page (one document, host CSP)"]
-        subgraph E1["&lt;wolken-rich-text-editor&gt; #1 (host element)"]
+        subgraph E1["&lt;rich-text-editor&gt; #1 (host element)"]
             SR1["open ShadowRoot<br/>adoptedStyleSheets: editor CSS + Ace CSS"]
             subgraph R1[".wolken-root (containing block: contain: layout)"]
                 T1["toolbar"]
@@ -66,7 +66,7 @@ flowchart TB
                 L1["overlay layer (dialogs, dropdowns, bubbles, preview)"]
             end
         end
-        subgraph E2["&lt;wolken-rich-text-editor&gt; #2"]
+        subgraph E2["&lt;rich-text-editor&gt; #2"]
             SR2["own ShadowRoot, own EditorContext"]
         end
         Shared["Shared, stateless: DOMPurify instance, sanitizer, URL/CSS policy,<br/>bundled Lucide / iro / Ace modules, constructable stylesheets"]
@@ -120,7 +120,7 @@ export const getContext = (editor: Editor): EditorContext => contexts.get(editor
 ### 4.3 DOM structure inside the shadow root
 
 ```html
-<wolken-rich-text-editor>            <!-- :host { all: initial; display: block; position: relative; contain: layout; } -->
+<rich-text-editor>            <!-- :host { all: initial; display: block; position: relative; contain: layout; } -->
   #shadow-root (open)
     <div class="wolken-root editor-container">   <!-- replaces the frame <body class="editor-container"> -->
       <div class="toolbar">…</div>
@@ -128,7 +128,7 @@ export const getContext = (editor: Editor): EditorContext => contexts.get(editor
       <div class="editor-footer">…</div>
       <div class="wolken-overlay-layer"></div>    <!-- dialogs, dropdowns, link bubble, preview, Ace popup -->
     </div>
-</wolken-rich-text-editor>
+</rich-text-editor>
 ```
 
 - `.wolken-root` keeps the class `editor-container`, so existing selectors in `style.scss` (`.editor-container.fullscreen-mode`, `.editor-container.editor-readonly`) keep working.
@@ -474,7 +474,7 @@ Status: **done** (2026-12-01). The editor no longer creates an iframe. The work 
 | Styles | Editor CSS and Ace CSS as shared constructable stylesheets (`adoptedStyleSheets`; `<style>` fallback). `cssFiles` as `<link>` in the shadow root (`loadCSS(href, shadowRoot)`) |
 | CSS isolation (§5.2) | `.wolken-root { all: initial; direction: ltr; unicode-bidi: normal }` (`all` does not cover `direction`); `rem` → `px` |
 | Viewport (§5.3) | `.wolken-root { contain: layout; position: relative }` is the containing block of fixed/absolute UI. `vw`/`vh` in `style.scss` → `calc(N * var(--wolken-vw/vh))` (set from a `ResizeObserver`); plain `%` would have resolved against shrink-to-fit popups (e.g. modal cards 32 px narrower). Inline overlay sizes on fixed elements → `%`. `ctx.viewport()` / `ctx.toLocal()` replace `innerWidth`/`innerHeight` and frame coordinates (colour palette, list-style dropdown, table grid, styled select, toolbar hint) |
-| Fullscreen (§5.4) | `element.requestFullscreen()` / CSS fallback on the element; `ctx.toggleFullscreen()` called directly; state via `ctx.state.fullscreenUi`; `.wolken-root.wolken-fullscreen` fills the element (overrides the `width` option); `wolken-rich-text-editor:fullscreen` has no border |
+| Fullscreen (§5.4) | `element.requestFullscreen()` / CSS fallback on the element; `ctx.toggleFullscreen()` called directly; state via `ctx.state.fullscreenUi`; `.wolken-root.wolken-fullscreen` fills the element (overrides the `width` option); `rich-text-editor:fullscreen` has no border |
 | Focus (§5.6) | `.wolken-root` `tabindex="-1"`: a click on non-focusable UI (and on buttons in Safari) focuses the editor like the frame did, so Escape reaches it |
 | Selection (§5.6) | Quick actions: rectangle from the DOM range of `view.domAtPos(from/to)`; collapsed check with `Selection.getComposedRanges({ shadowRoots })` (Chrome, Edge, Firefox, Safari; Safari's `ShadowRoot.getSelection()` is retargeted) |
 | Libraries (§5.9) | `vendor.ts` exports `ace`, `iro`, `renderIcons(root)`, `ACE_CSS`; `installVendorLibraries` and `createIroMount` deleted; nothing is installed on any window |
@@ -522,4 +522,4 @@ Before re-recording, every screenshot matched the iframe-build references within
     | Typing, 1 editor (Chrome, 4 runs): median / p95 | 10–16 / 29–49 → 12–17 / 36–62 ms | | | |
 
     Initialization is faster except in WebKit (+29 ms, still under 0.1 s). Typing throughput is unchanged; the key-to-frame latency is unchanged in Firefox and WebKit and somewhat higher in Chromium with three editors (with one editor the ranges overlap). All editors now share one document, so each one sees every `selectionchange`; medians stay around one frame (16.7 ms at 60 Hz). Gates: init median < 1.5 s, p95 < 100 ms. Follow-up (not blocking): profile `selectionchange` handling with many editors on one page.
-- ~~Phase 7~~ **Done (Phase 7 completed):** docs updated per section 11; version 3.0.0 in `package.json`/`package-lock.json` and the wrapper packages (peer `wolken-rich-text-editor >=3.0.0`); CHANGELOG `[3.0.0]` with upgrade steps; doc link check clean. Publishing to npm and tagging are left to the maintainers.
+- ~~Phase 7~~ **Done (Phase 7 completed):** docs updated per section 11; version 3.0.0 in `package.json`/`package-lock.json` and the wrapper packages (peer `rich-text-editor >=3.0.0`); CHANGELOG `[3.0.0]` with upgrade steps; doc link check clean. Publishing to npm and tagging are left to the maintainers.

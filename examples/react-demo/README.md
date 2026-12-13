@@ -1,6 +1,6 @@
 # React demo
 
-Vite + React 19 app (in `StrictMode`) using `wolken-rich-text-editor-react`. The editor is controlled (`value` / `onChange`); the page shows the live value, an HTML/Markdown switch (`format`), setting content from state and through the ref, `disabled`, and the `onReady` / `onFocus` / `onBlur` callbacks.
+Vite + React 19 app (in `StrictMode`) using `rich-text-editor-react`. The editor is controlled (`value` / `onChange`); the page shows the live value, an HTML/Markdown switch (`format`), setting content from state and through the ref, `disabled`, and the `onReady` / `onFocus` / `onBlur` callbacks.
 
 ## Run it
 

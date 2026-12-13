@@ -15,7 +15,6 @@ import { setupFontSize } from './menu/setupFontSize';
 import { setupLineHeight } from './menu/setupLineHeight';
 import { setupFormatPainter } from './menu/setupFormatPainter';
 import { setupSearchReplace } from './menu/setupSearchReplace';
-import { setupSpellcheckToggle } from './menu/spellCheck';
 import { setupTableMenu } from './menu/tables';
 import { setupUndoRedo } from './menu/undoRedo';
 import { setupWordCount } from './menu/wordCount';
@@ -56,7 +55,6 @@ export const initMenu = (editor: Editor, editorElement: HTMLDivElement, editorCo
     setupCapitalizationMenu(editor);
     setupWordCount(editor, editorConfig);
     setupChecklist(editor);
-    setupSpellcheckToggle(editor);
     setupSearchReplace(editor);
     setupFormatPainter(editor);
     setupAddAnchorDialog(editor);

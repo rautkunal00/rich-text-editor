@@ -1,11 +1,11 @@
 <div class="page">
   <header>
-    <h1>wolken-rich-text-editor-angular</h1>
-    <p>Angular 14 <code>&lt;wolken-rich-text-editor-ng&gt;</code> wrapper over the core <code>dist</code> build.</p>
+    <h1>rich-text-editor-angular</h1>
+    <p>Angular 14 <code>&lt;rich-text-editor-ng&gt;</code> wrapper over the core <code>dist</code> build.</p>
   </header>
 
   <form [formGroup]="form">
-    <wolken-rich-text-editor-ng
+    <rich-text-editor-ng
       formControlName="body"
       [format]="format"
       height="280px"
@@ -16,7 +16,7 @@
       (ready)="onReady()"
       (editorFocus)="log('focus')"
       (editorBlur)="log('blur')"
-    ></wolken-rich-text-editor-ng>
+    ></rich-text-editor-ng>
   </form>
 
   <div class="controls">

@@ -62,4 +62,4 @@ export const safeImageSrc = (src: unknown, allowBase64 = true): string | null =>
     return safe;
 };
 
-export const isSafeUrl = (value: unknown, kind: UrlKind): boolean => sanitizeUrl(value, kind) !== null;
+

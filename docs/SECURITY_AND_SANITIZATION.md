@@ -1,6 +1,6 @@
 # Security & HTML Sanitization
 
-Rich text editors accept arbitrary HTML, parse it into a DOM/ProseMirror tree and serialize it back. The **Wolken Rich Text Editor** layers four controls:
+Rich text editors accept arbitrary HTML, parse it into a DOM/ProseMirror tree and serialize it back. The **Rich Text Editor** layers four controls:
 
 1. **`sanitizeHTML()`**: DOMPurify with explicit allow-lists, plus DOM hooks for the URL policy, CSS policy and embed allow-list.
 2. **Schema-level checks** in every node/mark that renders a URL or style (paste, Markdown, commands and JSON all pass through them).

@@ -50,7 +50,7 @@ const check = (browser, name, pass, detail = '') => {
 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // Toolbar buttons may live in the overflow menu (not visible), so click them through the DOM like a user activation would.
-const clickToolbar = (page, id) => page.evaluate((id) => document.querySelector('wolken-rich-text-editor').shadowRoot.getElementById(id).click(), id);
+const clickToolbar = (page, id) => page.evaluate((id) => document.querySelector('rich-text-editor').shadowRoot.getElementById(id).click(), id);
 
 async function run(channel, { noWorker = false } = {}) {
   const label = noWorker ? `${channel} (Worker removed)` : channel;
@@ -80,9 +80,9 @@ async function run(channel, { noWorker = false } = {}) {
     const version = browser.version();
 
     // Locators pierce the editor's open shadow root.
-    const frame = page.locator('wolken-rich-text-editor');
+    const frame = page.locator('rich-text-editor');
     const mount = await page.evaluate(() => {
-      const host = document.querySelector('wolken-rich-text-editor');
+      const host = document.querySelector('rich-text-editor');
       // Video embeds inside the document content are iframes by design; the editor itself must not be one.
       const editorFrames = [...host.querySelectorAll('iframe'), ...(host.shadowRoot?.querySelectorAll('iframe') ?? [])]
         .filter((f) => !f.closest('.ProseMirror'));
@@ -147,11 +147,11 @@ async function run(channel, { noWorker = false } = {}) {
     const storedFrame = /<iframe[^>]*>/.exec(html)?.[0] ?? '';
     check(label, 'YouTube embed kept in stored HTML, normalized and sandboxed',
       /src="https:\/\/www\.youtube-nocookie\.com\/embed\/dQw4w9WgXcQ"/.test(storedFrame) && /sandbox="allow-scripts/.test(storedFrame) && !/top-navigation/.test(storedFrame), storedFrame);
-    const beforePlay = await page.evaluate(() => document.querySelector('wolken-rich-text-editor').shadowRoot.querySelectorAll('.ProseMirror iframe').length);
+    const beforePlay = await page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.querySelectorAll('.ProseMirror iframe').length);
     check(label, 'no player iframe in the editor before play (card only)', beforePlay === 0, `iframes=${beforePlay}`);
-    await page.evaluate(() => document.querySelector('wolken-rich-text-editor').shadowRoot.querySelector('.wolken-video-play').click());
+    await page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.querySelector('.wolken-video-play').click());
     const yt = await page.evaluate(() => {
-      const f = document.querySelector('wolken-rich-text-editor').shadowRoot.querySelector('.ProseMirror iframe');
+      const f = document.querySelector('rich-text-editor').shadowRoot.querySelector('.ProseMirror iframe');
       return f ? { src: f.getAttribute('src'), sandbox: f.getAttribute('sandbox') } : null;
     });
     check(label, 'play loads the normalized, sandboxed player', yt && /youtube-nocookie\.com\/embed\/dQw4w9WgXcQ\?autoplay=1$/.test(yt.src) && /allow-scripts/.test(yt.sandbox) && !/top-navigation/.test(yt.sandbox), JSON.stringify(yt));
@@ -159,7 +159,7 @@ async function run(channel, { noWorker = false } = {}) {
     // --- Security: paste attack through a real ClipboardEvent
     await page.evaluate(() => { delete window.__pwned; });
     await page.evaluate(() => {
-      const doc = document.querySelector('wolken-rich-text-editor').shadowRoot;
+      const doc = document.querySelector('rich-text-editor').shadowRoot;
       const pm = doc.querySelector('.ProseMirror');
       pm.focus();
       const dt = new DataTransfer();
@@ -169,7 +169,7 @@ async function run(channel, { noWorker = false } = {}) {
     });
     await sleep(500);
     html = await page.evaluate(() => document.getElementById('ed').getContent());
-    const editorDom = await page.evaluate(() => document.querySelector('wolken-rich-text-editor').shadowRoot.querySelector('.ProseMirror').innerHTML);
+    const editorDom = await page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.querySelector('.ProseMirror').innerHTML);
     check(label, 'paste attack: content pasted', /pasted/.test(html), html);
     check(label, 'paste attack: no execution', !(await page.evaluate(() => window.__pwned)));
     check(label, 'paste attack: editor DOM clean', !/onerror|javascript:|position:\s*fixed/i.test(editorDom), editorDom.slice(0, 300));
@@ -178,7 +178,7 @@ async function run(channel, { noWorker = false } = {}) {
     // The host page's CSP (script-src 'self', no 'unsafe-inline') is the layer that must stop it now.
     await page.evaluate(() => { delete window.__pwned; window.__violations.length = 0; });
     await page.evaluate(() => {
-      const root = document.querySelector('wolken-rich-text-editor').shadowRoot;
+      const root = document.querySelector('rich-text-editor').shadowRoot;
       const box = document.createElement('div');
       box.id = 'bypass-box';
       box.innerHTML = '<img src="data:," onerror="window.__pwned=\'handler\'"><iframe src="javascript:parent.__pwned=\'jsframe\'"></iframe><iframe srcdoc="<script>parent.__pwned=\'srcdoc\'</script>"></iframe><a id="jsl" href="javascript:window.__pwned=\'link\'">l</a>';
@@ -190,14 +190,14 @@ async function run(channel, { noWorker = false } = {}) {
     const violations = await page.evaluate(() => window.__violations);
     check(label, 'host CSP blocks injected handlers / javascript: / srcdoc script in the shadow root', !pwned, `pwned=${pwned}`);
     check(label, 'host CSP reports script-src violations', violations.some((v) => /script-src/.test(v.directive)), JSON.stringify(violations).slice(0, 300));
-    await page.evaluate(() => document.querySelector('wolken-rich-text-editor').shadowRoot.getElementById('bypass-box').remove());
+    await page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.getElementById('bypass-box').remove());
 
     // --- Bundled libraries: Ace source editor, iro colour picker, lucide icons, preview
     await page.evaluate(() => { window.__violations.length = 0; document.getElementById('ed').setContent('<p>source test</p>'); });
     await clickToolbar(page, 'source-code-btn');
     await frame.locator('.ace_editor').waitFor({ timeout: 5000 });
     const ace = await page.evaluate(() => {
-      const doc = document.querySelector('wolken-rich-text-editor').shadowRoot;
+      const doc = document.querySelector('rich-text-editor').shadowRoot;
       const el = doc.querySelector('.ace_editor');
       const cs = getComputedStyle(el);
       return { overflow: cs.overflow, text: doc.querySelector('.ace_content')?.textContent || '', hostAceStyles: [...document.querySelectorAll('style')].some((s) => /\.ace_/.test(s.textContent)) };
@@ -236,7 +236,7 @@ async function run(channel, { noWorker = false } = {}) {
 
     // --- Fullscreen: no message channel any more (the toolbar calls the host directly); a forged FULLSCREEN_STATE
     // message from another window must have no effect.
-    const fsClass = () => page.evaluate(() => document.querySelector('wolken-rich-text-editor').shadowRoot.querySelector('.editor-container').classList.contains('fullscreen-mode'));
+    const fsClass = () => page.evaluate(() => document.querySelector('rich-text-editor').shadowRoot.querySelector('.editor-container').classList.contains('fullscreen-mode'));
     await page.evaluate(() => {
       const probe = document.createElement('iframe');
       probe.name = 'probe';
@@ -269,7 +269,7 @@ async function run(channel, { noWorker = false } = {}) {
     // --- cssFiles: only http(s)/relative stylesheet URLs are loaded
     await page.goto(`${BASE}/tests/browser/page-css.html`);
     await page.waitForFunction(() => window.__ready === true, null, { timeout: 15000 });
-    const links = await page.evaluate(() => [...document.querySelector('wolken-rich-text-editor').shadowRoot.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')));
+    const links = await page.evaluate(() => [...document.querySelector('rich-text-editor').shadowRoot.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')));
     check(label, 'cssFiles: javascript:/vbscript:/file: URLs are not loaded, relative URL is', links.length === 1 && links[0] === '/tests/browser/ok.css', JSON.stringify(links));
     return version;
   } catch (e) {

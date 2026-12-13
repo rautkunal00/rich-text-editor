@@ -76,7 +76,7 @@ test('create, use and remove editors without growth in listeners, nodes or docum
     const metrics = async () => {
       // prosemirror-history caches the plugin list of the last state it saw (module scope, one entry). A
       // transaction in the resident editor replaces it, so no removed editor is held by that cache.
-      await evaluate(`document.querySelector('wolken-rich-text-editor:not([id^="leak"])').setContent('<p>hello world</p>')`);
+      await evaluate(`document.querySelector('rich-text-editor:not([id^="leak"])').setContent('<p>hello world</p>')`);
       await sleep(500);
       for (let i = 0; i < 3; i++) { await send('HeapProfiler.collectGarbage'); await sleep(300); }
       const { metrics } = (await send('Performance.getMetrics')).result;

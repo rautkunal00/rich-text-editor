@@ -1,6 +1,6 @@
 # Toolbar & Menu System Documentation
 
-The **Wolken Rich Text Editor** features an extensive, customizable toolbar and modular menu system. The toolbar is constructed dynamically inside the editor's shadow root and synchronizes its state with the active ProseMirror document selection.
+The **Rich Text Editor** features an extensive, customizable toolbar and modular menu system. The toolbar is constructed dynamically inside the editor's shadow root and synchronizes its state with the active ProseMirror document selection.
 
 ---
 
@@ -189,7 +189,7 @@ When any link inside the editor is clicked:
 
 #### In-Page Fullscreen Overlay
 Fullscreen is an overlay inside the browser tab; the browser does not enter native fullscreen, so users can still switch tabs.
-1. **Overlay**: The `<wolken-rich-text-editor>` element is pinned to the viewport (`fixed`, `100vw`, `100vh`, `z-index: 2147483647`, no border).
+1. **Overlay**: The `<rich-text-editor>` element is pinned to the viewport (`fixed`, `100vw`, `100vh`, `z-index: 2147483647`, no border).
 2. **`fullscreen` event**: A bubbling, composed `CustomEvent` with `detail: { fullscreen: boolean }` is dispatched on the element on every enter/exit.
 3. **State Sync**: The button calls `ctx.toggleFullscreen()` directly; every state change toggles `.fullscreen-mode` on the container and flexes `.tiptap-editor` to the full height. There is no message channel.
 4. **Escape Key & Icon Toggle**: Pressing `Escape` or clicking the fullscreen button restores the editor to its original dimensions, and updates the icon between expand and shrink.

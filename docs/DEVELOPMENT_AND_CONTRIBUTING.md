@@ -1,6 +1,6 @@
 # Development & Contributing Guide
 
-This guide details the local setup, build pipeline, code layout, and contribution workflows for developers working on the **Wolken Rich Text Editor**.
+This guide details the local setup, build pipeline, code layout, and contribution workflows for developers working on the **Rich Text Editor**.
 
 ---
 
@@ -49,8 +49,8 @@ npm install
 poc-editor-temp/
 ├── dist/                          # Production build output
 │   ├── index.d.ts                 # TypeScript type declarations
-│   ├── wolken-rich-text-editor.es.min.js
-│   └── wolken-rich-text-editor.umd.min.cjs
+│   ├── rich-text-editor.es.min.js
+│   └── rich-text-editor.umd.min.cjs
 ├── docs/                          # In-depth architectural & API documentation
 ├── examples/                      # Framework demos using the dist build (react-demo, vue-demo, angular14-demo)
 ├── packages/                      # Framework wrappers: react/, vue/, angular/ (each has its own package.json)
@@ -180,7 +180,7 @@ Several editors can run on one page, so every module must act only on its own ed
 
 ## 5. Framework Wrappers & Demos
 
-The wrappers in `packages/` only bridge the custom element to React, Vue and Angular; never add editor behavior there. Each is a separate npm package with `wolken-rich-text-editor` as a peer dependency and a `file:../..` dev dependency for building.
+The wrappers in `packages/` only bridge the custom element to React, Vue and Angular; never add editor behavior there. Each is a separate npm package with `rich-text-editor` as a peer dependency and a `file:../..` dev dependency for building.
 
 1. Build the core: `npm run build`.
 2. Build the wrappers: `npm run build:wrappers`.
@@ -199,8 +199,8 @@ When the public element API changes (attributes, methods, events), update all th
    ```
    Also run `npm audit` and resolve production advisories before releasing. Runtime dependencies are pinned (`ace-builds`, `lucide`, `@jaames/iro`, `dompurify`, `marked`, `@tiptap/*`); upgrade them deliberately and rerun all three commands.
 2. Check that the output artifacts are generated cleanly in `dist/`:
-   - `dist/wolken-rich-text-editor.es.min.js`
-   - `dist/wolken-rich-text-editor.umd.min.cjs`
+   - `dist/rich-text-editor.es.min.js`
+   - `dist/rich-text-editor.umd.min.cjs`
    - `dist/index.d.ts`
 3. Verify the published file list in `package.json` (`files` includes `dist`, `docs`, and `CHANGELOG.md` so documentation and release notes ship with the bundle).
 4. Update version in `package.json` (`npm version patch|minor|major`).

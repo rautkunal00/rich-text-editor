@@ -4,8 +4,8 @@ import type {
   ContentFormat,
   EditorOptions,
   ImageUploadHandler,
-  WolkenRichTextEditor,
-} from 'wolken-rich-text-editor';
+  RichTextEditor,
+} from '@rautkunal00/rich-text-editor';
 
 /** API exposed through a template ref. Methods resolve once the editor is ready. */
 export interface WolkenEditorExposed {
@@ -17,14 +17,14 @@ export interface WolkenEditorExposed {
   setContent: (content: string, options?: { format?: ContentFormat }) => Promise<void>;
   enable: () => Promise<void>;
   disable: () => Promise<void>;
-  /** The underlying `<wolken-rich-text-editor>` element, once mounted. */
-  getElement: () => WolkenRichTextEditor | null;
+  /** The underlying `<rich-text-editor>` element, once mounted. */
+  getElement: () => RichTextEditor | null;
 }
 
-const TAG = 'wolken-rich-text-editor';
+const TAG = 'rich-text-editor';
 
 /**
- * `<WolkenEditor>`: Vue 3 wrapper around the `<wolken-rich-text-editor>` custom element.
+ * `<WolkenEditor>`: Vue 3 wrapper around the `<rich-text-editor>` custom element.
  * Supports `v-model` (content in `format`). The core package is imported on mount (SSR / Nuxt safe).
  */
 export const WolkenEditor = defineComponent({
@@ -68,13 +68,13 @@ export const WolkenEditor = defineComponent({
   },
   setup(props, { emit, expose }) {
     const host = ref<HTMLDivElement | null>(null);
-    let element: WolkenRichTextEditor | null = null;
+    let element: RichTextEditor | null = null;
     let ready = false;
     let cancelled = false;
     /** Last content seen or written, in `format`; stops a written value from echoing back. */
     let lastValue: string | undefined;
 
-    const read = (el: WolkenRichTextEditor) => (props.format === 'markdown' ? el.getMarkdown() : el.getContent());
+    const read = (el: RichTextEditor) => (props.format === 'markdown' ? el.getMarkdown() : el.getContent());
 
     const api: WolkenEditorExposed = {
       getValue: async () => (element ? read(element) : ''),
@@ -89,10 +89,10 @@ export const WolkenEditor = defineComponent({
     expose(api);
 
     onMounted(async () => {
-      await import('wolken-rich-text-editor');
+      await import('@rautkunal00/rich-text-editor');
       if (cancelled || !host.value) return;
 
-      const el = document.createElement(TAG) as WolkenRichTextEditor;
+      const el = document.createElement(TAG) as RichTextEditor;
       const config: EditorOptions = {
         showToolbar: props.showToolbar,
         disabled: props.disabled,

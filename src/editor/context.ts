@@ -45,7 +45,7 @@ export interface InstanceState {
 export type Listener = EventListenerObject | ((event: any) => void);
 
 export interface EditorContext {
-  /** The <wolken-rich-text-editor> element (or the container passed to initRichTextEditor's element). */
+  /** The <rich-text-editor> element (or the container passed to initRichTextEditor's element). */
   host: HTMLElement;
   /** Window that owns the editor DOM. */
   win: Window;
@@ -140,7 +140,7 @@ export function createContext(init: ContextInit): EditorContext {
         try {
           cleanup();
         } catch (error) {
-          console.warn('WolkenRichTextEditor: cleanup failed during destroy', error);
+          console.warn('RichTextEditor: cleanup failed during destroy', error);
         }
       }
       cleanups.clear();
@@ -162,7 +162,7 @@ export function bindEditor(ctx: EditorContext, editor: Editor): void {
 /** Context of an editor instance. Throws if the editor was not created by coreInit (programming error). */
 export function getContext(editor: Editor): EditorContext {
   const ctx = byEditor.get(editor);
-  if (!ctx) throw new Error('WolkenRichTextEditor: no editor context for this editor instance');
+  if (!ctx) throw new Error('RichTextEditor: no editor context for this editor instance');
   return ctx;
 }
 
@@ -170,6 +170,6 @@ export function getContext(editor: Editor): EditorContext {
 export function contextOf(node: Node): EditorContext {
   const root = node.getRootNode() as Document | ShadowRoot;
   const ctx = byRoot.get(root) ?? (node.ownerDocument ? byRoot.get(node.ownerDocument) : undefined);
-  if (!ctx) throw new Error('WolkenRichTextEditor: node is not inside an editor');
+  if (!ctx) throw new Error('RichTextEditor: node is not inside an editor');
   return ctx;
 }

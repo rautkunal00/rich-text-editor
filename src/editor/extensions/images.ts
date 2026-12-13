@@ -40,7 +40,7 @@ export const allowBase64Images = (editor: Editor) => {
                 Promise.all(files.map((file) => imageFileToDataUrl(file, doc).then(
                     (src) => ({ src }),
                     (error) => {
-                        console.warn('WolkenRichTextEditor: pasted image rejected:', error?.message || error);
+                        console.warn('RichTextEditor: pasted image rejected:', error?.message || error);
                         return null;
                     },
                 ))).then((results) => {

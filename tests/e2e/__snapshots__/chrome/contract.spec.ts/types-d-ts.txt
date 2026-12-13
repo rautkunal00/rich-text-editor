@@ -47,17 +47,17 @@ export interface EditorAPI {
 }
 declare global {
     interface HTMLElementTagNameMap {
-        'wolken-rich-text-editor': HTMLElement;
+        'rich-text-editor': HTMLElement;
     }
     namespace JSX {
         interface IntrinsicElements {
-            'wolken-rich-text-editor': any;
+            'rich-text-editor': any;
         }
     }
 }
 ---
 import { EditorAPI, TiptapEditorOptions, EditorOptions } from './globalInterface';
-declare class WolkenRichTextEditor extends HTMLElement {
+declare class RichTextEditor extends HTMLElement {
     private _editorConfig;
     private _api;
     private _initPromise;
@@ -106,5 +106,5 @@ declare class WolkenRichTextEditor extends HTMLElement {
     disconnectedCallback(): void;
 }
 declare const initRichTextEditor: (options: TiptapEditorOptions) => Promise<EditorAPI>;
-export { initRichTextEditor, WolkenRichTextEditor };
+export { initRichTextEditor, RichTextEditor };
 export type { EditorOptions, EditorAPI, ContentFormat, ImageUploadHandler, AiAskHandler, AiAskPayload, TiptapEditorOptions, } from './globalInterface';

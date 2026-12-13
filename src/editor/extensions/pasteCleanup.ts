@@ -666,7 +666,7 @@ export function cleanPastedHTML(html: string): string {
     flattenBlankSpans(doc);
   } catch (error) {
     // Never lose the paste because of a cleanup problem: fall back to the sanitizer alone.
-    console.warn('WolkenRichTextEditor: paste cleanup skipped:', (error as Error)?.message || error);
+    console.warn('RichTextEditor: paste cleanup skipped:', (error as Error)?.message || error);
     return html;
   }
   return doc.body.innerHTML;

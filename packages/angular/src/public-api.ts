@@ -1,7 +1,7 @@
-export { WolkenEditorComponent } from './wolken-editor.component';
+export { RichTextEditorComponent } from './wolken-editor.component';
 export type {
   AiAskHandler,
   AiAskPayload,
   ContentFormat,
   ImageUploadHandler,
-} from 'wolken-rich-text-editor';
+} from '@rautkunal00/rich-text-editor';

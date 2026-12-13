@@ -6,7 +6,7 @@ import {
   type ContentFormat,
   type ImageUploadHandler,
   type WolkenEditorExposed,
-} from 'wolken-rich-text-editor-vue';
+} from 'rich-text-editor-vue';
 
 const INITIAL_CONTENT = `
   <h2>Wolken editor in Vue 3</h2>
@@ -53,7 +53,7 @@ function onReady() {
 <template>
   <div class="page">
     <header>
-      <h1>wolken-rich-text-editor-vue</h1>
+      <h1>rich-text-editor-vue</h1>
       <p>Vue 3 <code>&lt;WolkenEditor&gt;</code> wrapper over the core <code>dist</code> build.</p>
     </header>
 

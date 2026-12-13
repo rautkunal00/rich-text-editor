@@ -6,8 +6,8 @@ import type {
   ContentFormat,
   EditorOptions,
   ImageUploadHandler,
-  WolkenRichTextEditor,
-} from 'wolken-rich-text-editor';
+  RichTextEditor,
+} from '@rautkunal00/rich-text-editor';
 
 export interface WolkenEditorProps {
   /** Controlled content, in `format`. When it changes, the editor content is replaced. */
@@ -60,19 +60,19 @@ export interface WolkenEditorHandle {
   setContent: (content: string, options?: { format?: ContentFormat }) => Promise<void>;
   enable: () => Promise<void>;
   disable: () => Promise<void>;
-  /** The underlying `<wolken-rich-text-editor>` element, once mounted. */
-  readonly element: WolkenRichTextEditor | null;
+  /** The underlying `<rich-text-editor>` element, once mounted. */
+  readonly element: RichTextEditor | null;
 }
 
-const TAG = 'wolken-rich-text-editor';
+const TAG = 'rich-text-editor';
 
 /**
- * `<WolkenEditor>`: React wrapper around the `<wolken-rich-text-editor>` custom element.
+ * `<WolkenEditor>`: React wrapper around the `<rich-text-editor>` custom element.
  * The core package is imported on mount, so the component is safe to render on the server (Next.js).
  */
 export const WolkenEditor = forwardRef<WolkenEditorHandle, WolkenEditorProps>(function WolkenEditor(props, ref) {
   const hostRef = useRef<HTMLDivElement>(null);
-  const elementRef = useRef<WolkenRichTextEditor | null>(null);
+  const elementRef = useRef<RichTextEditor | null>(null);
   const readyRef = useRef(false);
   /** Last content seen or written, in `format`; stops a written value from echoing back through `onChange`. */
   const lastValueRef = useRef<string | undefined>(undefined);
@@ -81,7 +81,7 @@ export const WolkenEditor = forwardRef<WolkenEditorHandle, WolkenEditorProps>(fu
   propsRef.current = props;
 
   const format = (): ContentFormat => propsRef.current.format ?? 'html';
-  const read = async (el: WolkenRichTextEditor) => (format() === 'markdown' ? el.getMarkdown() : el.getContent());
+  const read = async (el: RichTextEditor) => (format() === 'markdown' ? el.getMarkdown() : el.getContent());
 
   const handle = useRef<WolkenEditorHandle>({
     getValue: async () => (elementRef.current ? read(elementRef.current) : ''),
@@ -101,12 +101,12 @@ export const WolkenEditor = forwardRef<WolkenEditorHandle, WolkenEditorProps>(fu
   // Create the editor once per mount
   useEffect(() => {
     let cancelled = false;
-    let el: WolkenRichTextEditor | null = null;
+    let el: RichTextEditor | null = null;
 
-    import('wolken-rich-text-editor').then(() => {
+    import('@rautkunal00/rich-text-editor').then(() => {
       if (cancelled || !hostRef.current) return;
       const p = propsRef.current;
-      el = document.createElement(TAG) as WolkenRichTextEditor;
+      el = document.createElement(TAG) as RichTextEditor;
       const config: EditorOptions = {
         showToolbar: p.showToolbar ?? true,
         disabled: p.disabled ?? false,

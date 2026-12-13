@@ -1,6 +1,6 @@
 # Architecture & System Design
 
-This document details the architectural blueprint and internal design of the **Wolken Rich Text Editor** (`wolken-rich-text-editor`), a production-grade WYSIWYG rich text editor built on **Tiptap v3** and wrapped in a **Custom Web Component** that renders each editor into its own open **Shadow DOM**.
+This document details the architectural blueprint and internal design of the **Rich Text Editor** (`rich-text-editor`), a production-grade WYSIWYG rich text editor built on **Tiptap v3** and wrapped in a **Custom Web Component** that renders each editor into its own open **Shadow DOM**.
 
 > [!NOTE]
 > Until Phase 2 of the [iframe removal](./IFRAME_REMOVAL_PLAN.md#17-phase-2-result-shadow-dom-mount-iframe-removed) the editor ran inside a same-origin `srcdoc` iframe. That iframe, its frame CSP, the auto-height observer and the `postMessage` fullscreen channel are gone. Section 6 lists what changed.
@@ -14,12 +14,12 @@ The editor uses a layered architecture: style isolation per editor (Shadow DOM),
 ```mermaid
 flowchart TD
     subgraph HostApp["Host Application (React / Angular / Vue / Plain JS), host CSP"]
-        HTMLTag["<wolken-rich-text-editor> Custom Element"]
+        HTMLTag["<rich-text-editor> Custom Element"]
         LegacyInit["initRichTextEditor() Helper"]
     end
 
     subgraph WebComponentLayer["Web Component Layer (src/index.ts)"]
-        WC["WolkenRichTextEditor Class"]
+        WC["RichTextEditor Class"]
         AttrSync["Attribute Observer & Property Sync"]
         APIBuffer["Promise-buffered API Proxy"]
     end
@@ -57,10 +57,10 @@ flowchart TD
 
 ## 2. Core Architectural Pillars
 
-### 2.1 Web Component Encapsulation (`WolkenRichTextEditor`)
+### 2.1 Web Component Encapsulation (`RichTextEditor`)
 The editor registers a custom element:
 ```typescript
-customElements.define('wolken-rich-text-editor', WolkenRichTextEditor);
+customElements.define('rich-text-editor', RichTextEditor);
 ```
 - **Custom Element Registry**: Implements standard Custom Elements v1 lifecycle hooks (`connectedCallback`, `attributeChangedCallback`, `disconnectedCallback`).
 - **Observed Attributes**:
@@ -84,7 +84,7 @@ customElements.define('wolken-rich-text-editor', WolkenRichTextEditor);
 Host applications often have opinionated global CSS (Tailwind, Bootstrap, Material Design, resets, `html { font-size: 62.5% }`) that would distort editor elements, headings, lists and tables. Each editor is isolated as follows (see `coreInit` in `src/index.ts`):
 
 ```html
-<wolken-rich-text-editor>                 <!-- the element; page-level border/focus-ring stylesheet -->
+<rich-text-editor>                 <!-- the element; page-level border/focus-ring stylesheet -->
   #shadow-root (open)
     <div class="wolken-root" tabindex="-1"> <!-- all: initial; direction: ltr; contain: layout -->
       <div class="editor-container">        <!-- toolbar, .tiptap-editor, footer, dialogs and popups -->
@@ -115,7 +115,7 @@ The custom element dispatches standard bubbling `CustomEvent`s with `composed: t
 Editor-wide listeners (outside click, Escape, `#anchor` links) are registered on the editor's shadow root with `ctx.listen()`, so they see only this editor's events and are removed on `destroy()`. Drags (image resize, table width, footer resize, iro, Ace) listen on the page `document`, so a drag continues when the pointer leaves the editor. Floating UI that must follow the editor's size listens for `resize` on `.wolken-root` (fired when the editor box changes size, as the frame window's `resize` was).
 
 #### 2. In-Page Fullscreen Overlay
-- **Overlay, not browser fullscreen**: the toolbar button calls `ctx.toggleFullscreen()`, which pins the `<wolken-rich-text-editor>` element to the page viewport (`position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2147483647`, no border). The Native Fullscreen API is not used, so the browser stays in its normal window and users can switch tabs. Inline styles are restored on exit. A parent element with `transform`, `filter` or `contain` creates a containing block for `fixed` and limits the overlay to that ancestor.
+- **Overlay, not browser fullscreen**: the toolbar button calls `ctx.toggleFullscreen()`, which pins the `<rich-text-editor>` element to the page viewport (`position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2147483647`, no border). The Native Fullscreen API is not used, so the browser stays in its normal window and users can switch tabs. Inline styles are restored on exit. A parent element with `transform`, `filter` or `contain` creates a containing block for `fixed` and limits the overlay to that ancestor.
 - **`fullscreen` event**: every enter/exit dispatches a bubbling, composed `CustomEvent('fullscreen', { detail: { fullscreen } })` on the host element.
 - **State sync**: every change calls `ctx.state.fullscreenUi(isFullscreen)`, which toggles `.fullscreen-mode` on `.editor-container` and the button icon, and `.wolken-fullscreen` on `.wolken-root` (fills the element, overriding the `width` option). `.tiptap-editor` flexes to fill the height between toolbar and footer. There is no message channel.
 - **Escape** exits fullscreen.
@@ -124,7 +124,7 @@ sequenceDiagram
     participant User
     participant Menu as menu/fullScreen.ts
     participant Ctx as ctx.toggleFullscreen (index.ts)
-    participant Host as <wolken-rich-text-editor>
+    participant Host as <rich-text-editor>
     User->>Menu: Clicks Fullscreen button (or Esc)
     Menu->>Ctx: toggleFullscreen(forceState)
     Ctx->>Host: fixed 100vw/100vh overlay styles
@@ -146,12 +146,12 @@ To maintain a clutter-free, minimalist writing experience, secondary operations 
 sequenceDiagram
     autonumber
     participant Host as Host Application
-    participant WC as WolkenRichTextEditor
+    participant WC as RichTextEditor
     participant Core as coreInit() (src/index.ts)
     participant SR as Shadow Root
     participant TT as Tiptap / ProseMirror
 
-    Host->>WC: DOM insertion (<wolken-rich-text-editor>)
+    Host->>WC: DOM insertion (<rich-text-editor>)
     WC->>WC: connectedCallback() -> readAttributes()
     WC->>Core: initialize() -> coreInit(element, config)
     Core->>SR: attachShadow({ mode: 'open' }) (reused on reconnect), clear it
@@ -188,7 +188,7 @@ Until Phase 1 of the [iframe removal](./IFRAME_REMOVAL_PLAN.md#16-phase-1-result
 ```typescript
 // src/editor/context.ts
 interface EditorContext {
-  host: HTMLElement;          // the <wolken-rich-text-editor> element
+  host: HTMLElement;          // the <rich-text-editor> element
   win: Window; doc: Document; // the host page's window and document
   root: Document | ShadowRoot;// the editor's shadow root: getElementById lookups and editor-wide listeners
   viewportElement: HTMLElement; // .wolken-root, the editor viewport; viewport(), toLocal(rect) use it
