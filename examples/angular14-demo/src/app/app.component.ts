@@ -1,7 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { WolkenEditorComponent } from 'wolken-rich-text-editor-angular';
-import type { AiAskHandler, AiAskPayload, ContentFormat, ImageUploadHandler } from 'wolken-rich-text-editor-angular';
+import { RichTextEditorComponent } from 'rich-text-editor-angular';
+import type { AiAskHandler, AiAskPayload, ContentFormat, ImageUploadHandler } from 'rich-text-editor-angular';
 
 const INITIAL_CONTENT = `
   <h2>Wolken editor in Angular 14</h2>
@@ -46,7 +46,7 @@ export class AppComponent {
   ready = false;
   events: string[] = [];
 
-  @ViewChild(WolkenEditorComponent) private editor?: WolkenEditorComponent;
+  @ViewChild(RichTextEditorComponent) private editor?: RichTextEditorComponent;
 
   get body(): FormControl<string> {
     return this.form.controls.body;

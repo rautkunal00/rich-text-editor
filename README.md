@@ -1,4 +1,4 @@
-# Wolken Rich Text Editor
+# Rich Text Editor
 
 A modular rich text editor web component built using **Tiptap v3** (each editor in its own Shadow DOM), offering advanced editing features with enhanced UI, secure isolation, and extensive plugin support.
 
@@ -89,11 +89,13 @@ For detailed engineering guides, architectural blueprints, and deep audits, see 
 ## 🔧 Installation
 
 ```bash
-npm install wolken-rich-text-editor
+npm install rich-text-editor
 ```
 > **Upgrading from `wolken-unified-rich-text-editor` (1.x)?** Version 2.0.0 renamed the package to `wolken-rich-text-editor` and the tag to `<wolken-rich-text-editor>`, and the Angular selector is now `<wolken-rich-text-editor-ng>`. The editor API is unchanged. See the [2.0.0 upgrade steps](CHANGELOG.md#200---2026-11-18).
 
 > **Upgrading from 2.x to 3.0.0?** The editor now renders in a Shadow DOM instead of an iframe; the API and stored HTML are unchanged. Your page's CSP must not allow inline script, code that used `el.querySelector('iframe')` must use `el.shadowRoot`, and cross-origin web-font stylesheets go on the page. See [Upgrading from 2.x](CHANGELOG.md#upgrading-from-2x).
+
+> **Upgrading from 3.x to new package name?** Version 3.1.0 renamed the package to `rich-text-editor` and the tag to `<rich-text-editor>`. The editor API is unchanged.
 
 ---
 
@@ -102,21 +104,21 @@ npm install wolken-rich-text-editor
 You can use the editor either as a modern Web Component (recommended) or via the legacy programmatic initialization helper.
 
 ### 1. Web Component (Recommended)
-You can directly declare the `<wolken-rich-text-editor>` custom element in your HTML:
+You can directly declare the `<rich-text-editor>` custom element in your HTML:
 
 ```html
-<wolken-rich-text-editor
+<rich-text-editor
   id="my-editor"
   height="400px"
   show-toolbar="true"
   display-word-count="true"
   footer-message="My Custom Editor"
-></wolken-rich-text-editor>
+></rich-text-editor>
 ```
 
 ```javascript
 // Simply import the package to register the custom element
-import 'wolken-rich-text-editor';
+import 'rich-text-editor';
 
 const editor = document.getElementById('my-editor');
 
@@ -132,7 +134,7 @@ editor.onUpdate(() => {
 The editor can also be initialized dynamically via the `initRichTextEditor` function:
 
 ```typescript
-import { initRichTextEditor } from 'wolken-rich-text-editor';
+import { initRichTextEditor } from 'rich-text-editor';
 
 initRichTextEditor({
   selector: '#editor-container',
@@ -163,9 +165,9 @@ Official wrappers (see [`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md#1
 
 | Package | Use |
 | :--- | :--- |
-| [`wolken-rich-text-editor-react`](packages/react) | `<WolkenEditor value={html} onChange={setHtml} />` (React 18+, Next.js safe) |
-| [`wolken-rich-text-editor-vue`](packages/vue) | `<WolkenEditor v-model="html" />` (Vue 3.3+) |
-| [`wolken-rich-text-editor-angular`](packages/angular) | `<wolken-rich-text-editor-ng formControlName="body">` (Angular 14+) |
+| [`rich-text-editor-react`](packages/react) | `<WolkenEditor value={html} onChange={setHtml} />` (React 18+, Next.js safe) |
+| [`rich-text-editor-vue`](packages/vue) | `<WolkenEditor v-model="html" />` (Vue 3.3+) |
+| [`rich-text-editor-angular`](packages/angular) | `<rich-text-editor-ng formControlName="body">` (Angular 14+) |
 
 Runnable demos for each are in [`examples/`](examples/README.md). The snippets below use the raw custom element instead.
 
@@ -173,7 +175,7 @@ Runnable demos for each are in [`examples/`](examples/README.md). The snippets b
 For TSX projects, the package exports global JSX typings automatically.
 ```tsx
 import React, { useEffect, useRef } from 'react';
-import 'wolken-rich-text-editor';
+import 'rich-text-editor';
 
 export function EditorComponent() {
   const editorRef = useRef<HTMLElement>(null);
@@ -189,7 +191,7 @@ export function EditorComponent() {
   }, []);
 
   return (
-    <wolken-rich-text-editor
+    <rich-text-editor
       ref={editorRef}
       height="400px"
       show-toolbar="true"
@@ -214,7 +216,7 @@ export default function NextEditor() {
 
   useEffect(() => {
     // Dynamically import client-side component registry
-    import('wolken-rich-text-editor').then(() => {
+    import('rich-text-editor').then(() => {
       setMounted(true);
     });
   }, []);
@@ -231,7 +233,7 @@ export default function NextEditor() {
   if (!mounted) return <div>Loading editor...</div>;
 
   return (
-    <wolken-rich-text-editor
+    <rich-text-editor
       ref={editorRef}
       height="450px"
       show-toolbar="true"
@@ -267,11 +269,11 @@ export class AppModule { }
 ```
 2. Import the package in your component or `main.ts`:
 ```typescript
-import 'wolken-rich-text-editor';
+import 'rich-text-editor';
 ```
 3. Add the tag in your template:
 ```html
-<wolken-rich-text-editor height="400px" [attr.show-toolbar]="true"></wolken-rich-text-editor>
+<rich-text-editor height="400px" [attr.show-toolbar]="true"></rich-text-editor>
 ```
 
 ### Vue
@@ -282,7 +284,7 @@ export default defineConfig({
     vue({
       template: {
         compilerOptions: {
-          isCustomElement: (tag) => tag.startsWith('wolken-')
+          isCustomElement: (tag) => tag.startsWith('rich-')
         }
       }
     })
@@ -292,11 +294,11 @@ export default defineConfig({
 2. Import the package and use:
 ```vue
 <template>
-  <wolken-rich-text-editor height="400px" show-toolbar="true"></wolken-rich-text-editor>
+  <rich-text-editor height="400px" show-toolbar="true"></rich-text-editor>
 </template>
 
 <script>
-import 'wolken-rich-text-editor';
+import 'rich-text-editor';
 </script>
 ```
 

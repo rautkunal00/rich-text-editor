@@ -46,8 +46,8 @@ test('golden outputs: getContent / getMarkdown / getContentAsText', async ({ pag
 test('public API surface is unchanged', async ({ page }) => {
   await openPage(page);
   const surface = await page.evaluate(async () => {
-    const mod: any = await import('/dist/wolken-rich-text-editor.es.min.js');
-    const Ctor: any = customElements.get('wolken-rich-text-editor');
+    const mod: any = await import('/dist/rich-text-editor.es.min.js');
+    const Ctor: any = customElements.get('rich-text-editor');
     const proto = Object.getOwnPropertyNames(Ctor.prototype).filter((n) => !n.startsWith('_')).sort();
     const api = await new Promise<any>((resolve) => {
       const el: any = document.getElementById('ed');

@@ -53,7 +53,7 @@ export const setupImageUpload = (editor: Editor, editorElement: HTMLDivElement, 
           // Security: raster types only, SVG rasterized, size-limited (see security/imageFiles.ts).
           imageFileToDataUrl(file, ctx.doc)
             .then((src) => editor.chain().focus().setImage({ src, alt: file.name }).run())
-            .catch((error) => console.warn('WolkenRichTextEditor: dropped image rejected:', error?.message || error));
+            .catch((error) => console.warn('RichTextEditor: dropped image rejected:', error?.message || error));
         }
       }
     });

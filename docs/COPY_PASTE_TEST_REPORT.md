@@ -1,6 +1,6 @@
 # Copy-Paste Test Report
 
-Scope: automated coverage of copy, cut and paste in the Wolken rich text editor (Tiptap v3 / ProseMirror). Per-test detail is in [COPY_PASTE_TEST_CASES.md](./COPY_PASTE_TEST_CASES.md).
+Scope: automated coverage of copy, cut and paste in the Rich Text Editor (Tiptap v3 / ProseMirror). Per-test detail is in [COPY_PASTE_TEST_CASES.md](./COPY_PASTE_TEST_CASES.md).
 
 ## 1. What the editor does (analysis result)
 

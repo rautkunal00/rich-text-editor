@@ -1,4 +1,5 @@
 import { OrderedList } from '@tiptap/extension-ordered-list'
+import { normalizeListStyleType } from './alignment/normalizeValues'
 
 export const ExtendedOrderedList = OrderedList.extend({
   addAttributes() {
@@ -14,10 +15,11 @@ export const ExtendedOrderedList = OrderedList.extend({
       },
       listStyleType: {
         default: 'decimal',
-        parseHTML: element => element.style.listStyleType || 'decimal',
+        parseHTML: element => normalizeListStyleType(element.style.listStyleType, 'ordered') ?? 'decimal',
         renderHTML: attributes => {
+          const value = normalizeListStyleType(attributes.listStyleType, 'ordered') ?? 'decimal'
           return {
-            style: `list-style-type: ${attributes.listStyleType}`,
+            style: `list-style-type: ${value}`,
           }
         },
       },

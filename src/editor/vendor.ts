@@ -40,7 +40,7 @@ import aceMonokaiCss from 'ace-builds/css/theme/monokai.css?inline';
  * the editor uses is registered above, so any other load request is refused instead of fetching remote code.
  */
 (ace as any).config.setLoader((moduleName: string, callback: (err: Error | null, module?: unknown) => void) => {
-    callback(new Error(`WolkenRichTextEditor: dynamic Ace module loading is disabled (${moduleName}).`));
+    callback(new Error(`RichTextEditor: dynamic Ace module loading is disabled (${moduleName}).`));
 });
 
 /** Icons the editor renders through `data-lucide` (text/highlight color buttons). */

@@ -53,13 +53,13 @@ const adoptEditorStyles = (shadow: ShadowRoot): void => {
 /**
  * Mounts one editor in `host`'s open shadow root:
  *
- *   host (<wolken-rich-text-editor>)          the former iframe's place in the page
+ *   host (<rich-text-editor>)          the former iframe's place in the page
  *     #shadow-root (open)
  *       .wolken-root                          the former frame <html>/viewport: `all: initial`, `contain: layout`
  *         .editor-container                   the former frame <body>: toolbar, editor, footer, dialogs
  *
  * Nothing the editor creates is outside the shadow root, except the page-level host border stylesheet
- * (#wolken-editor-host-styles). Every editor has its own EditorContext (src/editor/context.ts).
+ * (#rich-editor-host-styles). Every editor has its own EditorContext (src/editor/context.ts).
  */
 const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOptions = {}): Promise<EditorAPI> => {
     // A reconnected element reuses its shadow root; start from an empty one (and an empty light DOM, as before).
@@ -70,25 +70,25 @@ const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOption
         adoptEditorStyles(shadow);
 
         // Host frame: neutral border, soft elevation and a focus ring (page stylesheet, so integrators can override)
-        if (!document.getElementById('wolken-editor-host-styles')) {
+        if (!document.getElementById('rich-editor-host-styles')) {
             const hostStyle = document.createElement('style');
-            hostStyle.id = 'wolken-editor-host-styles';
-            hostStyle.textContent = `wolken-rich-text-editor {
+            hostStyle.id = 'rich-editor-host-styles';
+            hostStyle.textContent = `rich-text-editor {
                 border: 1px solid #cbd5e1;
                 border-radius: 6px;
                 background: #ffffff;
                 box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
                 transition: border-color 0.15s ease, box-shadow 0.15s ease;
             }
-            wolken-rich-text-editor:hover { border-color: #94a3b8; }
+            rich-text-editor:hover { border-color: #94a3b8; }
             /* Focus ring while focus is anywhere in the editor. (In the iframe build this never matched: focus
                inside a frame does not make the host :focus-within. Turned on deliberately in 3.0.0.) */
-            wolken-rich-text-editor:focus-within {
+            rich-text-editor:focus-within {
                 border-color: #2563eb;
                 box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
             }
             /* Native fullscreen: the host is the fullscreen element (the iframe used to be); no frame around it. */
-            wolken-rich-text-editor:fullscreen { border: 0; border-radius: 0; box-shadow: none; }`;
+            rich-text-editor:fullscreen { border: 0; border-radius: 0; box-shadow: none; }`;
             document.head.appendChild(hostStyle);
         }
 
@@ -227,10 +227,10 @@ const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOption
             .forEach(style => {
                 const href = sanitizeUrl(style, 'media');
                 if (!href) {
-                    console.warn('WolkenRichTextEditor: ignored stylesheet with an unsupported URL:', style);
+                    console.warn('RichTextEditor: ignored stylesheet with an unsupported URL:', style);
                     return;
                 }
-                loadCSS(href, shadow).catch((err) => console.warn('WolkenRichTextEditor:', err));
+                loadCSS(href, shadow).catch((err) => console.warn('RichTextEditor:', err));
             });
 
         if (editorConfig?.showToolbar) {
@@ -280,7 +280,7 @@ const coreInit = (editorParentContainer: HTMLElement, editorConfig: EditorOption
                     }
                     // Security: refuse oversized input instead of replacing the document with an empty result.
                     if (typeof content === 'string' && content.length > MAX_HTML_LENGTH) {
-                        console.error(`WolkenRichTextEditor: setContent rejected HTML larger than ${MAX_HTML_LENGTH} characters.`);
+                        console.error(`RichTextEditor: setContent rejected HTML larger than ${MAX_HTML_LENGTH} characters.`);
                         return false;
                     }
                     return editorInstance.commands.setContent(sanitizeHTML(content));
@@ -330,7 +330,7 @@ const applySize = (host: HTMLElement, name: 'width' | 'height', value: string | 
     }
 };
 
-class WolkenRichTextEditor extends HTMLElement {
+class RichTextEditor extends HTMLElement {
     private _editorConfig: EditorOptions = {};
     private _api: EditorAPI | null = null;
     private _initPromise: Promise<EditorAPI> | null = null;
@@ -444,7 +444,7 @@ class WolkenRichTextEditor extends HTMLElement {
     }
 
     private readAttributes() {
-        const attrs = WolkenRichTextEditor.observedAttributes;
+        const attrs = RichTextEditor.observedAttributes;
         for (const attr of attrs) {
             if (this.hasAttribute(attr)) {
                 const propName = this.attributeToProperty(attr);
@@ -468,7 +468,7 @@ class WolkenRichTextEditor extends HTMLElement {
                 composed: true
             }));
         } catch (error) {
-            console.error('Failed to initialize WolkenRichTextEditor:', error);
+            console.error('Failed to initialize RichTextEditor:', error);
             this._resolveApiReady(null);
             this.dispatchEvent(new CustomEvent('error', {
                 detail: { error },
@@ -575,7 +575,7 @@ const initRichTextEditor = (options: TiptapEditorOptions): Promise<EditorAPI> =>
         return Promise.reject(new Error(`Selector "${selector}" did not match any element in the DOM.`));
     }
 
-    const element = document.createElement('wolken-rich-text-editor') as WolkenRichTextEditor;
+    const element = document.createElement('rich-text-editor') as RichTextEditor;
     element.editorConfig = editorConfig;
     editorParentContainer.appendChild(element);
 
@@ -586,17 +586,17 @@ const initRichTextEditor = (options: TiptapEditorOptions): Promise<EditorAPI> =>
     });
 }
 
-const contentAsText = (value: any) => {
-    return value.replaceAll('&nbsp;', ' ').replaceAll('<br>', '\\n');
+const contentAsText = (value: string) => {
+    return value;
 }
 
 (window as any).initRichTextEditor = initRichTextEditor;
 
-if (!customElements.get('wolken-rich-text-editor')) {
-    customElements.define('wolken-rich-text-editor', WolkenRichTextEditor);
+if (!customElements.get('rich-text-editor')) {
+    customElements.define('rich-text-editor', RichTextEditor);
 }
 
-export { initRichTextEditor, WolkenRichTextEditor };
+export { initRichTextEditor, RichTextEditor };
 export type {
     EditorOptions,
     EditorAPI,

@@ -1,6 +1,6 @@
 # Extensions & Features Reference
 
-The **Wolken Rich Text Editor** incorporates a hybrid suite of standard Tiptap v3 packages and over 20 custom ProseMirror extensions, marks, nodes, and NodeViews.
+The **Rich Text Editor** incorporates a hybrid suite of standard Tiptap v3 packages and over 20 custom ProseMirror extensions, marks, nodes, and NodeViews.
 
 ---
 

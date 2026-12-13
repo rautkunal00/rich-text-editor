@@ -94,7 +94,9 @@ export const ResizableImage = Node.create<ResizableImageOptions>({
     renderMarkdown(node) {
         const { src, alt, title } = node.attrs ?? {};
         if (!src) return '';
-        return `![${alt ?? ''}](${src}${title ? ` "${title}"` : ''})`;
+        const safeAlt = String(alt ?? '').replace(/[\[\]]/g, '');
+        const safeTitle = String(title ?? '').replace(/["\n]/g, '');
+        return `![${safeAlt}](${src}${safeTitle ? ` "${safeTitle}"` : ''})`;
     },
 
     parseHTML() {

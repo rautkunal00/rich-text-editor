@@ -112,19 +112,6 @@ export function findTextMatches(doc: ProseMirrorNode, query: string, options: Fi
   return matches;
 }
 
-/** Index of the first match that starts at or after `pos`, wrapping to the first. */
-export function indexStartingAtOrAfter(matches: TextMatch[], pos: number): number {
-  const index = matches.findIndex((match) => match.from >= pos);
-  return index === -1 ? 0 : index;
-}
-
-/** Index of the match that contains `pos`, or the next one, wrapping to the first. */
-export function indexAtOrAfter(matches: TextMatch[], pos: number): number {
-  if (!matches.length) return 0;
-  const index = matches.findIndex((match) => match.to > pos);
-  return index === -1 ? 0 : index;
-}
-
 /**
  * Replaces every match with plain text, from the end so earlier positions stay
  * valid. The replacement keeps the marks on the first character of each match.

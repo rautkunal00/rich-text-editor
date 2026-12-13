@@ -8,7 +8,7 @@ export type {
   AiAskPayload,
   ContentFormat,
   ImageUploadHandler,
-} from 'wolken-rich-text-editor';
+} from '@rautkunal00/rich-text-editor';
 
 /** Optional plugin: `app.use(WolkenEditorPlugin)` registers `<WolkenEditor>` globally. */
 export const WolkenEditorPlugin = {

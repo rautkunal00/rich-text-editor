@@ -18,31 +18,31 @@ import type {
   ContentFormat,
   EditorOptions,
   ImageUploadHandler,
-  WolkenRichTextEditor,
-} from 'wolken-rich-text-editor';
+  RichTextEditor,
+} from '@rautkunal00/rich-text-editor';
 
-const TAG = 'wolken-rich-text-editor';
+const TAG = 'rich-text-editor';
 
 /**
- * `<wolken-rich-text-editor-ng>`: standalone Angular wrapper around the `<wolken-rich-text-editor>`
+ * `<rich-text-editor-ng>`: standalone Angular wrapper around the `<rich-text-editor>`
  * custom element. Implements `ControlValueAccessor`, so it works with `formControlName`,
  * `[formControl]` and `ngModel`. The value is the content in `format`.
  *
  * The core package is imported in `ngAfterViewInit`, so the component is safe under server-side rendering.
  */
 @Component({
-  selector: 'wolken-rich-text-editor-ng',
+  selector: 'rich-text-editor-ng',
   standalone: true,
   template: '<div #host></div>',
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => WolkenEditorComponent),
+      useExisting: forwardRef(() => RichTextEditorComponent),
       multi: true,
     },
   ],
 })
-export class WolkenEditorComponent implements AfterViewInit, OnChanges, OnDestroy, ControlValueAccessor {
+export class RichTextEditorComponent implements AfterViewInit, OnChanges, OnDestroy, ControlValueAccessor {
   /** `'html'` (default) or `'markdown'`: format of the form value, `contentChange` and `setContent()`. */
   @Input() format: ContentFormat = 'html';
   /** Editing area height, e.g. `'300px'`. Read on init. */
@@ -72,13 +72,13 @@ export class WolkenEditorComponent implements AfterViewInit, OnChanges, OnDestro
 
   /** Content in `format`, on every change. */
   @Output() contentChange = new EventEmitter<string>();
-  @Output() ready = new EventEmitter<WolkenEditorComponent>();
+  @Output() ready = new EventEmitter<RichTextEditorComponent>();
   @Output() editorFocus = new EventEmitter<void>();
   @Output() editorBlur = new EventEmitter<void>();
 
   @ViewChild('host', { static: true }) private hostRef!: ElementRef<HTMLDivElement>;
 
-  private element: WolkenRichTextEditor | null = null;
+  private element: RichTextEditor | null = null;
   private isReady = false;
   private destroyed = false;
   private formDisabled = false;
@@ -91,10 +91,10 @@ export class WolkenEditorComponent implements AfterViewInit, OnChanges, OnDestro
   constructor(private readonly zone: NgZone) {}
 
   async ngAfterViewInit(): Promise<void> {
-    await import('wolken-rich-text-editor');
+    await import('@rautkunal00/rich-text-editor');
     if (this.destroyed) return;
 
-    const el = document.createElement(TAG) as WolkenRichTextEditor;
+    const el = document.createElement(TAG) as RichTextEditor;
     const config: EditorOptions = {
       showToolbar: this.showToolbar,
       disabled: this.disabled || this.formDisabled,
@@ -221,12 +221,12 @@ export class WolkenEditorComponent implements AfterViewInit, OnChanges, OnDestro
     await this.element?.setContent(content, { format: options?.format ?? this.format });
   }
 
-  /** The underlying `<wolken-rich-text-editor>` element, once created. */
-  get nativeEditor(): WolkenRichTextEditor | null {
+  /** The underlying `<rich-text-editor>` element, once created. */
+  get nativeEditor(): RichTextEditor | null {
     return this.element;
   }
 
-  private read(el: WolkenRichTextEditor): Promise<string> {
+  private read(el: RichTextEditor): Promise<string> {
     return this.format === 'markdown' ? el.getMarkdown() : el.getContent();
   }
 

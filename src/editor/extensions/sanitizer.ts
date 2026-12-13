@@ -258,7 +258,7 @@ export interface SanitizeOptions {
 export const sanitizeHTML = (value: string, options: SanitizeOptions = {}): string => {
     if (typeof value !== 'string' || value === '') return '';
     if (value.length > (options.maxLength ?? MAX_HTML_LENGTH)) {
-        console.warn(`WolkenRichTextEditor: HTML larger than ${MAX_HTML_LENGTH} characters was rejected.`);
+        console.warn(`RichTextEditor: HTML larger than ${MAX_HTML_LENGTH} characters was rejected.`);
         return '';
     }
     dropEmptyBlocks = options.dropEmptyBlocks !== false;

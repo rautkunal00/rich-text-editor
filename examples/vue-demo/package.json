@@ -2,7 +2,7 @@
   "name": "vue-demo",
   "version": "0.0.0",
   "private": true,
-  "description": "Vite + Vue 3 demo of wolken-rich-text-editor-vue, using the core package's dist build.",
+  "description": "Vite + Vue 3 demo of rich-text-editor-vue, using the core package's dist build.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "vue": "^3.5.0",
-    "wolken-rich-text-editor": "file:../..",
-    "wolken-rich-text-editor-vue": "file:../../packages/vue"
+    "rich-text-editor": "file:../..",
+    "rich-text-editor-vue": "file:../../packages/vue"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.0",

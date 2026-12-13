@@ -1,6 +1,6 @@
 # Angular 14 demo
 
-`wolken-rich-text-editor-angular` in an Angular **14.2** app (CLI 14.2, TypeScript 4.8, NgModule bootstrap, typed reactive forms). The editor is bound through `formControlName`; the page shows the live form value, an HTML/Markdown switch (`format`), `setValue()` and `disable()` from the form, `setContent()` through `@ViewChild`, and the `ready` / `editorFocus` / `editorBlur` outputs.
+`rich-text-editor-angular` in an Angular **14.2** app (CLI 14.2, TypeScript 4.8, NgModule bootstrap, typed reactive forms). The editor is bound through `formControlName`; the page shows the live form value, an HTML/Markdown switch (`format`), `setValue()` and `disable()` from the form, `setContent()` through `@ViewChild`, and the `ready` / `editorFocus` / `editorBlur` outputs.
 
 ## Run it
 

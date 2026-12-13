@@ -1,21 +1,20 @@
 {
-  "name": "wolken-rich-text-editor",
-  "version": "3.0.0",
+  "name": "@rautkunal00/rich-text-editor",
+  "version": "1.0.0",
   "description": "A powerful, extensible custom rich text editor built on Tiptap v3.",
-  "main": "./dist/wolken-rich-text-editor.umd.min.cjs",
-  "module": "./dist/wolken-rich-text-editor.es.min.js",
+  "main": "./dist/rich-text-editor.umd.min.cjs",
+  "module": "./dist/rich-text-editor.es.min.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/wolken-rich-text-editor.es.min.js",
-      "require": "./dist/wolken-rich-text-editor.umd.min.cjs"
+      "import": "./dist/rich-text-editor.es.min.js",
+      "require": "./dist/rich-text-editor.umd.min.cjs"
     }
   },
   "files": [
     "dist",
-    "docs",
-    "CHANGELOG.md"
+    "docs"
   ],
   "sideEffects": true,
   "publishConfig": {
@@ -51,11 +50,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp.git"
+    "url": "git+https://github.com/rautkunal00/rich-text-editor.git"
   },
-  "homepage": "https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp#readme",
+  "homepage": "https://github.com/rautkunal00/rich-text-editor#readme",
   "bugs": {
-    "url": "https://bitbucket.org/wolkenenterprise-frontend/poc-editor-temp/issues"
+    "url": "https://github.com/rautkunal00/rich-text-editor/issues"
   },
   "author": "Kunal Raut",
   "license": "MIT",

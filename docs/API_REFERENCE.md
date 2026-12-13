@@ -1,12 +1,12 @@
 # API Reference Documentation
 
-This document provides the definitive specification of all interfaces, methods, properties, attributes, and event handlers for the **Wolken Rich Text Editor**.
+This document provides the definitive specification of all interfaces, methods, properties, attributes, and event handlers for the **Rich Text Editor**.
 
 ---
 
-## 1. Web Component Interface: `<wolken-rich-text-editor>`
+## 1. Web Component Interface: `<rich-text-editor>`
 
-The editor registers the custom element `<wolken-rich-text-editor>` (`WolkenRichTextEditor`).
+The editor registers the custom element `<rich-text-editor>` (`RichTextEditor`).
 
 ### 1.1 Observed HTML Attributes & JS Properties
 
@@ -30,14 +30,14 @@ Attributes can be declared directly in HTML markup or manipulated via standard D
 
 #### Example: Setting via Attributes & Properties
 ```html
-<wolken-rich-text-editor
+<rich-text-editor
   id="my-editor"
   height="450px"
   show-toolbar="true"
   display-word-count="true"
   resize="true"
   footer-message="Protected document"
-></wolken-rich-text-editor>
+></rich-text-editor>
 ```
 ```javascript
 const editorEl = document.getElementById('my-editor');
@@ -77,7 +77,7 @@ The editor renders into the element's open shadow root. There is no editor ifram
 
 ## 2. Editor Methods (`EditorAPI`)
 
-Methods are exposed directly on the `<wolken-rich-text-editor>` element instance, as well as on the object returned by `initRichTextEditor()`.
+Methods are exposed directly on the `<rich-text-editor>` element instance, as well as on the object returned by `initRichTextEditor()`.
 
 > [!NOTE]
 > All methods on the custom element return Promises if invoked before the internal initialization lifecycle has completed. Once initialized, methods resolve immediately.
@@ -153,7 +153,7 @@ editor.onFocus(() => {
 
 ## 4. Custom DOM Events
 
-The `<wolken-rich-text-editor>` element emits standard DOM events that bubble across the DOM tree:
+The `<rich-text-editor>` element emits standard DOM events that bubble across the DOM tree:
 
 ### `ready`
 Dispatched when the editor is fully mounted in its shadow root and ready.
@@ -185,7 +185,7 @@ Dispatched if initialization encounters an unrecoverable error.
 For environments without declarative custom elements, the library exports `initRichTextEditor`:
 
 ```typescript
-import { initRichTextEditor } from 'wolken-rich-text-editor';
+import { initRichTextEditor } from 'rich-text-editor';
 
 initRichTextEditor({
   selector: '#editor-mount-point',
@@ -203,7 +203,7 @@ initRichTextEditor({
 ```
 
 ### TypeScript Type Definitions
-The package entry point re-exports these types: `import type { EditorOptions, EditorAPI, ContentFormat, ImageUploadHandler, AiAskHandler, AiAskPayload, TiptapEditorOptions } from 'wolken-rich-text-editor';`
+The package entry point re-exports these types: `import type { EditorOptions, EditorAPI, ContentFormat, ImageUploadHandler, AiAskHandler, AiAskPayload, TiptapEditorOptions } from 'rich-text-editor';`
 ```typescript
 export interface TiptapEditorOptions {
   selector?: string;

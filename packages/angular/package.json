@@ -1,7 +1,7 @@
 {
-  "name": "wolken-rich-text-editor-angular",
-  "version": "3.0.0",
-  "description": "Angular 14+ wrapper (standalone component, ControlValueAccessor, inputs/outputs) around the <wolken-rich-text-editor> custom element. All editor behavior lives in the core package.",
+  "name": "rich-text-editor-angular",
+  "version": "1.0.0",
+  "description": "Angular 14+ wrapper (standalone component, ControlValueAccessor, inputs/outputs) around the <rich-text-editor> custom element. All editor behavior lives in the core package.",
   "scripts": {
     "setup": "npm --prefix build-tools install --no-audit --no-fund",
     "build": "npm run setup && node build-tools/node_modules/ng-packagr/cli/main.js -p ng-package.json -c tsconfig.lib.json"
@@ -10,7 +10,7 @@
     "@angular/common": ">=14",
     "@angular/core": ">=14",
     "@angular/forms": ">=14",
-    "wolken-rich-text-editor": ">=3.0.0"
+    "@rautkunal00/rich-text-editor": ">=1.0.0"
   },
   "license": "MIT"
 }

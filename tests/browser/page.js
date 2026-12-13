@@ -3,7 +3,7 @@ window.__violations = [];
 const record = (where) => (e) => window.__violations.push({ where, directive: e.violatedDirective, blocked: e.blockedURI, sample: e.sample });
 document.addEventListener('securitypolicyviolation', record('host'));
 
-await import('/dist/wolken-rich-text-editor.es.min.js');
+await import('/dist/rich-text-editor.es.min.js');
 
 const el = document.getElementById('ed');
 el.addEventListener('ready', async () => {

@@ -5,7 +5,7 @@ import {
   type ContentFormat,
   type ImageUploadHandler,
   type WolkenEditorHandle,
-} from 'wolken-rich-text-editor-react';
+} from 'rich-text-editor-react';
 
 const INITIAL_CONTENT = `
   <h2>Wolken editor in React</h2>
@@ -45,7 +45,7 @@ export function App() {
   return (
     <div className="page">
       <header>
-        <h1>wolken-rich-text-editor-react</h1>
+        <h1>rich-text-editor-react</h1>
         <p>React {`<WolkenEditor>`} wrapper over the core <code>dist</code> build.</p>
       </header>
 

@@ -9,16 +9,16 @@ export default defineConfig({
 
     lib: {
       entry: path.resolve(__dirname, 'src/index.ts'),
-      name: 'WolkenRichTextEditor',
+      name: 'RichTextEditor',
 
       formats: ['es', 'umd'],
 
       fileName: (format) => {
         if (format === 'es') {
-          return 'wolken-rich-text-editor.es.min.js';
+          return 'rich-text-editor.es.min.js';
         }
 
-        return 'wolken-rich-text-editor.umd.min.cjs';
+        return 'rich-text-editor.umd.min.cjs';
       },
     },
 

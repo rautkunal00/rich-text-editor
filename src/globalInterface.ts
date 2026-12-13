@@ -59,11 +59,11 @@ export interface EditorAPI {
 
 declare global {
     interface HTMLElementTagNameMap {
-        'wolken-rich-text-editor': HTMLElement;
+        'rich-text-editor': HTMLElement;
     }
     namespace JSX {
         interface IntrinsicElements {
-            'wolken-rich-text-editor': any;
+            'rich-text-editor': any;
         }
     }
 }

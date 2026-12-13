@@ -4,9 +4,9 @@ Each demo installs the core package from this repo's `dist/` build and the match
 
 | Demo | Wrapper | Stack | Dev URL |
 | :--- | :--- | :--- | :--- |
-| [`react-demo`](./react-demo) | `wolken-rich-text-editor-react` | Vite 6, React 19, StrictMode | http://localhost:5173 |
-| [`vue-demo`](./vue-demo) | `wolken-rich-text-editor-vue` | Vite 6, Vue 3.5, `<script setup>` | http://localhost:5174 |
-| [`angular14-demo`](./angular14-demo) | `wolken-rich-text-editor-angular` | Angular CLI 14.2, NgModule, typed reactive forms | http://localhost:4200 |
+| [`react-demo`](./react-demo) | `rich-text-editor-react` | Vite 6, React 19, StrictMode | http://localhost:5173 |
+| [`vue-demo`](./vue-demo) | `rich-text-editor-vue` | Vite 6, Vue 3.5, `<script setup>` | http://localhost:5174 |
+| [`angular14-demo`](./angular14-demo) | `rich-text-editor-angular` | Angular CLI 14.2, NgModule, typed reactive forms | http://localhost:4200 |
 
 Every demo shows the same things:
 

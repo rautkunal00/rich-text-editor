@@ -28,7 +28,7 @@ export default defineConfig({
   },
   webServer: {
     command: `node tests/e2e/server.mjs ${PORT}`,
-    url: `http://127.0.0.1:${PORT}/dist/wolken-rich-text-editor.es.min.js`,
+    url: `http://127.0.0.1:${PORT}/dist/rich-text-editor.es.min.js`,
     reuseExistingServer: !process.env.CI,
   },
   projects: [

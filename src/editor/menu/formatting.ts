@@ -1,6 +1,5 @@
 import { Editor } from '@tiptap/core';
 import { getContext } from '../context';
-import { updateButtonState } from '../shared/editorToolBar';
 import { syncToolbarState } from '../shared/editorToolBar';
 
 
