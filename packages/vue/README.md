@@ -3,13 +3,13 @@
 Vue 3 wrapper around the `<rich-text-editor>` custom element. All toolbar, dialog and editor behavior lives in the core package (`rich-text-editor`); this component only maps it to props, `v-model`, events and an exposed API.
 
 ```bash
-npm install rich-text-editor rich-text-editor-vue
+npm install @rautkunal00/rich-text-editor @rautkunal00/rich-text-editor-vue
 ```
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { WolkenEditor, type WolkenEditorExposed } from 'rich-text-editor-vue';
+import { WolkenEditor, type WolkenEditorExposed } from '@rautkunal00/rich-text-editor-vue';
 
 const editor = ref<WolkenEditorExposed | null>(null);
 const html = ref('<p>Hello</p>');

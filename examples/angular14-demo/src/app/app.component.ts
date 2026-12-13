@@ -1,7 +1,7 @@
 import { Component, ViewChild } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { RichTextEditorComponent } from 'rich-text-editor-angular';
-import type { AiAskHandler, AiAskPayload, ContentFormat, ImageUploadHandler } from 'rich-text-editor-angular';
+import { RichTextEditorComponent } from '@rautkunal00/rich-text-editor-angular';
+import type { AiAskHandler, AiAskPayload, ContentFormat, ImageUploadHandler } from '@rautkunal00/rich-text-editor-angular';
 
 const INITIAL_CONTENT = `
   <h2>Wolken editor in Angular 14</h2>

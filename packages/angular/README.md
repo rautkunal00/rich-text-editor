@@ -5,7 +5,7 @@ Angular wrapper around the `<rich-text-editor>` custom element: a standalone com
 It is compiled with Angular 14 in Ivy partial mode, so it works in Angular **14 and every later version**.
 
 ```bash
-npm install rich-text-editor rich-text-editor-angular
+npm install @rautkunal00/rich-text-editor @rautkunal00/rich-text-editor-angular
 ```
 
 ```ts

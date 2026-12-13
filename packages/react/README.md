@@ -3,12 +3,12 @@
 React wrapper around the `<rich-text-editor>` custom element. All toolbar, dialog and editor behavior lives in the core package (`rich-text-editor`); this component only maps it to props, events and a ref.
 
 ```bash
-npm install rich-text-editor rich-text-editor-react
+npm install @rautkunal00/rich-text-editor @rautkunal00/rich-text-editor-react
 ```
 
 ```tsx
 import { useRef, useState } from 'react';
-import { WolkenEditor, type WolkenEditorHandle } from 'rich-text-editor-react';
+import { WolkenEditor, type WolkenEditorHandle } from '@rautkunal00/rich-text-editor-react';
 
 export function Page() {
   const ref = useRef<WolkenEditorHandle>(null);

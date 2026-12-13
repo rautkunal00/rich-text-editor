@@ -10,9 +10,9 @@ Thin wrappers in [`packages/`](../packages) map the custom element to each frame
 
 | Package | Framework | Component | Binding | Demo |
 | :--- | :--- | :--- | :--- | :--- |
-| [`rich-text-editor-react`](../packages/react) | React 18+ (Next.js safe) | `<WolkenEditor>` | `value` / `onChange`, ref handle | [`examples/react-demo`](../examples/react-demo) |
-| [`rich-text-editor-vue`](../packages/vue) | Vue 3.3+ (Nuxt safe) | `<WolkenEditor>` | `v-model`, exposed API | [`examples/vue-demo`](../examples/vue-demo) |
-| [`rich-text-editor-angular`](../packages/angular) | Angular 14+ | `<rich-text-editor-ng>` (standalone) | `ControlValueAccessor` (`formControlName`, `ngModel`) | [`examples/angular14-demo`](../examples/angular14-demo) |
+| [`@rautkunal00/rich-text-editor-react`](../packages/react) | React 18+ (Next.js safe) | `<WolkenEditor>` | `value` / `onChange`, ref handle | [`examples/react-demo`](../examples/react-demo) |
+| [`@rautkunal00/rich-text-editor-vue`](../packages/vue) | Vue 3.3+ (Nuxt safe) | `<WolkenEditor>` | `v-model`, exposed API | [`examples/vue-demo`](../examples/vue-demo) |
+| [`@rautkunal00/rich-text-editor-angular`](../packages/angular) | Angular 14+ | `<rich-text-editor-ng>` (standalone) | `ControlValueAccessor` (`formControlName`, `ngModel`) | [`examples/angular14-demo`](../examples/angular14-demo) |
 
 Shared behavior:
 
@@ -42,7 +42,7 @@ The sections below show how to use the raw custom element directly, without a wr
 
 Install via npm:
 ```bash
-npm install rich-text-editor
+npm install @rautkunal00/rich-text-editor
 ```
 ---
 

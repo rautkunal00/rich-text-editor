@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
-import { RichTextEditorComponent } from 'rich-text-editor-angular';
+import { RichTextEditorComponent } from '@rautkunal00/rich-text-editor-angular';
 
 import { AppComponent } from './app.component';
 

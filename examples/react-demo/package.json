@@ -12,8 +12,8 @@
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "rich-text-editor": "file:../..",
-    "rich-text-editor-react": "file:../../packages/react"
+    "@rautkunal00/rich-text-editor": "file:../..",
+    "@rautkunal00/rich-text-editor-react": "file:../../packages/react"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

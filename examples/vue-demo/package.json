@@ -11,8 +11,8 @@
   },
   "dependencies": {
     "vue": "^3.5.0",
-    "rich-text-editor": "file:../..",
-    "rich-text-editor-vue": "file:../../packages/vue"
+    "@rautkunal00/rich-text-editor": "file:../..",
+    "@rautkunal00/rich-text-editor-vue": "file:../../packages/vue"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.0",
