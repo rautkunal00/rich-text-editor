@@ -1,6 +1,6 @@
 {
   "name": "rich-text-editor-react",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "React wrapper (props, events, ref API, controlled value) around the <rich-text-editor> custom element. All editor behavior lives in the core package.",
   "type": "module",
   "main": "./dist/index.js",
@@ -23,7 +23,7 @@
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18",
-    "@rautkunal00/rich-text-editor": ">=1.0.0"
+    "@rautkunal00/rich-text-editor": ">=1.1.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
