@@ -92,7 +92,7 @@ The toolbar organizes 46 editing controls into 7 functional clusters separated b
 | :--- | :--- | :--- | :--- |
 | `undo-btn` | Button | `undo` (counter-clockwise arrow SVG) | `editor.chain().focus().undo().run()` |
 | `redo-btn` | Button | `redo` (clockwise arrow SVG) | `editor.chain().focus().redo().run()` |
-| `format-painter-btn` | Button | `format-painter` (paint roller SVG) | Copies formatting marks and applies them to next selection. Without a selection it shows a non-blocking hint below the button (`.wolken-toolbar-hint`, `role="status"`, 2.5 s; `shared/toolbarHint.ts`) instead of a browser alert |
+| `format-painter-btn` | Button | `format-painter` (paint roller SVG) | Copies formatting marks and applies them to next selection. Without a selection it shows a non-blocking hint below the button (`.rte-toolbar-hint`, `role="status"`, 2.5 s; `shared/toolbarHint.ts`) instead of a browser alert |
 | `clear-formatting-btn` | Button | `clear-formatting` (Tx with slash SVG) | Clears all marks and inline formatting |
 | `ai-ask-btn` | Button | `ai-ask` (sparkles + Ask AI pill SVG) | Opens Ask AI dialog with preset prompts, custom instructions, and diff preview (supports custom `onAiAsk` hook or built-in fallback) |
 
@@ -119,7 +119,7 @@ The toolbar organizes 46 editing controls into 7 functional clusters separated b
 | `highlight-color-btn` | Palette | `highlight-color` (highlighter marker SVG) | Opens color palette with highlight tones to apply background highlight mark |
 
 #### Floating Quick Actions Bar (Text Selection Bubble Menu)
-Whenever text is highlighted in the editor, a sleek, floating Quick Actions bar (`.wolken-quick-actions-bar`) automatically appears directly above (or below when near the top boundary) the selected text range:
+Whenever text is highlighted in the editor, a sleek, floating Quick Actions bar (`.rte-quick-actions-bar`) automatically appears directly above (or below when near the top boundary) the selected text range:
 - **Style Dropdown**: Instant switching between Normal text, Heading 1 (`H1`), Heading 2 (`H2`), Heading 3 (`H3`), and Blockquote.
 - **Formatting Actions**: Bold (`Ctrl+B`), Italic (`Ctrl+I`), Underline (`Ctrl+U`), Strikethrough, and Inline Code.
 - **Link & Highlight**: One-click Link insertion/editing modal or unlinking, and Highlight text color toggle.
@@ -142,8 +142,8 @@ Whenever text is highlighted in the editor, a sleek, floating Quick Actions bar 
 ### 2.5 Group 5: Lists & Structural Blocks
 | ID | Type | Options / Icon | Description |
 | :--- | :--- | :--- | :--- |
-| `bullet-list-btn` / `bullet-list-arrow-btn` | Split button (`listpicker`) | `bullet-list` + `chevron-down` | Main part toggles a bullet list (shows `.active` inside one). Arrow opens `.wolken-list-style-dropdown.bullet`, a 4-tile picker (Default, Disc, Circle, Square) below the button; the current style tile is highlighted. Closes on pick, outside click or Escape |
-| `ordered-list-btn` / `ordered-list-arrow-btn` | Split button (`listpicker`) | `ordered-list` + `chevron-down` | Main part toggles a numbered list. Arrow opens `.wolken-list-style-dropdown.ordered`, a 3×2 tile picker (1. a. α. / i. A. I.); the current style tile is highlighted |
+| `bullet-list-btn` / `bullet-list-arrow-btn` | Split button (`listpicker`) | `bullet-list` + `chevron-down` | Main part toggles a bullet list (shows `.active` inside one). Arrow opens `.rte-list-style-dropdown.bullet`, a 4-tile picker (Default, Disc, Circle, Square) below the button; the current style tile is highlighted. Closes on pick, outside click or Escape |
+| `ordered-list-btn` / `ordered-list-arrow-btn` | Split button (`listpicker`) | `ordered-list` + `chevron-down` | Main part toggles a numbered list. Arrow opens `.rte-list-style-dropdown.ordered`, a 3×2 tile picker (1. a. α. / i. A. I.); the current style tile is highlighted |
 | `checklist-btn` | Button | `checklist` (checkbox SVG) | Inserts or toggles interactive task list with checkboxes |
 | `blockquote-btn` | Button | `blockquote` (quote SVG) | Toggles blockquote (`<blockquote>`) |
 | `code-block-btn` | Button | `code-block` ('{ }' block SVG) | Toggles syntax-highlighted code block (`pre code`) |
@@ -163,7 +163,7 @@ Whenever text is highlighted in the editor, a sleek, floating Quick Actions bar 
 | `insert-datetime-btn` | Button | `insert-datetime` (calendar SVG) | Inserts formatted current date and time string |
 
 #### Floating Contextual Table Toolbar
-To keep the main toolbar uncluttered and clean, only the **Insert Table** button is displayed in the top toolbar. All contextual table operations are exclusively housed in the floating contextual toolbar that automatically appears anchored directly below the active table when the cursor enters or clicks any table cell (`.wolken-floating-table-toolbar`):
+To keep the main toolbar uncluttered and clean, only the **Insert Table** button is displayed in the top toolbar. All contextual table operations are exclusively housed in the floating contextual toolbar that automatically appears anchored directly below the active table when the cursor enters or clicks any table cell (`.rte-floating-table-toolbar`):
 - **Row Controls**: Add Row Above, Add Row Below, Delete Row.
 - **Column Controls**: Add Column Left, Add Column Right, Delete Column.
 - **Cell Controls**: Merge Cells (dynamically enabled when multiple cells are selected), Split Cell, Toggle Header Row, Toggle Header Column.
@@ -173,7 +173,7 @@ To keep the main toolbar uncluttered and clean, only the **Insert Table** button
 #### Floating Link Bubble Popup
 When any link inside the editor is clicked:
 - Standard clicks do NOT redirect or reload the editor.
-- A floating contextual bubble `.wolken-link-bubble-popup` appears adjacent to the link with URL preview, Edit button, Copy button, Open button, and Unlink button.
+- A floating contextual bubble `.rte-link-bubble-popup` appears adjacent to the link with URL preview, Edit button, Copy button, Open button, and Unlink button.
 - **Ctrl+Click** (or `Cmd+Click` on Mac): Directly follows the link in a new browser tab.
 - **Double-Click**: Directly opens the full Edit Link modal.
 
@@ -201,10 +201,10 @@ Fullscreen is an overlay inside the browser tab; the browser does not enter nati
 All modal dialogs and floating popups adhere to a centralized, beautiful design system built via `createModal` (`src/editor/shared/modal.ts`) and managed by the `PopupExtension` (`src/editor/extensions/popup.ts`).
 
 ### 3.1 Design System Specifications
-- **Modal Elevation & Container** (`.wolken-modal-card`): Clean white card (`#ffffff`), `10px` border radius, subtle dual-layer box shadow (`0 10px 25px -5px rgba(15, 23, 42, 0.12)`), bounded by `#e2e8f0` border, with a 150ms ease-out scale/fade entrance animation.
-- **Header & Title** (`.wolken-modal-header`, `.wolken-modal-title`, `.wolken-modal-close`): Standardized 14px semi-bold title (`#0f172a`), integrated SVG close button with smooth `#f1f5f9` hover feedback.
-- **Form Fields & Inputs** (`.wolken-modal-field`, `.wolken-modal-label`, `.wolken-modal-input`, `.wolken-modal-select`, `.wolken-modal-textarea`): Uniform `#cbd5e1` borders with blue `#2563eb` focus rings, clear labels, helper hints (`.wolken-modal-hint`), and error alerts (`.wolken-modal-error`).
-- **Footer Actions** (`.wolken-modal-actions`, `.wolken-btn-primary`, `.wolken-btn-secondary`, `.wolken-btn-danger`): Dedicated `#f8fafc` action bar with standardized Cancel (`wolken-btn-secondary`), Confirm/Apply/Insert (`wolken-btn-primary`), and Delete/Discard (`wolken-btn-danger`) buttons.
+- **Modal Elevation & Container** (`.rte-modal-card`): Clean white card (`#ffffff`), `10px` border radius, subtle dual-layer box shadow (`0 10px 25px -5px rgba(15, 23, 42, 0.12)`), bounded by `#e2e8f0` border, with a 150ms ease-out scale/fade entrance animation.
+- **Header & Title** (`.rte-modal-header`, `.rte-modal-title`, `.rte-modal-close`): Standardized 14px semi-bold title (`#0f172a`), integrated SVG close button with smooth `#f1f5f9` hover feedback.
+- **Form Fields & Inputs** (`.rte-modal-field`, `.rte-modal-label`, `.rte-modal-input`, `.rte-modal-select`, `.rte-modal-textarea`): Uniform `#cbd5e1` borders with blue `#2563eb` focus rings, clear labels, helper hints (`.rte-modal-hint`), and error alerts (`.rte-modal-error`).
+- **Footer Actions** (`.rte-modal-actions`, `.rte-btn-primary`, `.rte-btn-secondary`, `.rte-btn-danger`): Dedicated `#f8fafc` action bar with standardized Cancel (`rte-btn-secondary`), Confirm/Apply/Insert (`rte-btn-primary`), and Delete/Discard (`rte-btn-danger`) buttons.
 - **Backdrop & Centering**: Fixed viewport centering (`position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);`) combined with a frosted backdrop overlay (`background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(1.5px);`). Automatically defaults to viewport centering whenever explicit coordinates are not provided.
 
 ### 3.2 Converted Unified Modals Catalog
@@ -214,7 +214,7 @@ Every popup in the editor is integrated into this unified architecture:
 3. **Anchor Bookmark Modal** (`src/editor/menu/addAnchorId.ts`): Anchor ID input with regex validation, hint guide, and error messaging.
 4. **Find & Replace Modal** (`src/editor/menu/setupSearchReplace.ts`): Unified search and replacement inputs, match case and whole word toggles, real-time match counter, previous/next navigation, and single or batch replacement.
 5. **Table Grid Selector & Properties Modals** (`src/editor/menu/tables.ts`):
-   - Table Grid Picker: 10×8 interactive cell grid with dimensions preview badge, rendered as a lightweight dropdown (`.wolken-table-grid-dropdown`) below the Insert Table button rather than a modal.
+   - Table Grid Picker: 10×8 interactive cell grid with dimensions preview badge, rendered as a lightweight dropdown (`.rte-table-grid-dropdown`) below the Insert Table button rather than a modal.
    - Table Properties: width (default `100%`), alignment, background color, border color and border width (applied to every cell). Cell spacing was removed: borders always collapse.
    - Cell Properties: Horizontal alignment, vertical alignment, cell width, background color, border width, and border color.
 6. **Insert Emoji & Symbol Modal** (`src/editor/menu/addEmojisAndCharacters.ts`): Segmented pill tabs (`Emoji`, `Symbols`, `Math`) with 48 interactive items and one-click insertion.

@@ -1,4 +1,4 @@
-﻿import { Node, ResizableNodeView } from '@tiptap/core';
+import { Node, ResizableNodeView } from '@tiptap/core';
 
 export type VideoKind = 'iframe' | 'file';
 
@@ -179,11 +179,11 @@ export function createVideoCard(doc: Document, src: string, play: () => void): H
   const youtube = YOUTUBE_EMBED.exec(src)?.[1] ?? null;
   const provider = youtube ? 'YouTube' : 'Vimeo';
   const card = doc.createElement('div');
-  card.className = 'wolken-video-card';
+  card.className = 'rte-video-card';
   card.setAttribute('data-provider', provider.toLowerCase());
   if (youtube) {
     const thumb = doc.createElement('img');
-    thumb.className = 'wolken-video-thumb';
+    thumb.className = 'rte-video-thumb';
     thumb.src = `https://i.ytimg.com/vi/${youtube}/hqdefault.jpg`;
     thumb.alt = '';
     thumb.draggable = false;
@@ -193,12 +193,12 @@ export function createVideoCard(doc: Document, src: string, play: () => void): H
   }
   const button = doc.createElement('button');
   button.type = 'button';
-  button.className = 'wolken-video-play';
+  button.className = 'rte-video-play';
   button.title = `Play video (${provider})`;
   button.setAttribute('aria-label', button.title);
   // CSS triangle, not an <svg>: the document DOM is checked to contain no SVG at all (tests/editor.test.ts).
   const icon = doc.createElement('span');
-  icon.className = 'wolken-video-play-icon';
+  icon.className = 'rte-video-play-icon';
   icon.setAttribute('aria-hidden', 'true');
   button.appendChild(icon);
   button.addEventListener('mousedown', (event) => event.stopPropagation());
@@ -209,7 +209,7 @@ export function createVideoCard(doc: Document, src: string, play: () => void): H
   });
   card.appendChild(button);
   const label = doc.createElement('span');
-  label.className = 'wolken-video-provider';
+  label.className = 'RTE-video-provider';
   label.textContent = provider;
   card.appendChild(label);
   return card;
@@ -246,7 +246,7 @@ function createEditorMedia(kind: VideoKind, src: string): { element: HTMLElement
   // The node and its attributes do not change on play, so this is not an edit (no undo step, no onUpdate).
   const card = createVideoCard(document, src, () => card.replaceWith(createPlayerIframe(document, src, true)));
   box.appendChild(card);
-  return { element: box, playButton: card.querySelector('.wolken-video-play') };
+  return { element: box, playButton: card.querySelector('.rte-video-play') };
 }
 
 export const Video = Node.create({

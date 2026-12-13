@@ -26,7 +26,7 @@ flowchart TD
 
     subgraph Shadow["Open ShadowRoot (one per editor)"]
         Sheets["adoptedStyleSheets: editor CSS + Ace CSS (shared, parsed once) + cssFiles links"]
-        subgraph Root[".wolken-root (all: initial, contain: layout): the editor viewport"]
+        subgraph Root[".rte-root (all: initial, contain: layout): the editor viewport"]
             subgraph EditorCore[".editor-container: Tiptap v3 Core (src/editor/)"]
                 TiptapInst["Tiptap Editor Instance"]
                 PMSchema["ProseMirror Schema & Document Model"]
@@ -86,19 +86,19 @@ Host applications often have opinionated global CSS (Tailwind, Bootstrap, Materi
 ```html
 <rich-text-editor>                 <!-- the element; page-level border/focus-ring stylesheet -->
   #shadow-root (open)
-    <div class="wolken-root" tabindex="-1"> <!-- all: initial; direction: ltr; contain: layout -->
+    <div class="rte-root" tabindex="-1"> <!-- all: initial; direction: ltr; contain: layout -->
       <div class="editor-container">        <!-- toolbar, .tiptap-editor, footer, dialogs and popups -->
 ```
 
 1. **Open shadow root**: page CSS cannot select anything inside it, and editor CSS cannot reach the page. IDs (`#bold-btn`, `#word-count`, …) are scoped per shadow root, so every editor has its own. Internals are reachable for debugging and tests through `element.shadowRoot`; there are no `::part()` styling hooks (decision: fully closed).
-2. **`.wolken-root` replaces the frame document**: `all: initial` (plus `direction`/`unicode-bidi`, which `all` does not cover) starts every property from its initial value, as a separate frame document did. `rem` units were replaced with `px`.
-3. **Editor viewport**: `.wolken-root` has `contain: layout`, which makes it the containing block of the editor's `position: fixed` UI. Dialogs, dropdowns and overlays are therefore placed and clipped inside the editor box exactly as inside the frame viewport. The frame's `vw`/`vh` units are emulated with `--wolken-vw`/`--wolken-vh` (1% of the box, kept current by a `ResizeObserver`); code uses `ctx.viewport()` and `ctx.toLocal(rect)` instead of `innerWidth` and frame coordinates.
-4. **Keyboard focus**: `.wolken-root` has `tabindex="-1"`, so a click on non-focusable editor UI (and on buttons in Safari, which does not focus buttons on click) focuses the editor, as it used to focus the frame. Escape and other shortcuts then reach this editor.
+2. **`.rte-root` replaces the frame document**: `all: initial` (plus `direction`/`unicode-bidi`, which `all` does not cover) starts every property from its initial value, as a separate frame document did. `rem` units were replaced with `px`.
+3. **Editor viewport**: `.rte-root` has `contain: layout`, which makes it the containing block of the editor's `position: fixed` UI. Dialogs, dropdowns and overlays are therefore placed and clipped inside the editor box exactly as inside the frame viewport. The frame's `vw`/`vh` units are emulated with `--rte-vw`/`--rte-vh` (1% of the box, kept current by a `ResizeObserver`); code uses `ctx.viewport()` and `ctx.toLocal(rect)` instead of `innerWidth` and frame coordinates.
+4. **Keyboard focus**: `.rte-root` has `tabindex="-1"`, so a click on non-focusable editor UI (and on buttons in Safari, which does not focus buttons on click) focuses the editor, as it used to focus the frame. Escape and other shortcuts then reach this editor.
 5. **Stylesheets**: the compiled editor CSS (`style.css?raw`) and Ace's CSS are constructable stylesheets, parsed once and adopted by every shadow root (`<style>` elements are the fallback). `cssFiles` become `<link>` elements in the shadow root. Fonts declared with `@font-face` inside a shadow root are not applied by Chromium, so after a same-origin `cssFiles` sheet loads, its `@font-face` rules are copied into one page-level constructable stylesheet (`hoistFontFaces` in `dynamicFunctions.ts`); cross-origin font stylesheets belong on the page ([Integration Guide §8](./INTEGRATION_GUIDE.md#8-custom-css-injection-css-files)).
 9. **Video embeds**: YouTube/Vimeo embeds render as click-to-play cards (`createVideoCard` in `extensions/video.ts`, also in the preview); the sandboxed player iframe is created when the user plays the video. Stored HTML keeps the player markup.
 6. **Bundled libraries (no runtime script loading)**: Lucide (only the icons used), the iro colour picker and Ace (HTML mode, Monokai theme, language tools, snippets) are npm dependencies bundled into the build and imported from `src/editor/vendor.ts`; nothing is installed on any window. Lucide renders with the shadow root as `root`. Ace runs in strict-CSP mode (its dynamic loader refuses all loads, its syntax-check worker is off) and its completer popup is parented inside the editor.
 7. **Sizing**: the element is a normal block and grows with its content; there is no height observer.
-8. **Page-level styles**: the only thing added to the page is `#wolken-editor-host-styles` (border, hover colour, a focus ring while focus is inside the editor).
+8. **Page-level styles**: the only thing added to the page is `#rte-editor-host-styles` (border, hover colour, a focus ring while focus is inside the editor).
 
 Shadow DOM isolates CSS, not script: editor and page share one document and one script realm, so the host page's CSP is the script policy (see 5.3).
 
@@ -112,12 +112,12 @@ The custom element dispatches standard bubbling `CustomEvent`s with `composed: t
 - `'error'`: Dispatched when initialization fails, passing `{ error }`.
 - `'fullscreen'`: Dispatched on every fullscreen enter/exit, passing `{ fullscreen: boolean }`. Fullscreen is an in-page overlay (host pinned with `position: fixed`); the Native Fullscreen API is not used.
 
-Editor-wide listeners (outside click, Escape, `#anchor` links) are registered on the editor's shadow root with `ctx.listen()`, so they see only this editor's events and are removed on `destroy()`. Drags (image resize, table width, footer resize, iro, Ace) listen on the page `document`, so a drag continues when the pointer leaves the editor. Floating UI that must follow the editor's size listens for `resize` on `.wolken-root` (fired when the editor box changes size, as the frame window's `resize` was).
+Editor-wide listeners (outside click, Escape, `#anchor` links) are registered on the editor's shadow root with `ctx.listen()`, so they see only this editor's events and are removed on `destroy()`. Drags (image resize, table width, footer resize, iro, Ace) listen on the page `document`, so a drag continues when the pointer leaves the editor. Floating UI that must follow the editor's size listens for `resize` on `.rte-root` (fired when the editor box changes size, as the frame window's `resize` was).
 
 #### 2. In-Page Fullscreen Overlay
 - **Overlay, not browser fullscreen**: the toolbar button calls `ctx.toggleFullscreen()`, which pins the `<rich-text-editor>` element to the page viewport (`position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2147483647`, no border). The Native Fullscreen API is not used, so the browser stays in its normal window and users can switch tabs. Inline styles are restored on exit. A parent element with `transform`, `filter` or `contain` creates a containing block for `fixed` and limits the overlay to that ancestor.
 - **`fullscreen` event**: every enter/exit dispatches a bubbling, composed `CustomEvent('fullscreen', { detail: { fullscreen } })` on the host element.
-- **State sync**: every change calls `ctx.state.fullscreenUi(isFullscreen)`, which toggles `.fullscreen-mode` on `.editor-container` and the button icon, and `.wolken-fullscreen` on `.wolken-root` (fills the element, overriding the `width` option). `.tiptap-editor` flexes to fill the height between toolbar and footer. There is no message channel.
+- **State sync**: every change calls `ctx.state.fullscreenUi(isFullscreen)`, which toggles `.fullscreen-mode` on `.editor-container` and the button icon, and `.rte-fullscreen` on `.rte-root` (fills the element, overriding the `width` option). `.tiptap-editor` flexes to fill the height between toolbar and footer. There is no message channel.
 - **Escape** exits fullscreen.
 ```mermaid
 sequenceDiagram
@@ -134,9 +134,9 @@ sequenceDiagram
 ```
 #### 3. Floating Contextual Toolbars Architecture
 To maintain a clutter-free, minimalist writing experience, secondary operations are decoupled from the static top toolbar into smart floating overlays:
-- **Floating Contextual Table Toolbar (`.wolken-table-floating-toolbar`)**: Automatically detects the cursor's location within any ProseMirror table node and floats adjacent to the active table. It offers 1-click controls for inserting/deleting rows, inserting/deleting columns, cell merging/splitting, opening Table Properties, and deleting the table.
-- **Floating Quick Actions Bar for Text Selection (`.wolken-quick-actions-bar`)**: Automatically appears when a user highlights a span of text in the document. Provides instant access to Style selector (Normal, Heading 1-3, Quote), Bold, Italic, Underline, Strikethrough, Inline Code, Link Modal, Highlight, Ask AI, and Clear Formatting. Its position comes from the DOM range of ProseMirror's selection (`view.domAtPos`); the browser selection inside the shadow root is read with `getComposedRanges` (Chrome, Edge, Firefox, Safari), not `window.getSelection()`.
-- **Floating Link Bubble (`.wolken-link-bubble-popup`)**: Protects against accidental navigation when clicking hyperlinks in the editor. Single click displays a floating bubble with URL preview, Edit link modal button, Copy link to clipboard, Open URL in new tab, and Unlink button. Directly following a link from the editor requires `Ctrl + Click` or `Cmd + Click`.
+- **Floating Contextual Table Toolbar (`.RTE-table-floating-toolbar`)**: Automatically detects the cursor's location within any ProseMirror table node and floats adjacent to the active table. It offers 1-click controls for inserting/deleting rows, inserting/deleting columns, cell merging/splitting, opening Table Properties, and deleting the table.
+- **Floating Quick Actions Bar for Text Selection (`.rte-quick-actions-bar`)**: Automatically appears when a user highlights a span of text in the document. Provides instant access to Style selector (Normal, Heading 1-3, Quote), Bold, Italic, Underline, Strikethrough, Inline Code, Link Modal, Highlight, Ask AI, and Clear Formatting. Its position comes from the DOM range of ProseMirror's selection (`view.domAtPos`); the browser selection inside the shadow root is read with `getComposedRanges` (Chrome, Edge, Firefox, Safari), not `window.getSelection()`.
+- **Floating Link Bubble (`.rte-link-bubble-popup`)**: Protects against accidental navigation when clicking hyperlinks in the editor. Single click displays a floating bubble with URL preview, Edit link modal button, Copy link to clipboard, Open URL in new tab, and Unlink button. Directly following a link from the editor requires `Ctrl + Click` or `Cmd + Click`.
 
 ---
 
@@ -156,7 +156,7 @@ sequenceDiagram
     WC->>Core: initialize() -> coreInit(element, config)
     Core->>SR: attachShadow({ mode: 'open' }) (reused on reconnect), clear it
     Core->>SR: adoptedStyleSheets = [editor CSS, Ace CSS]
-    Core->>SR: .wolken-root + loader + .editor-container (opacity 0)
+    Core->>SR: .rte-root + loader + .editor-container (opacity 0)
     Core->>Core: createContext({ root: shadowRoot, container, viewportElement, ... })
     Core->>TT: createEditor(editorElement, config, ctx) (initial HTML sanitized)
     TT->>TT: Initialize Extensions (getExtensions(config)); bindEditor(ctx, editor)
@@ -191,7 +191,7 @@ interface EditorContext {
   host: HTMLElement;          // the <rich-text-editor> element
   win: Window; doc: Document; // the host page's window and document
   root: Document | ShadowRoot;// the editor's shadow root: getElementById lookups and editor-wide listeners
-  viewportElement: HTMLElement; // .wolken-root, the editor viewport; viewport(), toLocal(rect) use it
+  viewportElement: HTMLElement; // .rte-root, the editor viewport; viewport(), toLocal(rect) use it
   container: HTMLElement;     // editor container
   overlayLayer: HTMLElement;  // parent for popups, bubbles, Ace's completer
   styleRoot: HTMLElement | ShadowRoot; // where editor stylesheets go
@@ -205,7 +205,7 @@ interface EditorContext {
 }
 ```
 
-`src/index.ts` creates one context per element (`createContext`) after building the shadow root and binds it to the Tiptap editor (`bindEditor`, through the `wolkenContextBinding` extension's `onBeforeCreate`). Modules get it with `getContext(editor)` or, from a DOM node, `contextOf(node)`. The element's `destroy()` (also run on removal) destroys the Tiptap editor, then the context, which removes every listener registered through `ctx.listen` and runs the `onDestroy` callbacks (resize observer, fullscreen hook). Rules for new code: [Development & Contributing §4](./DEVELOPMENT_AND_CONTRIBUTING.md).
+`src/index.ts` creates one context per element (`createContext`) after building the shadow root and binds it to the Tiptap editor (`bindEditor`, through the `rteContextBinding` extension's `onBeforeCreate`). Modules get it with `getContext(editor)` or, from a DOM node, `contextOf(node)`. The element's `destroy()` (also run on removal) destroys the Tiptap editor, then the context, which removes every listener registered through `ctx.listen` and runs the `onDestroy` callbacks (resize observer, fullscreen hook). Rules for new code: [Development & Contributing §4](./DEVELOPMENT_AND_CONTRIBUTING.md).
 
 Each editor also gets its own Markdown parser (`new Marked()` in `getExtensions`). `@tiptap/markdown` otherwise registers every editor's tokenizers on the page-wide `marked` instance, which kept every removed editor in memory.
 
@@ -227,14 +227,14 @@ The full plan, acceptance criteria and test results are in [IFRAME_REMOVAL_PLAN.
 | Concern | Before (iframe, up to `cd48930`) | Now (Shadow DOM) |
 | :--- | :--- | :--- |
 | Mount | Same-origin `srcdoc` iframe per editor | Open shadow root per editor; no editor iframe |
-| CSS isolation | Separate document | Shadow encapsulation + `.wolken-root { all: initial; direction: ltr }`; `rem` → `px` |
+| CSS isolation | Separate document | Shadow encapsulation + `.rte-root { all: initial; direction: ltr }`; `rem` → `px` |
 | Per-instance state | `EditorContext` per instance (Phase 1) | Same; `root` is the shadow root |
 | Element lookup | `ctx.root.getElementById` on the frame document | `ctx.root.getElementById` on the shadow root (IDs scoped per editor) |
-| Dialogs / dropdowns | `position: fixed` in the frame viewport | `position: fixed` in `.wolken-root` (`contain: layout`); `--wolken-vw/vh`, `ctx.viewport()`, `ctx.toLocal()` (same placement and clipping) |
+| Dialogs / dropdowns | `position: fixed` in the frame viewport | `position: fixed` in `.rte-root` (`contain: layout`); `--rte-vw/vh`, `ctx.viewport()`, `ctx.toLocal()` (same placement and clipping) |
 | Sizing | ResizeObserver copied content height onto the iframe | Normal block flow |
 | Fullscreen | `iframe.requestFullscreen()` + CSS fallback + `postMessage` state | In-page `position: fixed` overlay on the element + `fullscreen` event; direct calls |
 | Bundled libraries | Installed on the frame window; iro event forwarding; Ace CSS into the frame | Imported directly; Ace CSS adopted by each shadow root; Ace completer inside the editor |
-| Keyboard focus | Any click in the frame made it the keyboard target | `.wolken-root` `tabindex="-1"` (same effect) |
+| Keyboard focus | Any click in the frame made it the keyboard target | `.rte-root` `tabindex="-1"` (same effect) |
 | Security layer | Frame CSP `script-src 'none'` + host CSP | Host CSP only (must forbid inline script); sanitizer/schema checks unchanged |
 | Page CSS hooks | Not possible (separate document) | None: fully closed, no `::part()` |
 | Public API | — | Unchanged |

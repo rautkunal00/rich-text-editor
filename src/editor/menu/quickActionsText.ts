@@ -57,7 +57,7 @@ export function setupQuickActionsText(
   container.style.position = 'relative';
 
   const bar = doc.createElement('div');
-  bar.className = 'wolken-quick-actions-bar';
+  bar.className = 'rte-quick-actions-bar';
 
   const createBtn = (title: string, svg: string, action: () => void, extraClass = '') => {
     const btn = doc.createElement('button');

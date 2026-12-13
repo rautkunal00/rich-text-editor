@@ -19,14 +19,14 @@
     img { border: 3px solid red; }
     a { color: lime; text-decoration: overline; }
     span { font-weight: 900; }
-    .toolbar, .ProseMirror, .wolken-modal-card, .tiptap-popup, .editor-container { background: black; color: white; padding: 40px; }
+    .toolbar, .ProseMirror, .rte-modal-card, .tiptap-popup, .editor-container { background: black; color: white; padding: 40px; }
   </style>
 </head>
 <body>
   <rich-text-editor id="ed" width="800px" height="300px" show-toolbar="true" display-word-count="true" resize="true"></rich-text-editor>
   <!-- Probes: host elements that share class names with editor internals. Editor CSS must not reach them. -->
-  <div id="probe" class="toolbar ProseMirror wolken-modal-card" style="direction: ltr">probe</div>
-  <button id="probe-btn" class="toolbar-button wolken-btn-primary">probe</button>
+  <div id="probe" class="toolbar ProseMirror rte-modal-card" style="direction: ltr">probe</div>
+  <button id="probe-btn" class="toolbar-button rte-btn-primary">probe</button>
   <div id="dynamic"></div>
   <script type="module" src="/tests/e2e/pages/harness.js"></script>
 </body>

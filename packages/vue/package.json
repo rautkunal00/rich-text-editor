@@ -1,6 +1,6 @@
 {
   "name": "@rautkunal00/rich-text-editor-vue",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Vue 3 wrapper (props, v-model, events, exposed API) around the <rich-text-editor> custom element. All editor behavior lives in the core package.",
   "type": "module",
   "main": "./dist/index.js",

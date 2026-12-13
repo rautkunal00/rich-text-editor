@@ -57,7 +57,7 @@ export const PopupExtension = Extension.create<PopupExtensionOptions>({
                             popup.style.top = '50%';
                             popup.style.left = '50%';
                             popup.style.transform = 'translate(-50%, -50%)';
-                            // % of the editor viewport (.wolken-root), which is what vw/vh meant inside the frame.
+                            // % of the editor viewport (.rte-root), which is what vw/vh meant inside the frame.
                             popup.style.maxWidth = '94%';
                             popup.style.maxHeight = '94%';
                             popup.style.overflow = 'visible';

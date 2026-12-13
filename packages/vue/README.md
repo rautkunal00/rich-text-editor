@@ -9,18 +9,18 @@ npm install @rautkunal00/rich-text-editor @rautkunal00/rich-text-editor-vue
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { WolkenEditor, type WolkenEditorExposed } from '@rautkunal00/rich-text-editor-vue';
+import { RichTextEditor, type RichTextEditorExposed } from '@rautkunal00/rich-text-editor-vue';
 
-const editor = ref<WolkenEditorExposed | null>(null);
+const editor = ref<RichTextEditorExposed | null>(null);
 const html = ref('<p>Hello</p>');
 </script>
 
 <template>
-  <WolkenEditor ref="editor" v-model="html" height="300px" display-word-count />
+  <RichTextEditor ref="editor" v-model="html" height="300px" display-word-count />
 </template>
 ```
 
-No `isCustomElement` compiler option is needed: the wrapper creates the custom element itself. The core package is imported on mount, so the component is safe with SSR (Nuxt). To register it globally: `app.use(WolkenEditorPlugin)`.
+No `isCustomElement` compiler option is needed: the wrapper creates the custom element itself. The core package is imported on mount, so the component is safe with SSR (Nuxt). To register it globally: `app.use(RichTextEditorPlugin)`.
 
 ## Props
 
@@ -43,7 +43,7 @@ Props marked "no" are read when the editor is created. To change them, re-create
 
 `update:modelValue` and `change` (content in `format`), `ready` (exposed API), `focus`, `blur`.
 
-## Exposed API (`WolkenEditorExposed`)
+## Exposed API (`RichTextEditorExposed`)
 
 `getValue()`, `getHTML()`, `getMarkdown()`, `getText()`, `setContent(content, { format })`, `enable()`, `disable()` (promises that resolve once the editor is ready) and `getElement()`.
 

@@ -1,4 +1,4 @@
-export { RichTextEditorComponent } from './wolken-editor.component';
+export { RichTextEditorComponent } from './rich-text-editor.component';
 export type {
   AiAskHandler,
   AiAskPayload,

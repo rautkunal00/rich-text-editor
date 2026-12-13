@@ -30,7 +30,7 @@ function createMediaInputPopup(editor: Editor): HTMLDivElement {
   );
 
   const errorDiv = doc.createElement('div');
-  errorDiv.className = 'wolken-modal-error';
+  errorDiv.className = 'rte-modal-error';
   errorDiv.style.display = 'none';
   modal.body.appendChild(errorDiv);
 

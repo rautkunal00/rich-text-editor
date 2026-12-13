@@ -162,10 +162,10 @@ test.describe('toolbar: blocks and layout', () => {
   test('list style pickers', async () => {
     await ed.focusEnd();
     await ed.tool('bullet-list-arrow-btn');
-    await ed.ui.locator('.wolken-list-style-dropdown').getByTitle('Square', { exact: true }).click();
+    await ed.ui.locator('.rte-list-style-dropdown').getByTitle('Square', { exact: true }).click();
     await expectHtml(ed, /<ul style="list-style-type: square">/);
     await ed.tool('ordered-list-arrow-btn');
-    await ed.ui.locator('.wolken-list-style-dropdown').getByTitle('Upper Roman', { exact: true }).click();
+    await ed.ui.locator('.rte-list-style-dropdown').getByTitle('Upper Roman', { exact: true }).click();
     await expectHtml(ed, /<ol[^>]*style="list-style-type: upper-roman"/);
   });
   test('checklist', async () => {
@@ -240,7 +240,7 @@ test.describe('format painter', () => {
     page.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
     await ed.focusEnd();
     await ed.tool('format-painter-btn');
-    const hint = ed.ui.locator('.wolken-toolbar-hint');
+    const hint = ed.ui.locator('.rte-toolbar-hint');
     await expect(hint).toHaveText('Select text to copy formatting from.');
     await expect(hint).toHaveAttribute('role', 'status');
     expect(dialogs).toEqual([]);
@@ -273,7 +273,7 @@ test.describe('links and anchors', () => {
   test('link bubble: preview, edit, unlink', async () => {
     await ed.setContent('<p>hello <a href="https://example.com/">world</a></p>');
     await ed.content.locator('a').click();
-    const bubble = ed.ui.locator('.wolken-link-bubble-popup');
+    const bubble = ed.ui.locator('.rte-link-bubble-popup');
     await expect(bubble).toBeVisible();
     await expect(bubble.locator('.link-url-text')).toContainText('example.com');
     await bubble.locator('.edit-btn').click();
@@ -283,7 +283,7 @@ test.describe('links and anchors', () => {
     await dlg.getByRole('button', { name: 'Update Link' }).click();
     await expectHtml(ed, /href="https:\/\/example\.org\/"/);
     await ed.content.locator('a').click();
-    await ed.ui.locator('.wolken-link-bubble-popup .unlink-btn').click();
+    await ed.ui.locator('.rte-link-bubble-popup .unlink-btn').click();
     await expectHtml(ed, /^<p>hello world<\/p>$/);
   });
   test('link opens only with Ctrl/Cmd+click, in a new tab', async () => {
@@ -295,7 +295,7 @@ test.describe('links and anchors', () => {
     expect(page.url()).toContain('/tests/e2e/pages/single.html');
     // Fixed bug E6: a single click used to open a new tab (duplicate StarterKit Link with openOnClick: true).
     expect(opened, 'single click opens no tab').toHaveLength(0);
-    await expect(ed.ui.locator('.wolken-link-bubble-popup')).toBeVisible();
+    await expect(ed.ui.locator('.rte-link-bubble-popup')).toBeVisible();
     const popupPromise = page.context().waitForEvent('page', { timeout: 5000 });
     await ed.content.locator('a').click({ modifiers: ['ControlOrMeta'] });
     const popup = await popupPromise;
@@ -344,7 +344,7 @@ test.describe('images and media', () => {
     const dlg = ed.dialog('Insert Image');
     await dlg.locator('input[type=url]').fill('javascript:alert(1)');
     await dlg.getByRole('button', { name: 'Insert Image' }).click();
-    await expect(dlg.locator('.wolken-modal-error')).toContainText('Unsupported image URL');
+    await expect(dlg.locator('.rte-modal-error')).toContainText('Unsupported image URL');
   });
   test('image resize handle changes width; double-click opens Edit Image', async () => {
     await ed.setContent(`<p><img src="${PNG_1PX}" width="100" height="100"></p>`);
@@ -378,7 +378,7 @@ test.describe('images and media', () => {
     const dlg = ed.dialog('Insert Media');
     await dlg.locator('input').fill('https://example.com/page.html');
     await dlg.getByRole('button', { name: 'Insert Media' }).click();
-    await expect(dlg.locator('.wolken-modal-error').last()).toContainText('Unsupported media URL');
+    await expect(dlg.locator('.rte-modal-error').last()).toContainText('Unsupported media URL');
   });
 });
 
@@ -386,7 +386,7 @@ test.describe('tables', () => {
   async function insertTable(rows: number, cols: number) {
     await ed.focusEnd();
     await ed.tool('insert-table-btn');
-    const grid = ed.ui.locator('.wolken-table-grid-dropdown');
+    const grid = ed.ui.locator('.rte-table-grid-dropdown');
     await expect(grid).toBeVisible();
     await grid.locator('div > div').nth((rows - 1) * 10 + (cols - 1)).click();
     await expect(grid).toHaveCount(0);
@@ -404,7 +404,7 @@ test.describe('tables', () => {
   test('floating table toolbar: rows, columns, header, delete', async () => {
     await insertTable(2, 2);
     await ed.content.locator('td').first().click();
-    const tb = ed.ui.locator('.wolken-floating-table-toolbar');
+    const tb = ed.ui.locator('.rte-floating-table-toolbar');
     await expect(tb).toBeVisible();
     await tb.getByTitle('Add row below').click();
     expect(await count()).toEqual([3, 2]);
@@ -420,7 +420,7 @@ test.describe('tables', () => {
   test('table properties dialog', async () => {
     await insertTable(2, 2);
     await ed.content.locator('td').first().click();
-    await ed.ui.locator('.wolken-floating-table-toolbar').getByTitle('Table properties').click();
+    await ed.ui.locator('.rte-floating-table-toolbar').getByTitle('Table properties').click();
     const dlg = ed.dialog('Table Properties');
     await dlg.locator('input[placeholder="#ffffff or lightgray"]').fill('#ffeeee');
     await dlg.getByRole('button', { name: 'Apply Properties' }).click();
@@ -429,7 +429,7 @@ test.describe('tables', () => {
   test('cell properties dialog', async () => {
     await insertTable(2, 2);
     await ed.content.locator('td').first().click();
-    await ed.ui.locator('.wolken-floating-table-toolbar').getByTitle('Cell properties').click();
+    await ed.ui.locator('.rte-floating-table-toolbar').getByTitle('Cell properties').click();
     const dlg = ed.dialog('Cell Properties');
     await dlg.locator('input[placeholder="#ffffff or lightblue"]').fill('#eeeeff');
     await dlg.getByRole('button', { name: 'Apply Properties' }).click();
@@ -537,7 +537,7 @@ test.describe('tools', () => {
     await page.keyboard.press('Escape');
     await expect(ed.ui.locator('.tiptap-popup')).toHaveCount(0);
     await ed.tool('add-link-btn');
-    await ed.dialog('Insert Link').locator('.wolken-modal-close').click();
+    await ed.dialog('Insert Link').locator('.rte-modal-close').click();
     await expect(ed.ui.locator('.tiptap-popup')).toHaveCount(0);
     await ed.tool('media-upload-btn');
     await expect(ed.dialog('Insert Media')).toBeVisible();
@@ -555,10 +555,10 @@ test.describe('video embeds (click-to-play, IFRAME_REMOVAL_PLAN §14)', () => {
     await ed.setContent(YT);
     const before = await ed.html();
     expect(before).toMatch(/<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/dQw4w9WgXcQ"/);
-    const card = ed.content.locator('.wolken-video-card');
+    const card = ed.content.locator('.rte-video-card');
     await expect(card).toBeVisible();
-    await expect(card.locator('img.wolken-video-thumb')).toHaveAttribute('src', 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
-    await expect(card.locator('.wolken-video-provider')).toHaveText('YouTube');
+    await expect(card.locator('img.rte-video-thumb')).toHaveAttribute('src', 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg');
+    await expect(card.locator('.RTE-video-provider')).toHaveText('YouTube');
     expect(await frames()).toEqual([]);
     await ed.clearEvents();
     await card.getByRole('button', { name: 'Play video (YouTube)' }).click();
@@ -580,8 +580,8 @@ test.describe('video embeds (click-to-play, IFRAME_REMOVAL_PLAN §14)', () => {
   });
   test('Vimeo: neutral card without thumbnail', async () => {
     await ed.setContent('<p><iframe src="https://player.vimeo.com/video/76979871"></iframe></p>');
-    const card = ed.content.locator('.wolken-video-card');
-    await expect(card.locator('.wolken-video-provider')).toHaveText('Vimeo');
+    const card = ed.content.locator('.rte-video-card');
+    await expect(card.locator('.RTE-video-provider')).toHaveText('Vimeo');
     await expect(card.locator('img')).toHaveCount(0);
     expect(await frames()).toEqual([]);
     await card.getByRole('button', { name: 'Play video (Vimeo)' }).click();
@@ -591,7 +591,7 @@ test.describe('video embeds (click-to-play, IFRAME_REMOVAL_PLAN §14)', () => {
     await ed.setContent(YT);
     await ed.tool('preview-btn');
     const preview = ed.ui.locator('#preview-content');
-    await expect(preview.locator('.wolken-video-card')).toBeVisible();
+    await expect(preview.locator('.rte-video-card')).toBeVisible();
     expect(await preview.locator('iframe').count()).toBe(0);
     await preview.getByRole('button', { name: 'Play video (YouTube)' }).click();
     await expect(preview.locator('iframe[sandbox]')).toHaveCount(1);
@@ -608,23 +608,23 @@ test.describe('css-files', () => {
       const p = root.querySelector('.ProseMirror p')!;
       // The font rule applies when the sheet is parsed; hoisting runs on the link's load event (a task later).
       const pageRules = () => Array.from(document.adoptedStyleSheets).flatMap((s) => Array.from(s.cssRules).map((r) => r.cssText));
-      for (let i = 0; i < 60 && !(/WolkenTestFont/.test(getComputedStyle(p).fontFamily) && pageRules().some((t) => t.includes('WolkenTestFont'))); i++) {
+      for (let i = 0; i < 60 && !(/RteTestFont/.test(getComputedStyle(p).fontFamily) && pageRules().some((t) => t.includes('RteTestFont'))); i++) {
         await new Promise((r) => setTimeout(r, 50));
       }
       const hoisted = pageRules();
       const out = {
         editorFont: getComputedStyle(p).fontFamily,
-        pageHasFontFace: hoisted.some((t) => t.startsWith('@font-face') && t.includes('WolkenTestFont')),
+        pageHasFontFace: hoisted.some((t) => t.startsWith('@font-face') && t.includes('RteTestFont')),
         pageHasOtherRules: hoisted.some((t) => t.includes('.ProseMirror')),
         pageParagraphFont: getComputedStyle(document.body.appendChild(document.createElement('p'))).fontFamily,
       };
       H.destroy('fonts');
       return out;
     });
-    expect(result.editorFont).toContain('WolkenTestFont');
+    expect(result.editorFont).toContain('RteTestFont');
     expect(result.pageHasFontFace).toBe(true);
     expect(result.pageHasOtherRules).toBe(false);
-    expect(result.pageParagraphFont).not.toContain('WolkenTestFont');
+    expect(result.pageParagraphFont).not.toContain('RteTestFont');
   });
 });
 test.describe('floating UI', () => {
@@ -640,7 +640,7 @@ test.describe('floating UI', () => {
   test('quick actions bar appears on selection and applies bold', async () => {
     const r = await ed.find('hello');
     await ed.dragSelect(r.from, r.to);
-    const bar = ed.ui.locator('.wolken-quick-actions-bar');
+    const bar = ed.ui.locator('.rte-quick-actions-bar');
     await expect(bar).toBeVisible();
     await bar.getByTitle('Bold (Ctrl+B)').click();
     await expectHtml(ed, /<strong>hello<\/strong> world/);
@@ -650,7 +650,7 @@ test.describe('floating UI', () => {
   test('quick actions style select applies Quote and headings', async () => {
     const r = await ed.find('hello');
     await ed.dragSelect(r.from, r.to);
-    const bar = ed.ui.locator('.wolken-quick-actions-bar');
+    const bar = ed.ui.locator('.rte-quick-actions-bar');
     await expect(bar).toBeVisible();
     await bar.locator('.quick-style-select').selectOption('quote');
     await expectHtml(ed, /<blockquote[^>]*><p>hello world<\/p><\/blockquote>/);

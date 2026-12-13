@@ -16,7 +16,7 @@ import type { EditorOptions } from '../globalInterface';
  *  - long-lived listeners and observers go through `ctx.listen` / `ctx.observe`, so `destroy()` frees them.
  *
  * `root` is the editor's open shadow root, `container` its `.editor-container` (the former frame <body>),
- * `viewportElement` the `.wolken-root` wrapper (the former frame viewport), `win`/`doc` the host page's.
+ * `viewportElement` the `.rte-root` wrapper (the former frame viewport), `win`/`doc` the host page's.
  */
 export interface InstanceState {
   /** colorPicker.ts: the open colour palette of this editor. */
@@ -61,7 +61,7 @@ export interface EditorContext {
   styleRoot: HTMLElement | ShadowRoot;
   /**
    * The editor's "viewport": the element that is the containing block of the editor's `position: fixed` and
-   * `position: absolute` UI (`.wolken-root`, `contain: layout`). It plays the role the iframe's viewport had, and
+   * `position: absolute` UI (`.rte-root`, `contain: layout`). It plays the role the iframe's viewport had, and
    * fires a (non-bubbling) `resize` event when the editor box changes size, as the frame window did.
    */
   viewportElement: HTMLElement;

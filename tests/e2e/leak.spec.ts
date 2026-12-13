@@ -26,7 +26,7 @@ test('create, use and remove editors without growth in listeners, nodes or docum
   const executable = (BROWSERS[info.project.name] ?? []).find((p) => p && existsSync(p));
   test.skip(!executable, 'needs Chrome or Edge (DevTools protocol)');
   test.setTimeout(180_000);
-  const profile = mkdtempSync(join(tmpdir(), 'wolken-leak-'));
+  const profile = mkdtempSync(join(tmpdir(), 'rte-leak-'));
   let browser: ChildProcess | undefined;
   let ws: WebSocket | undefined;
   try {

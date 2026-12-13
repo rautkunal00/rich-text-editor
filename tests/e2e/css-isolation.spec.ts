@@ -27,9 +27,9 @@ const TARGETS: Record<string, string> = {
   link: '.ProseMirror a',
   image: '.ProseMirror img',
   footer: '#word-count',
-  dialog: '.tiptap-popup .wolken-modal-card',
+  dialog: '.tiptap-popup .rte-modal-card',
   dialogInput: '.tiptap-popup input',
-  dialogButton: '.tiptap-popup .wolken-btn-primary',
+  dialogButton: '.tiptap-popup .rte-btn-primary',
 };
 
 const DOC = '<h2>Heading</h2><p>Text <a href="https://example.com">link</a> <span style="color: rgb(0, 0, 255)">blue</span></p>'

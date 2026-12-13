@@ -8,7 +8,7 @@ This document provides an exhaustive catalog of all built-in features, tools, ex
 
 | Category | Feature | Options / Sub-features | Toolbar Trigger | Underlying Tech / Extension |
 | :--- | :--- | :--- | :--- | :--- |
-| **Encapsulation** | Shadow DOM Isolation | Complete host CSS isolation per editor; independent editors on one page | Automatic | Open shadow root, `.wolken-root` (`all: initial`, `contain: layout`) |
+| **Encapsulation** | Shadow DOM Isolation | Complete host CSS isolation per editor; independent editors on one page | Automatic | Open shadow root, `.rte-root` (`all: initial`, `contain: layout`) |
 | **Encapsulation** | Web Component | Custom element `<rich-text-editor>` | Automatic | Custom Elements v1 API |
 | **Encapsulation** | Height Auto-fit | The element grows with its content | Automatic | Normal block layout |
 | **Encapsulation** | Drag-to-Resize | Vertical manual height resize handle | Footer icon | Pointer/Mouse drag handler |
@@ -21,7 +21,7 @@ This document provides an exhaustive catalog of all built-in features, tools, ex
 | **Formatting** | Subscript / Superscript | Subscript (`<sub>`) & Superscript (`<sup>`) | `subscript`, `superscript` | `@tiptap/extension-subscript/superscript` |
 | **Formatting** | Inline Code | Monospace code snippet (`<code>`) | `toggle-code` (`</>`) | `StarterKit` Code |
 | **Formatting** | Clear Formatting | Strips all formatting from selection | `clear-formatting` (`Tx`) | `clearFormatting.ts` |
-| **Formatting** | Quick Actions Bar | Floating text selection bar (style, bold, italic, underline, strike, code, link, highlight, AI, clear) | Text Selection | `.wolken-quick-actions-bar` |
+| **Formatting** | Quick Actions Bar | Floating text selection bar (style, bold, italic, underline, strike, code, link, highlight, AI, clear) | Text Selection | `.rte-quick-actions-bar` |
 | **Formatting** | Smart Reset on Enter | Resets formatting on Enter in paragraphs | Keyboard `Enter` | `ClearMarksOnEnter` keymap |
 | **Typography** | Headings | Paragraph, Heading 1 to 6 | `Headings` dropdown | `AlignedHeading` node (synced) |
 | **Typography** | Font Size | 12px default; 14px, 16px, 18px, 20px, 24px, 28px, 32px | `Font Size` dropdown | TextStyleKit `fontSize` (`textStyle` mark) |
@@ -42,7 +42,7 @@ This document provides an exhaustive catalog of all built-in features, tools, ex
 | **Blocks** | Blockquote | Styled block quotation (`<blockquote>`), toolbar button, quick-actions "Quote", `> ` input rule | `quote` button | `AlignedBlockquote` (extends Tiptap Blockquote) |
 | **Markdown** | Markdown Support | Shortcuts, Markdown paste, lossless block fallback, format="markdown" | Keyboard / API | `@tiptap/markdown`, `MarkdownPaste`, `createMarkdownDocument()` |
 | **Tables** | Interactive Grid | Hover drag-to-size grid (up to 8x10) | `table` button | Grid dropdown below button + `TableWithAttrs` |
-| **Tables** | Floating Contextual Toolbar | Floating bar anchored to table with row/col/cell/prop actions | Contextual Selection | `.wolken-floating-table-toolbar` |
+| **Tables** | Floating Contextual Toolbar | Floating bar anchored to table with row/col/cell/prop actions | Contextual Selection | `.rte-floating-table-toolbar` |
 | **Tables** | Add / Delete Rows | Add row before/after, delete selected row | Floating Table Bar | Table Kit commands |
 | **Tables** | Add / Delete Columns | Add col before/after, delete selected column | Floating Table Bar | Table Kit commands |
 | **Tables** | Merge / Split Cells | Merge selected cells, split merged cell | Floating Table Bar | Table Kit commands |
@@ -80,7 +80,7 @@ This document provides an exhaustive catalog of all built-in features, tools, ex
 ## 1. Core Architecture & Isolation Features
 
 ### 1.1 Shadow DOM Encapsulation
-- Each `<rich-text-editor>` renders into its own open shadow root (`element.shadowRoot`). The editor UI sits in a `.wolken-root` wrapper with `all: initial`, so nothing inherited from the page (font, colour, direction, …) reaches it.
+- Each `<rich-text-editor>` renders into its own open shadow root (`element.shadowRoot`). The editor UI sits in a `.rte-root` wrapper with `all: initial`, so nothing inherited from the page (font, colour, direction, …) reaches it.
 - Several editors on one page are independent: IDs, dialogs, dropdowns, find & replace terms and the format painter are per editor.
 - Prevents CSS leakage: styles from the host application (e.g. Tailwind, Bootstrap resets) never distort editor typography or toolbar buttons.
 - Styles from the editor (`style.css`) never leak into the host application.
@@ -238,7 +238,7 @@ The **Add Media** button accepts any URL and automatically routes it to the appr
 ### 8.1 Hyperlink System & Floating Link Popup
 - **Click Protection**: Clicking a link in the editor does NOT trigger page redirection or break the editing session.
 - **Ctrl+Click Redirection**: Holding `Ctrl` (or `Cmd` on Mac) while clicking a link safely follows the link, opening it in a new browser tab (never a separate popup window).
-- **Floating Link Bubble Popup**: Clicking any link in the editor displays a floating bubble `.wolken-link-bubble-popup` anchored directly to the link, offering:
+- **Floating Link Bubble Popup**: Clicking any link in the editor displays a floating bubble `.rte-link-bubble-popup` anchored directly to the link, offering:
   - Clickable URL preview.
   - **Edit**: Opens the pre-populated Edit Link modal.
   - **Copy**: Copies the target URL to clipboard with confirmation indicator.

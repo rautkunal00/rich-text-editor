@@ -3,11 +3,11 @@ $background-color: #f9f9f9;
 $active-color: #000;
 $hover-color: #444;
 // Shadow root mount (docs/IFRAME_REMOVAL_PLAN.md §4.3, §5.2, §5.3). The host element replaces the iframe and
-// .wolken-root replaces the frame's <html>/viewport; .editor-container keeps the role of the frame's <body>.
+// .rte-root replaces the frame's <html>/viewport; .editor-container keeps the role of the frame's <body>.
 :host {
     display: block;
 }
-.wolken-root {
+.rte-root {
     // Nothing inherited from the host page reaches the editor (font, colour, direction, letter spacing, …):
     // every property starts from its initial value, as it did in the separate frame document.
     all: initial;
@@ -17,14 +17,14 @@ $hover-color: #444;
     display: block;
     position: relative;
     // Containing block for the editor's position: fixed UI (dialogs, dropdowns, overlays), so they are placed
-    // and clipped inside the editor box exactly as inside the frame viewport. --wolken-vw/--wolken-vh (1% of
+    // and clipped inside the editor box exactly as inside the frame viewport. --rte-vw/--rte-vh (1% of
     // this box, set by src/index.ts) replace the frame's vw/vh units.
     contain: layout;
     // Focusable only to receive keyboard events like the frame did (tabindex -1, not in the tab order).
     outline: none;
     // Fullscreen (native or CSS fallback): fill the host, overriding the `width` option, as the fullscreen
     // iframe did.
-    &.wolken-fullscreen {
+    &.rte-fullscreen {
         width: 100% !important;
         height: 100% !important;
     }
@@ -52,8 +52,8 @@ $hover-color: #444;
     margin: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
-    height: calc(100 * var(--wolken-vh, 1vh)) !important;
-    width: calc(100 * var(--wolken-vw, 1vw)) !important;
+    height: calc(100 * var(--rte-vh, 1vh)) !important;
+    width: calc(100 * var(--rte-vw, 1vw)) !important;
 }
 
 .editor-container {
@@ -71,9 +71,9 @@ $hover-color: #444;
         left: 0 !important;
         right: 0 !important;
         bottom: 0 !important;
-        height: calc(100 * var(--wolken-vh, 1vh)) !important;
-        width: calc(100 * var(--wolken-vw, 1vw)) !important;
-        max-height: calc(100 * var(--wolken-vh, 1vh)) !important;
+        height: calc(100 * var(--rte-vh, 1vh)) !important;
+        width: calc(100 * var(--rte-vw, 1vw)) !important;
+        max-height: calc(100 * var(--rte-vh, 1vh)) !important;
         margin: 0 !important;
         padding: 0 !important;
         border-radius: 0 !important;
@@ -610,18 +610,18 @@ $hover-color: #444;
         z-index: 9999;
     }
 
-    // Preview dialog: a large .wolken-modal-card (shared header and close button), centered without transform
+    // Preview dialog: a large .rte-modal-card (shared header and close button), centered without transform
     // so the card's scale-in animation doesn't shift it
-    .wolken-modal-card.preview-container {
+    .rte-modal-card.preview-container {
         position: fixed;
-        top: calc(5 * var(--wolken-vh, 1vh));
+        top: calc(5 * var(--rte-vh, 1vh));
         left: 0;
         right: 0;
         margin: 0 auto;
-        width: calc(80 * var(--wolken-vw, 1vw));
-        max-width: calc(calc(100 * var(--wolken-vw, 1vw)) - 32px);
-        height: calc(80 * var(--wolken-vh, 1vh));
-        max-height: calc(calc(100 * var(--wolken-vh, 1vh)) - 40px);
+        width: calc(80 * var(--rte-vw, 1vw));
+        max-width: calc(calc(100 * var(--rte-vw, 1vw)) - 32px);
+        height: calc(80 * var(--rte-vh, 1vh));
+        max-height: calc(calc(100 * var(--rte-vh, 1vh)) - 40px);
         z-index: 10000;
 
         .preview-content {
@@ -828,7 +828,7 @@ $hover-color: #444;
     }
 
     // List style picker dropdown (tile grid)
-    .wolken-list-style-dropdown {
+    .rte-list-style-dropdown {
         position: fixed;
         z-index: 1000;
         display: grid;
@@ -926,7 +926,7 @@ $hover-color: #444;
     }
 
     // Floating contextual table toolbar
-    .wolken-floating-table-toolbar {
+    .rte-floating-table-toolbar {
         position: absolute;
         display: none;
         align-items: center;
@@ -989,7 +989,7 @@ $hover-color: #444;
     }
 
     // Quick Actions Bar for Text Selection (Floating Bubble Toolbar)
-    .wolken-quick-actions-bar {
+    .rte-quick-actions-bar {
         position: absolute;
         display: none;
         align-items: center;
@@ -1087,7 +1087,7 @@ $hover-color: #444;
     }
 
     // Link Floating Bubble Popup
-    .wolken-link-bubble-popup {
+    .rte-link-bubble-popup {
         position: absolute;
         display: none;
         align-items: center;
@@ -1190,9 +1190,9 @@ $hover-color: #444;
     }
 
     // =========================================================================
-    // Unified Modal & Dialog System (Wolken Design System)
+    // Unified Modal & Dialog System (Rich Text Editor design system)
     // =========================================================================
-    .wolken-modal-card {
+    .rte-modal-card {
         background: #ffffff;
         color: #1e293b;
         border: 1px solid #e2e8f0;
@@ -1204,12 +1204,12 @@ $hover-color: #444;
         flex-direction: column;
         overflow: hidden;
         width: 380px;
-        max-width: calc(calc(100 * var(--wolken-vw, 1vw)) - 32px);
-        max-height: calc(calc(100 * var(--wolken-vh, 1vh)) - 40px);
+        max-width: calc(calc(100 * var(--rte-vw, 1vw)) - 32px);
+        max-height: calc(calc(100 * var(--rte-vh, 1vh)) - 40px);
         box-sizing: border-box;
         animation: fadeInModal 0.15s ease-out;
 
-        .wolken-modal-header {
+        .rte-modal-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -1218,7 +1218,7 @@ $hover-color: #444;
             background: #ffffff;
             flex-shrink: 0;
 
-            .wolken-modal-title {
+            .rte-modal-title {
                 margin: 0;
                 font-size: 14px;
                 font-weight: 600;
@@ -1226,7 +1226,7 @@ $hover-color: #444;
                 line-height: 1.3;
             }
 
-            .wolken-modal-close {
+            .rte-modal-close {
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -1252,7 +1252,7 @@ $hover-color: #444;
             }
         }
 
-        .wolken-modal-body {
+        .rte-modal-body {
             padding: 16px;
             overflow-y: auto;
             display: flex;
@@ -1262,22 +1262,22 @@ $hover-color: #444;
             box-sizing: border-box;
         }
 
-        .wolken-modal-field {
+        .rte-modal-field {
             display: flex;
             flex-direction: column;
             gap: 5px;
             box-sizing: border-box;
 
-            .wolken-modal-label {
+            .rte-modal-label {
                 font-size: 12px;
                 font-weight: 600;
                 color: #334155;
                 user-select: none;
             }
 
-            .wolken-modal-input,
-            .wolken-modal-select,
-            .wolken-modal-textarea {
+            .rte-modal-input,
+            .rte-modal-select,
+            .rte-modal-textarea {
                 width: 100%;
                 box-sizing: border-box;
                 padding: 7px 10px;
@@ -1300,7 +1300,7 @@ $hover-color: #444;
                 }
             }
 
-            .wolken-modal-select {
+            .rte-modal-select {
                 appearance: none;
                 -webkit-appearance: none;
                 padding-right: 28px;
@@ -1311,12 +1311,12 @@ $hover-color: #444;
                 cursor: pointer;
             }
 
-            .wolken-modal-textarea {
+            .rte-modal-textarea {
                 resize: vertical;
                 min-height: 60px;
             }
 
-            .wolken-modal-hint {
+            .rte-modal-hint {
                 font-size: 11px;
                 color: #64748b;
                 margin-top: 2px;
@@ -1324,7 +1324,7 @@ $hover-color: #444;
             }
         }
 
-        .wolken-modal-error {
+        .rte-modal-error {
             padding: 8px 12px;
             background: #fef2f2;
             border: 1px solid #fecaca;
@@ -1339,7 +1339,7 @@ $hover-color: #444;
             }
         }
 
-        .wolken-modal-actions {
+        .rte-modal-actions {
             display: flex;
             align-items: center;
             justify-content: flex-end;
@@ -1350,7 +1350,7 @@ $hover-color: #444;
             flex-shrink: 0;
         }
 
-        .wolken-btn-primary {
+        .rte-btn-primary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1381,7 +1381,7 @@ $hover-color: #444;
             }
         }
 
-        .wolken-btn-secondary {
+        .rte-btn-secondary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1408,7 +1408,7 @@ $hover-color: #444;
             }
         }
 
-        .wolken-btn-danger {
+        .rte-btn-danger {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1464,12 +1464,12 @@ $hover-color: #444;
         }
     }
 
-    .wolken-floating-table-toolbar,
-    .wolken-quick-actions-bar,
-    .wolken-link-bubble-popup,
+    .rte-floating-table-toolbar,
+    .rte-quick-actions-bar,
+    .rte-link-bubble-popup,
     .toolbar-dropdown-menu,
-    .wolken-list-style-dropdown,
-    .wolken-table-grid-dropdown,
+    .rte-list-style-dropdown,
+    .rte-table-grid-dropdown,
     #color-picker-container,
     .resize-handle,
     .table-resize-handle,
@@ -1485,7 +1485,7 @@ $hover-color: #444;
 }
 
 // Non-blocking hint below a toolbar button (shared/toolbarHint.ts), e.g. "Select text to copy formatting from."
-.wolken-toolbar-hint {
+.rte-toolbar-hint {
     position: fixed;
     z-index: 10000;
     max-width: 260px;
@@ -1503,7 +1503,7 @@ $hover-color: #444;
 
 // Click-to-play video card (src/editor/extensions/video.ts, IFRAME_REMOVAL_PLAN §14): shown in the editor and
 // the preview instead of the provider player until the play button is used. Fills the 16:9 embed box.
-.wolken-video-card {
+.rte-video-card {
     position: absolute;
     inset: 0;
     display: flex;
@@ -1512,7 +1512,7 @@ $hover-color: #444;
     overflow: hidden;
     background: #0f172a;
     border-radius: 4px;
-    .wolken-video-thumb {
+    .rte-video-thumb {
         position: absolute;
         inset: 0;
         width: 100%;
@@ -1520,7 +1520,7 @@ $hover-color: #444;
         object-fit: cover;
         pointer-events: none;
     }
-    .wolken-video-play {
+    .rte-video-play {
         position: relative;
         display: flex;
         align-items: center;
@@ -1534,7 +1534,7 @@ $hover-color: #444;
         color: #ffffff;
         cursor: pointer;
         transition: background 0.15s ease;
-        .wolken-video-play-icon {
+        .rte-video-play-icon {
             width: 0;
             height: 0;
             border-style: solid;
@@ -1550,11 +1550,11 @@ $hover-color: #444;
             outline-offset: 2px;
         }
     }
-    &[data-provider='vimeo'] .wolken-video-play:hover,
-    &[data-provider='vimeo'] .wolken-video-play:focus-visible {
+    &[data-provider='vimeo'] .rte-video-play:hover,
+    &[data-provider='vimeo'] .rte-video-play:focus-visible {
         background: #1ab7ea;
     }
-    .wolken-video-provider {
+    .RTE-video-provider {
         position: absolute;
         left: 10px;
         bottom: 8px;

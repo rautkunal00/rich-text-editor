@@ -112,7 +112,7 @@ function openListStyleDropdown(editor: Editor, kind: ListKind, anchor: HTMLEleme
 
     const ctx = getContext(editor);
     const panel = ctx.doc.createElement('div');
-    panel.className = `wolken-list-style-dropdown ${kind}`;
+    panel.className = `rte-list-style-dropdown ${kind}`;
     panel.setAttribute('role', 'menu');
 
     options.forEach((option) => {

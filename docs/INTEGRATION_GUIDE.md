@@ -10,8 +10,8 @@ Thin wrappers in [`packages/`](../packages) map the custom element to each frame
 
 | Package | Framework | Component | Binding | Demo |
 | :--- | :--- | :--- | :--- | :--- |
-| [`@rautkunal00/rich-text-editor-react`](../packages/react) | React 18+ (Next.js safe) | `<WolkenEditor>` | `value` / `onChange`, ref handle | [`examples/react-demo`](../examples/react-demo) |
-| [`@rautkunal00/rich-text-editor-vue`](../packages/vue) | Vue 3.3+ (Nuxt safe) | `<WolkenEditor>` | `v-model`, exposed API | [`examples/vue-demo`](../examples/vue-demo) |
+| [`@rautkunal00/rich-text-editor-react`](../packages/react) | React 18+ (Next.js safe) | `<RichTextEditor>` | `value` / `onChange`, ref handle | [`examples/react-demo`](../examples/react-demo) |
+| [`@rautkunal00/rich-text-editor-vue`](../packages/vue) | Vue 3.3+ (Nuxt safe) | `<RichTextEditor>` | `v-model`, exposed API | [`examples/vue-demo`](../examples/vue-demo) |
 | [`@rautkunal00/rich-text-editor-angular`](../packages/angular) | Angular 14+ | `<rich-text-editor-ng>` (standalone) | `ControlValueAccessor` (`formControlName`, `ngModel`) | [`examples/angular14-demo`](../examples/angular14-demo) |
 
 Shared behavior:
@@ -24,11 +24,11 @@ Shared behavior:
 
 ```tsx
 // React
-<WolkenEditor value={html} onChange={setHtml} height="300px" displayWordCount />
+<RichTextEditor value={html} onChange={setHtml} height="300px" displayWordCount />
 ```
 ```vue
 <!-- Vue -->
-<WolkenEditor v-model="html" height="300px" display-word-count />
+<RichTextEditor v-model="html" height="300px" display-word-count />
 ```
 ```html
 <!-- Angular -->

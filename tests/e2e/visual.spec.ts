@@ -38,7 +38,7 @@ test('table grid', async () => {
   await ed.focusEnd();
   await ed.tool('insert-table-btn');
   // The grid highlights the last hovered cell; hover a fixed one (3 rows × 4 columns) so the image is deterministic.
-  await ed.ui.locator('.wolken-table-grid-dropdown div > div').nth(2 * 10 + 3).hover();
+  await ed.ui.locator('.rte-table-grid-dropdown div > div').nth(2 * 10 + 3).hover();
   await shot('table-grid');
 });
 test('link dialog', async () => { await ed.tool('add-link-btn'); await shot('link-dialog'); });
@@ -56,18 +56,18 @@ test('source dialog', async () => {
 test('preview', async () => { await ed.tool('preview-btn'); await shot('preview'); });
 test('table toolbar', async () => {
   await ed.content.locator('td').first().click();
-  await expect(ed.ui.locator('.wolken-floating-table-toolbar')).toBeVisible();
+  await expect(ed.ui.locator('.rte-floating-table-toolbar')).toBeVisible();
   await shot('table-toolbar');
 });
 test('link bubble', async () => {
   await ed.content.locator('a').click();
-  await expect(ed.ui.locator('.wolken-link-bubble-popup')).toBeVisible();
+  await expect(ed.ui.locator('.rte-link-bubble-popup')).toBeVisible();
   await shot('link-bubble');
 });
 test('quick actions bar', async () => {
   const r = await ed.find('italic');
   await ed.dragSelect(r.from, r.to);
-  await expect(ed.ui.locator('.wolken-quick-actions-bar')).toBeVisible();
+  await expect(ed.ui.locator('.rte-quick-actions-bar')).toBeVisible();
   await page.mouse.move(1090, 790);
   await shot('quick-actions');
 });

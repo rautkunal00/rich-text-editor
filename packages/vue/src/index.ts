@@ -1,8 +1,8 @@
 import type { App } from 'vue';
-import { WolkenEditor } from './WolkenEditor';
+import { RichTextEditor } from './RichTextEditor';
 
-export { WolkenEditor };
-export type { WolkenEditorExposed } from './WolkenEditor';
+export { RichTextEditor };
+export type { RichTextEditorExposed } from './RichTextEditor';
 export type {
   AiAskHandler,
   AiAskPayload,
@@ -10,9 +10,9 @@ export type {
   ImageUploadHandler,
 } from '@rautkunal00/rich-text-editor';
 
-/** Optional plugin: `app.use(WolkenEditorPlugin)` registers `<WolkenEditor>` globally. */
-export const WolkenEditorPlugin = {
+/** Optional plugin: `app.use(RichTextEditorPlugin)` registers `<RichTextEditor>` globally. */
+export const RichTextEditorPlugin = {
   install(app: App) {
-    app.component('WolkenEditor', WolkenEditor);
+    app.component('RichTextEditor', RichTextEditor);
   },
 };

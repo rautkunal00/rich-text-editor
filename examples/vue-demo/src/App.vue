@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import {
-  WolkenEditor,
+  RichTextEditor,
   type AiAskHandler,
   type ContentFormat,
   type ImageUploadHandler,
-  type WolkenEditorExposed,
+  type RichTextEditorExposed,
 } from '@rautkunal00/rich-text-editor-vue';
 
 const INITIAL_CONTENT = `
-  <h2>Wolken editor in Vue 3</h2>
+  <h2>RTE Editor in Vue 3</h2>
   <p>Bound with <code>v-model</code>: the output below is a Vue <code>ref</code>, updated on every change.</p>
   <ul><li>Bullet and numbered lists</li><li>Tables</li><li>Images</li><li>Text color &amp; highlight</li></ul>
 `;
@@ -33,7 +33,7 @@ const demoAiAsk: AiAskHandler = async ({ selectedText, instruction }) => {
     : `[${instruction}] Generated placeholder text from the demo AI handler.`;
 };
 
-const editor = ref<WolkenEditorExposed | null>(null);
+const editor = ref<RichTextEditorExposed | null>(null);
 const content = ref(INITIAL_CONTENT);
 const format = ref<ContentFormat>('html');
 const disabled = ref(false);
@@ -54,10 +54,10 @@ function onReady() {
   <div class="page">
     <header>
       <h1>@rautkunal00/rich-text-editor-vue</h1>
-      <p>Vue 3 <code>&lt;WolkenEditor&gt;</code> wrapper over the core <code>dist</code> build.</p>
+      <p>Vue 3 <code>&lt;RichTextEditor&gt;</code> wrapper over the core <code>dist</code> build.</p>
     </header>
 
-    <WolkenEditor
+    <RichTextEditor
       ref="editor"
       v-model="content"
       :format="format"

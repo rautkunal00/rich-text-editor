@@ -1,15 +1,15 @@
 import { useRef, useState } from 'react';
 import {
-  WolkenEditor,
+  RichTextEditor,
   type AiAskHandler,
   type ContentFormat,
   type ImageUploadHandler,
-  type WolkenEditorHandle,
+  type RichTextEditorHandle,
 } from '@rautkunal00/rich-text-editor-react';
 
 const INITIAL_CONTENT = `
-  <h2>Wolken editor in React</h2>
-  <p>This is a <strong>controlled</strong> <code>&lt;WolkenEditor&gt;</code>: the output below is React state, updated through <code>onChange</code>.</p>
+  <h2>RTE Editor in React</h2>
+  <p>This is a <strong>controlled</strong> <code>&lt;RichTextEditor&gt;</code>: the output below is React state, updated through <code>onChange</code>.</p>
   <ul><li>Bullet and numbered lists</li><li>Tables</li><li>Images</li><li>Text color &amp; highlight</li></ul>
 `;
 
@@ -33,7 +33,7 @@ const demoAiAsk: AiAskHandler = async ({ selectedText, instruction }) => {
 };
 
 export function App() {
-  const editorRef = useRef<WolkenEditorHandle>(null);
+  const editorRef = useRef<RichTextEditorHandle>(null);
   const [value, setValue] = useState(INITIAL_CONTENT);
   const [format, setFormat] = useState<ContentFormat>('html');
   const [disabled, setDisabled] = useState(false);
@@ -46,10 +46,10 @@ export function App() {
     <div className="page">
       <header>
         <h1>@rautkunal00/rich-text-editor-react</h1>
-        <p>React {`<WolkenEditor>`} wrapper over the core <code>dist</code> build.</p>
+        <p>React {`<RichTextEditor>`} wrapper over the core <code>dist</code> build.</p>
       </header>
 
-      <WolkenEditor
+      <RichTextEditor
         ref={editorRef}
         value={value}
         format={format}

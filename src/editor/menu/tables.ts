@@ -39,7 +39,7 @@ export function setupTableFloatingToolbar(editor: Editor, editorElement?: HTMLEl
   container.style.position = 'relative';
 
   const toolbar = ctx.doc.createElement('div');
-  toolbar.className = 'wolken-floating-table-toolbar';
+  toolbar.className = 'rte-floating-table-toolbar';
 
   const createBtn = (title: string, svg: string, action: () => void, isDanger = false) => {
     const btn = ctx.doc.createElement('button');
@@ -230,7 +230,7 @@ function openTableGridPopup(editor: Editor, anchor: HTMLElement) {
   }
 
   const panel = ctx.doc.createElement('div');
-  panel.className = 'wolken-table-grid-dropdown';
+  panel.className = 'rte-table-grid-dropdown';
 
   const label = ctx.doc.createElement('div');
   label.style.cssText = 'font-size: 13px; font-weight: 600; color: #2563eb; margin-bottom: 8px; text-align: center;';

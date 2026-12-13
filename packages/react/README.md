@@ -8,12 +8,12 @@ npm install @rautkunal00/rich-text-editor @rautkunal00/rich-text-editor-react
 
 ```tsx
 import { useRef, useState } from 'react';
-import { WolkenEditor, type WolkenEditorHandle } from '@rautkunal00/rich-text-editor-react';
+import { RichTextEditor, type RichTextEditorHandle } from '@rautkunal00/rich-text-editor-react';
 
 export function Page() {
-  const ref = useRef<WolkenEditorHandle>(null);
+  const ref = useRef<RichTextEditorHandle>(null);
   const [html, setHtml] = useState('<p>Hello</p>');
-  return <WolkenEditor ref={ref} value={html} onChange={setHtml} height="300px" displayWordCount />;
+  return <RichTextEditor ref={ref} value={html} onChange={setHtml} height="300px" displayWordCount />;
 }
 ```
 
@@ -41,7 +41,7 @@ The core package is imported when the component mounts, so the component is safe
 
 Props marked "no" are read when the editor is created. To change them, remount the component (for example with a new `key`).
 
-## Ref (`WolkenEditorHandle`)
+## Ref (`RichTextEditorHandle`)
 
 `getValue()`, `getHTML()`, `getMarkdown()`, `getText()`, `setContent(content, { format })`, `enable()`, `disable()` (all return promises that resolve once the editor is ready) and `element` (the underlying custom element).
 

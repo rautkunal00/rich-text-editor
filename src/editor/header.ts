@@ -13,7 +13,7 @@ export const createEditor = (editorElement: HTMLDivElement, editorConfig: any = 
     // Binds the per-instance context before the editor view (and its node views) is created, so every
     // extension, node view and command can call getContext(editor) from the start.
     const ContextBinding = Extension.create({
-        name: 'wolkenContextBinding',
+        name: 'rteContextBinding',
         onBeforeCreate() {
             bindEditor(ctx, this.editor);
         },
